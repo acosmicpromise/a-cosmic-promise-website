@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#ffe7a1"/>
+<stop offset=".5" stop-color="#ff9855"/>
+<stop offset="1" stop-color="#ad86ff"/>
+</linearGradient>
+</defs>
+<circle cx="64" cy="64" r="55" fill="#17122f" stroke="url(#g)" stroke-width="3"/>
+<circle cx="64" cy="64" r="43" fill="none" stroke="#f5d36f" stroke-opacity=".65"/>
+<path d="M64 16v14M64 98v14M16 64h14M98 64h14M30 30l10 10M88 88l10 10M98 30 88 40M40 88 30 98" stroke="#f5d36f" stroke-width="2"/>
+<text x="64" y="79" font-size="43" text-anchor="middle" fill="url(#g)" font-family="Georgia,serif">ॐ</text>
+</svg>
