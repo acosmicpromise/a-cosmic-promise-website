@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d20">
+<title>A Cosmic Promise — Integrated Cosmic Kundli</title>
+<style>
+:root{color-scheme:dark;--bg:#080d20;--gold:#d9bd80;--muted:#aab7d0;--panel:#101b35;--line:#846f4c;--white:#f4f0e7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#202b55,#080d20 58%,#050916);color:var(--white);font-family:Inter,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px 14px 48px}.brand{text-align:center;font:clamp(27px,5vw,40px) Georgia,serif;margin:4px}.eyebrow{text-align:center;color:var(--gold);font-size:9px;letter-spacing:.23em;text-transform:uppercase}.sub{text-align:center;color:var(--muted);font-size:11px;margin:5px 0 20px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:16px;align-items:start}
+.card{background:linear-gradient(145deg,#14203eeb,#0a1228f2);border:1px solid #806b45;border-radius:17px;padding:12px;box-shadow:0 15px 55px #0006}
+.card h2{font:19px Georgia,serif;color:#f0d59d;margin:4px 4px 10px}.planetarium{height:420px;position:relative;overflow:hidden;border-radius:12px;background:#070b19}.planetarium canvas{width:100%;height:100%;display:block;touch-action:none}.planet-hint{font-size:10px;color:#aebad1;margin:9px 4px 2px;line-height:1.5}
+.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.toolbar button,.control{background:#14213d;color:#f4e6c7;border:1px solid #76613f;border-radius:30px;padding:8px 11px;font-size:10px}.toolbar button.active{background:#4a3b27;color:#ffe6ad;border-color:#d9bd80}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(82px,1fr));aspect-ratio:1.05}
+.cell{border:1px solid #8b754b;padding:5px 4px;min-width:0;background:linear-gradient(145deg,#182544aa,#0a142aaa);position:relative}
+.cell .sign{font-size:9px;letter-spacing:.02em;color:#e0c994;text-transform:uppercase}.cell .house{position:absolute;right:4px;top:4px;font-size:8px;color:#94a4c3}
+.cell .asc{font-size:8px;color:#ffdc9d;margin-top:3px}.pile{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}
+.planet{border:1px solid #ffffff30;background:#101a31;border-radius:7px;padding:4px 5px;color:#fff;font-size:9px;cursor:pointer}.planet.selected{outline:2px solid #f5d58f;background:#514126}.planet .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}
+.center{grid-column:2/4;grid-row:2/4;border:1px solid #8b754b;background:radial-gradient(circle,#1c2a50,#0b1329 72%);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}.center strong{font:18px Georgia,serif;color:#f2d79d}.center span{display:block;font-size:9px;color:#aebbd4;line-height:1.5;margin-top:5px}
+.details{margin-top:14px;background:#101b35;border:1px solid #344263;border-radius:14px;padding:14px;min-height:105px}.details h3{font:19px Georgia,serif;color:#f0d59d;margin:0 0 6px}.details p{font-size:11px;color:#c3cee1;line-height:1.5;margin:4px 0}.meta{font-size:9px;color:#8fa0c2;margin-top:8px}
+footer{text-align:center;color:#7f8eaa;font-size:9px;margin:22px 0 0}
+@media(max-width:760px){main{padding:18px 9px 34px}.layout{grid-template-columns:1fr}.planetarium{height:330px}.chart{grid-template-rows:repeat(4,minmax(75px,1fr))}.card{padding:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body><main>
+<div class="eyebrow">Where the Stars Meet Your Destiny</div><h1 class="brand">A Cosmic Promise</h1><div class="sub">Integrated South Indian Kundli · Interactive 3D concept</div>
+<div class="layout">
+<section class="card"><h2>Cosmic planetary observatory</h2><div class="toolbar"><button id="reset">Reset view</button><button id="spin">Auto-rotate: Off</button><button id="labels">Labels: On</button></div><div class="planetarium" id="space"></div><div class="planet-hint">Drag to rotate · Pinch to zoom · Tap a planet to select it. Selecting a planet here also highlights its Rashi placement.</div></section>
+<section class="card"><h2>D1 · South Indian Rashi Chakra</h2><div class="toolbar"><button class="active" id="d1">D1 · Rashi</button><button id="d9">D9 · Navamsa</button><button id="pro" class="active">Professional</button><button id="beginner">Beginner</button></div>
+<div class="chart" id="chart">
+<div class="cell" data-sign="Pisces"><span class="sign">Pisces · Meena</span><span class="house">H6</span><div class="pile"></div></div>
+<div class="cell" data-sign="Aries"><span class="sign">Aries · Mesha</span><span class="house">H7</span><div class="pile"></div></div>
+<div class="cell" data-sign="Taurus"><span class="sign">Taurus · Vrishabha</span><span class="house">H8</span><div class="pile"></div></div>
+<div class="cell" data-sign="Gemini"><span class="sign">Gemini · Mithuna</span><span class="house">H9</span><div class="pile"></div></div>
+<div class="cell" data-sign="Aquarius"><span class="sign">Aquarius · Kumbha</span><span class="house">H5</span><div class="pile"></div></div>
+<div class="center"><div><strong id="centerTitle">D1 · Rashi</strong><span id="centerSub">LIBRA ASCENDANT<br>Chitra Paksha · Lahiri<br>Reference placements</span></div></div>
+<div class="cell" data-sign="Cancer"><span class="sign">Cancer · Karka</span><span class="house">H10</span><div class="pile"></div></div>
+<div class="cell" data-sign="Capricorn"><span class="sign">Capricorn · Makara</span><span class="house">H4</span><div class="pile"></div></div>
+<div class="cell" data-sign="Leo"><span class="sign">Leo · Simha</span><span class="house">H11</span><div class="pile"></div></div>
+<div class="cell" data-sign="Sagittarius"><span class="sign">Sagittarius · Dhanu</span><span class="house">H3</span><div class="pile"></div></div>
+<div class="cell" data-sign="Scorpio"><span class="sign">Scorpio · Vrischika</span><span class="house">H2</span><div class="pile"></div></div>
+<div class="cell" data-sign="Libra"><span class="sign">Libra · Tula</span><span class="house">H1</span><div class="asc">ASC · 20°34′09″</div><div class="pile"></div></div>
+</div>
+<div class="details" aria-live="polite"><h3 id="detailTitle">Select a planet</h3><p id="detailText">Choose a planet in the chart or the 3D observatory to see its reference details.</p><p class="meta" id="detailMeta">Reference chart only · Not a live calculation</p></div>
+</section></div>
+<footer>Development concept · Reference horoscope data · D9 awaits validated calculation · Not production-ready</footer>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const planets=[
+{name:'Sun',sign:'Sagittarius',degree:'28°23′44″',nak:'Uttarashada',pada:1,house:3,color:0xe97832,position:[0,0,0],radius:1.02,desc:'Solar radiance · orange-gold corona'},
+{name:'Moon',sign:'Scorpio',degree:'24°08′23″',nak:'Jyeshtha',pada:3,house:2,color:0xe4e5ee,position:[-3.4,1.2,0],radius:.42,desc:'Pearl lunar world'},
+{name:'Mars',sign:'Taurus',degree:'04°48′14″',nak:'Krittika',pada:3,house:8,color:0xb83b32,position:[3.5,1.3,0],radius:.46,desc:'Ruby-red rocky world'},
+{name:'Mercury',sign:'Sagittarius',degree:'04°49′43″',nak:'Mula',pada:2,house:3,color:0x438d67,position:[-4.6,-1.4,-1],radius:.34,desc:'Emerald mineral world'},
+{name:'Jupiter',sign:'Cancer',degree:'16°56′36″',nak:'Ashlesha',pada:1,house:10,color:0xc79a42,position:[4.6,-1.3,-1],radius:.76,desc:'Golden gas giant with atmospheric bands',retro:true},
+{name:'Venus',sign:'Capricorn',degree:'15°50′05″',nak:'Shravana',pada:2,house:4,color:0xe0c9d6,position:[-2.1,-2.8,-1],radius:.55,desc:'Ivory cloud world'},
+{name:'Saturn',sign:'Capricorn',degree:'03°19′13″',nak:'Uttarashada',pada:2,house:4,color:0x6577ae,position:[2.2,2.8,-1.5],radius:.68,desc:'Indigo gas giant with tilted rings'},
+{name:'Rahu',sign:'Capricorn',degree:'04°46′14″',nak:'Uttarashada',pada:3,house:4,color:0x665174,position:[-5.4,2.7,-1.5],radius:.45,desc:'Smoky violet symbolic eclipse sphere',retro:true},
+{name:'Ketu',sign:'Cancer',degree:'04°46′14″',nak:'Pushya',pada:1,house:10,color:0xa76e49,position:[5.5,2.6,-1.5],radius:.42,desc:'Copper aura symbolic sphere',retro:true}
+];
+const cssColor=n=>({Sun:'#e97832',Moon:'#e4e5ee',Mars:'#b83b32',Mercury:'#438d67',Jupiter:'#c79a42',Venus:'#e0c9d6',Saturn:'#6577ae',Rahu:'#665174',Ketu:'#a76e49'}[n]);
+const chart=document.getElementById('chart');let selected=null,mode='pro',chartMode='d1';
+function renderChart(){document.querySelectorAll('.cell').forEach(cell=>{const pile=cell.querySelector('.pile');pile.innerHTML='';planets.filter(p=>p.sign===cell.dataset.sign).forEach(p=>{const b=document.createElement('button');b.className='planet'+(selected===p.name?' selected':'');b.innerHTML='<span class="dot" style="background:'+cssColor(p.name)+'"></span>'+p.name+(p.retro?' ℞':'');b.onclick=()=>select(p.name);pile.appendChild(b)})})}
+function select(name){selected=name;const p=planets.find(x=>x.name===name);if(!p)return;renderChart();document.getElementById('detailTitle').textContent=p.name+(p.retro?' ℞':'');document.getElementById('detailText').textContent=mode==='pro'?p.desc+' · '+p.sign+' '+p.degree+' · '+p.nak+' Pada '+p.pada+' · House '+p.house:p.name+' is in '+p.sign+' in house '+p.house+'.';document.getElementById('detailMeta').textContent='Reference report · '+(p.retro?'Retrograde · ':'')+'Select another planet to explore';groups.forEach(g=>{g.scale.setScalar(g.userData.name===name?1.18:1)});}
+renderChart();
+const host=document.getElementById('space'),scene=new THREE.Scene();scene.background=new THREE.Color(0x070b19);const camera=new THREE.PerspectiveCamera(43,1,.1,100);camera.position.set(0,1.8,13);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setSize(host.clientWidth,host.clientHeight);host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=6;controls.maxDistance=22;controls.autoRotate=false;controls.target.set(0,0,0);
+scene.add(new THREE.AmbientLight(0x9aa8ca,1.3));const light=new THREE.PointLight(0xffd5a0,70,55);light.position.set(-5,6,8);scene.add(light);const rim=new THREE.PointLight(0x6e82dc,32,45);rim.position.set(6,-4,-6);scene.add(rim);
+const starPos=new Float32Array(900*3);for(let i=0;i<900;i++){const r=THREE.MathUtils.randFloat(17,40),a=Math.random()*Math.PI*2,b=Math.acos(THREE.MathUtils.randFloatSpread(2));starPos[i*3]=r*Math.sin(b)*Math.cos(a);starPos[i*3+1]=r*Math.cos(b);starPos[i*3+2]=r*Math.sin(b)*Math.sin(a)}const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(starPos,3));scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xc8d7ff,size:.06})));
+const world=new THREE.Group();scene.add(world);const groups=[],pickables=[],labels=[];
+function sprite(text){const c=document.createElement('canvas');c.width=256;c.height=64;const ctx=c.getContext('2d');ctx.font='bold 27px system-ui';ctx.textAlign='center';ctx.fillStyle='#ead9b4';ctx.fillText(text,128,42);const tex=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));s.scale.set(1.1,.28,1);return s}
+planets.forEach(p=>{const g=new THREE.Group();g.position.set(...p.position);g.userData.name=p.name;world.add(g);const mesh=new THREE.Mesh(new THREE.SphereGeometry(p.radius,48,36),new THREE.MeshStandardMaterial({color:p.color,roughness:.78,emissive:p.color,emissiveIntensity:p.name==='Sun'?.42:.09}));mesh.userData.name=p.name;g.add(mesh);pickables.push(mesh);
+if(p.name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(p.radius*1.25,p.radius*2,80),new THREE.MeshStandardMaterial({color:0xb7a77e,side:THREE.DoubleSide,transparent:true,opacity:.8}));ring.rotation.set(.65,.2,.25);g.add(ring)}
+if(p.name==='Jupiter'){for(let i=-2;i<=2;i++){const band=new THREE.Mesh(new THREE.TorusGeometry(p.radius*(.78+Math.abs(i)*.045),.022,6,64),new THREE.MeshBasicMaterial({color:i%2?0x79502c:0xe3c27c,transparent:true,opacity:.45}));band.rotation.x=Math.PI/2;band.position.y=i*.17;g.add(band)}}
+if(p.name==='Sun'){const halo=new THREE.Mesh(new THREE.SphereGeometry(p.radius*1.2,32,24),new THREE.MeshBasicMaterial({color:0xff8c3e,transparent:true,opacity:.07,side:THREE.BackSide}));g.add(halo)}
+const s=sprite(p.name);s.position.y=-p.radius-.27;g.add(s);labels.push(s);groups.push(g)});
+const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;renderer.domElement.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>8)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=(e.clientX-r.left)/r.width*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(pickables,false)[0];if(hit)select(hit.object.userData.name)});
+document.getElementById('reset').onclick=()=>{camera.position.set(0,1.8,13);controls.target.set(0,0,0);controls.update()};let spin=false;document.getElementById('spin').onclick=e=>{spin=!spin;controls.autoRotate=spin;e.target.textContent='Auto-rotate: '+(spin?'On':'Off')};let showLabels=true;document.getElementById('labels').onclick=e=>{showLabels=!showLabels;labels.forEach(x=>x.visible=showLabels);e.target.textContent='Labels: '+(showLabels?'On':'Off')};
+document.getElementById('beginner').onclick=e=>{mode='beginner';e.target.classList.add('active');document.getElementById('pro').classList.remove('active');if(selected)select(selected)};document.getElementById('pro').onclick=e=>{mode='pro';e.target.classList.add('active');document.getElementById('beginner').classList.remove('active');if(selected)select(selected)};
+document.getElementById('d9').onclick=e=>{chartMode='d9';e.target.classList.add('active');document.getElementById('d1').classList.remove('active');document.getElementById('centerTitle').textContent='D9 · Navamsa';document.getElementById('centerSub').innerHTML='AWAITING VALIDATED CALCULATION<br>No D9 positions invented';document.querySelectorAll('.pile').forEach(x=>x.innerHTML='');document.getElementById('detailTitle').textContent='Navamsa data pending';document.getElementById('detailText').textContent='D9 placements will appear after the calculation engine has been privately validated.'};document.getElementById('d1').onclick=e=>{chartMode='d1';e.target.classList.add('active');document.getElementById('d9').classList.remove('active');document.getElementById('centerTitle').textContent='D1 · Rashi';document.getElementById('centerSub').innerHTML='LIBRA ASCENDANT<br>Chitra Paksha · Lahiri<br>Reference placements';renderChart()};
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
