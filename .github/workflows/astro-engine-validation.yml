@@ -27,6 +27,8 @@ jobs:
         run: node --test tools/private-kundli-input-validation.test.cjs
       - name: Run birth data and method provenance tests
         run: node --test tools/birth-data-method-evidence.test.cjs
+      - name: Run life-area synthesis tests
+        run: node --test tools/life-area-synthesis.test.cjs
       - name: Run interpretation rule tests
         run: node --test tools/interpretation-rules.test.cjs
       - name: Run D1 evidence tests
