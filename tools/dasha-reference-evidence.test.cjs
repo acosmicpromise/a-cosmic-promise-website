@@ -1,0 +1,17 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validateDashaReferenceEvidence}=require('./dasha-reference-evidence.cjs');
+const metadata={referenceSource:'independent calculation',referenceVersion:'v1',ayanamsa:'Lahiri',ayanamsaModel:'named model',yearConvention:'365.25-day year',timezoneConvention:'UTC ISO timestamps',birthInputFingerprint:'sha256:non-reversible-digest'};
+const pd=(lord,start,end)=>({lord,start,end});
+const ad=(lord,start,end,pratyantardashas)=>({lord,start,end,pratyantardashas});
+const md=(lord,start,end,antardashas)=>({lord,start,end,antardashas});
+const ref={mahadashas:[md('Ketu','2000-01-01T00:00:00Z','2007-01-01T00:00:00Z',[ad('Ketu','2000-01-01T00:00:00Z','2000-05-01T00:00:00Z',[pd('Ketu','2000-01-01T00:00:00Z','2000-02-01T00:00:00Z')])])]};
+const clone=x=>JSON.parse(JSON.stringify(x));
+test('matching traced timelines pass',()=>assert.equal(validateDashaReferenceEvidence({reference:ref,engine:clone(ref),metadata}).status,'PASS'));
+test('lord mismatch fails',()=>{const e=clone(ref);e.mahadashas[0].lord='Venus';assert.equal(validateDashaReferenceEvidence({reference:ref,engine:e,metadata}).status,'FAIL');});
+test('boundary mismatch beyond tolerance fails',()=>{const e=clone(ref);e.mahadashas[0].end='2007-01-02T00:00:00Z';assert.equal(validateDashaReferenceEvidence({reference:ref,engine:e,metadata}).status,'FAIL');});
+test('missing pratyantardasha when reference has it fails',()=>{const e=clone(ref);delete e.mahadashas[0].antardashas[0].pratyantardashas;assert.equal(validateDashaReferenceEvidence({reference:ref,engine:e,metadata}).status,'REVIEW');});
+test('different year convention remains REVIEW',()=>assert.equal(validateDashaReferenceEvidence({reference:ref,engine:clone(ref),metadata:{...metadata,yearConvention:'calendar year'}}).status,'REVIEW'));
+test('missing reference provenance remains REVIEW',()=>assert.equal(validateDashaReferenceEvidence({reference:ref,engine:clone(ref),metadata:{...metadata,referenceVersion:''}}).status,'REVIEW'));
+test('missing timeline remains REVIEW',()=>assert.equal(validateDashaReferenceEvidence({reference:ref,metadata}).status,'REVIEW'));
+test('missing or invalid period dates fail',()=>{const e=clone(ref);e.mahadashas[0].start='bad';assert.equal(validateDashaReferenceEvidence({reference:ref,engine:e,metadata}).status,'FAIL');});
