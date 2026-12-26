@@ -71,6 +71,8 @@ jobs:
         run: node --test tools/dasha-interpretation.test.cjs
       - name: Run avastha tests
         run: node --test tools/avastha.test.cjs
+      - name: Run claim contradiction tests
+        run: node --test tools/claim-contradictions.test.cjs
       - name: Run integrated evidence tests
         run: node --test tools/integrated-evidence.test.cjs
       - name: Run interpretive claim tests
