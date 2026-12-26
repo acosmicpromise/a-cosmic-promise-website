@@ -2,7 +2,7 @@
  * Customer report release gate. Evaluates evidence supplied by upstream
  * modules; it does not certify astrological truth or replace source validation.
  */
-const REQUIRED=['birthInput','calculationProfile','d1','d9','planetaryProfiles','planetaryConditions','dasha','independentReferenceCheck','pdfRenderReview','astrologerApproval'];
+const REQUIRED=['birthInput','calculationProfile','d1','d9','planetaryProfiles','planetaryConditions','dasha','contradictionReview','independentReferenceCheck','pdfRenderReview','astrologerApproval'];
 function evaluateReportRelease(evidence){
  if(!evidence||typeof evidence!=='object') throw new TypeError('Release evidence object is required');
  const checks=REQUIRED.map(key=>{
