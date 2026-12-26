@@ -1,0 +1,31 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {renderReportHtml,escapeHtml}=require('./report-html-renderer.cjs');
+test('renders print-ready branded report with repeating watermark and footer',()=>{
+ const html=renderReportHtml({title:'Sample Horoscope',chapters:[{title:'Birth Chart',paragraphs:['Evidence-based sample.']}]});
+ assert.match(html,/@page\{size:A4/);
+ assert.match(html,/class="watermark"/);
+ assert.match(html,/class="running-footer"/);
+ assert.match(html,/acosmicpromise\.com/);
+});
+test('escapes untrusted report text and metadata',()=>{
+ const html=renderReportHtml({title:'<script>alert(1)</script>',metadata:{Name:'A & B'},chapters:[{title:'<img src=x>',paragraphs:['<script>']}]});
+ assert.doesNotMatch(html,/<script>alert/);
+ assert.match(html,/&lt;script&gt;/);
+ assert.match(html,/A &amp; B/);
+});
+test('withholds signature unless release gate passes and signature is supplied',()=>{
+ const held=renderReportHtml({chapters:[{title:'Chapter'}],releaseGateStatus:'REVIEW',signatureText:'Approved'});
+ assert.match(held,/signature withheld/);
+ const pass=renderReportHtml({chapters:[{title:'Chapter'}],releaseGateStatus:'PASS',signatureText:'Approved'});
+ assert.match(pass,/T R BALAJI/);
+});
+test('renders chapter tables and unassessed disclosure',()=>{
+ const html=renderReportHtml({chapters:[{title:'D1',assessmentStatus:'NOT_ASSESSED',tableRows:[['Planet','Sign'],['Sun','Leo']]}]});
+ assert.match(html,/NOT_ASSESSED/);
+ assert.match(html,/<table>/);
+});
+test('requires chapters and escapes HTML entities',()=>{
+ assert.throws(()=>renderReportHtml({chapters:[]}),/chapter/);
+ assert.equal(escapeHtml('A&B'), 'A&amp;B');
+});
