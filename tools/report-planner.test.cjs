@@ -20,7 +20,7 @@ test('missing or held evidence holds relevant chapters',()=>{
  assert.ok(x.chapters.some(c=>c.status==='REVIEW'));
 });
 test('signature remains withheld before final release',()=>{
- const x=planHoroscopeReport({evidenceGraph:{modules:[]}});
+ const x=planHoroscopeReport({evidenceGraph:{status:'REVIEW',modules:[]}});
  assert.equal(x.rendering.founderSignature,'WITHHELD_UNTIL_FINAL_RELEASE_PASS');
 });
 test('requires integrated evidence graph with an overall status',()=>{
