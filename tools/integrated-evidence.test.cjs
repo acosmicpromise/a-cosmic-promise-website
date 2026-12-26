@@ -54,3 +54,11 @@ test('claim-contradictions is a first-class integrated evidence module',()=>{
  assert.equal(x.status,'REVIEW');
  assert.ok(x.reviewModules.includes('claim-contradictions'));
 });
+
+test('cross-chart-consistency is a first-class integrated evidence module',()=>{
+ assert.ok(MODULES.includes('cross-chart-consistency'));
+ const modules={...complete,'cross-chart-consistency':{status:'FAIL',evidenceRefs:['cross-chart:failed']}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'FAIL');
+ assert.ok(x.reviewModules.includes('cross-chart-consistency'));
+});
