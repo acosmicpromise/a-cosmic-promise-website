@@ -22,7 +22,7 @@ function derivePlanetProfile({name,longitude,ascendantLongitude,retrograde}){
   degreeInSign:withinSign,
   house:((signIndex-ascSignIndex+12)%12)+1,
   nakshatra:NAKSHATRAS[nakshatraIndex],pada,
-  navamsaSign:SIGNS[navamsaIndex],
+  navamsaSign:SIGNS[navamsaIndex],\n  ascendantSign:SIGNS[ascSignIndex],\n  navamsaAscendantSign:SIGNS[Math.floor(ascendantLongitude/(SIGN/9))%12],
   retrograde,
   derivation:{sign:'floor(longitude / 30°)',house:'whole-sign from Ascendant sign',nakshatra:'27 equal segments of 13°20′',pada:'four equal quarters per Nakshatra',navamsa:'nine equal divisions per sign'},
   ruleProfile:'longitude-derived-v1'
