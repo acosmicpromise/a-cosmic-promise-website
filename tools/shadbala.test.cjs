@@ -21,3 +21,11 @@ test('rejects untraceable component values and missing method profile',()=>{
  assert.equal(assembleShadbala({planet:'Sun',components:c,profile}).status,'REVIEW');
  assert.throws(()=>assembleShadbala({planet:'Sun',components:complete,profile:{}}),/profile/);
 });
+
+test('blocks a total when component units conflict with the method profile',()=>{
+ const c={...complete,'Dig Bala':{...complete['Dig Bala'],unit:'different-unit'}};
+ const x=assembleShadbala({planet:'Mars',components:c,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.equal(x.total,null);
+ assert.equal(x.components[1].status,'REVIEW');
+});
