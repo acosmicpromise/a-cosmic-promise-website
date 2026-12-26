@@ -31,9 +31,9 @@ main{position:relative;z-index:1}.cover{min-height:235mm;display:flex;flex-direc
 .eyebrow{font:700 9pt Arial,sans-serif;letter-spacing:2px;color:#9a7b42;text-transform:uppercase}
 h1,h2{font-family:Georgia,serif;color:#24203d;line-height:1.18}h1{font-size:34pt;max-width:150mm}h2{font-size:23pt;margin:0 0 12mm}
 .subtitle{font-size:15pt;color:#625a76}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin:18mm 0}.meta{border-bottom:1px solid #ded6c6;padding:0 0 3mm}.meta span{display:block;color:#9a7b42;font:8pt Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}.meta strong{font-size:11pt}.brand-line{font:italic 12pt Georgia;color:#9a7b42}
-.chapter{page-break-before:always;break-before:page;position:relative}.chapter h2{border-bottom:2px solid #b89a61;padding-bottom:5mm}.chapter p{margin:0 0 5mm}.chapter ul{padding-left:7mm}.chapter li{margin:0 0 3mm}
+.chapter{page-break-before:always;break-before:page;position:relative;padding-top:14mm}.chapter h2{border-bottom:2px solid #b89a61;padding-bottom:5mm}.chapter p{margin:0 0 5mm}.chapter ul{padding-left:7mm}.chapter li{margin:0 0 3mm}
 table{width:100%;border-collapse:collapse;margin:8mm 0;break-inside:avoid;font-size:9pt}td{border:1px solid #d8d1c4;padding:3mm;vertical-align:top}tr:nth-child(odd){background:#f7f5f1}
-.notice{border-left:3px solid #b89a61;background:#f8f5ef;padding:4mm;font:9pt Arial,sans-serif;color:#554b3c}.closing{page-break-before:always;break-before:page}.signature{margin-top:24mm;border-top:1px solid #b89a61;padding-top:8mm;max-width:85mm}.signature strong,.signature span{display:block}.signature span{font:9pt Arial,sans-serif;color:#756b5d}
+.notice{border-left:3px solid #b89a61;background:#f8f5ef;padding:4mm;font:9pt Arial,sans-serif;color:#554b3c}.closing{page-break-before:always;break-before:page;padding-top:14mm}.signature{margin-top:24mm;border-top:1px solid #b89a61;padding-top:8mm;max-width:85mm}.signature strong,.signature span{display:block}.signature span{font:9pt Arial,sans-serif;color:#756b5d}
 @media screen{body{max-width:210mm;margin:20px auto;padding:22mm 18mm;box-shadow:0 2px 20px #0002}.running-header,.running-footer{position:static;margin:0 0 10mm}.running-footer{margin:10mm 0 0}.watermark{position:fixed}}
 @media print{.cover,.chapter,.closing{orphans:3;widows:3}h2{break-after:avoid}table{break-inside:avoid}}
 `;
