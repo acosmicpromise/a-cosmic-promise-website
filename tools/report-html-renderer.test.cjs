@@ -34,6 +34,13 @@ test('accepts a safe embedded brand logo and rejects unsafe logo sources',()=>{
  const unsafe=renderReportHtml({brand:{logoDataUri:'https://example.com/logo.png'},chapters:[{title:'Chapter'}]});
  assert.doesNotMatch(unsafe,/class="brand-logo"/);
 });
+test('accepts the official embedded SVG brand mark for cover and repeating header',()=>{
+ const svg='data:image/svg+xml;base64,PHN2Zy8+';
+ const html=renderReportHtml({brand:{name:'A Cosmic Promise',logoDataUri:svg},chapters:[{title:'Chapter'}]});
+ assert.equal((html.match(/data:image\\/svg\\+xml;base64/g)||[]).length,2);
+ assert.match(html,/class="cover-logo"/);
+ assert.match(html,/class="brand-logo"/);
+});
 test('does not render an intrusive diagonal watermark',()=>{
  const html=renderReportHtml({chapters:[{title:'Chapter'}]});
  assert.doesNotMatch(html,/class="watermark"/);
