@@ -158,3 +158,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Founder signature text is included only when releaseGateStatus is PASS and an explicit signature value is supplied; otherwise the report displays a withheld notice.
 - The South Indian chart component uses the fixed-sign perimeter, one central brand mark and the established graha colour palette. It renders only placements supplied by validated chart data.
 - HTML output is a print-ready intermediate artifact. Actual PDF creation, visual inspection and page-by-page preflight must be performed in a real browser/rendering environment before release.
+
+
+## Customer report assembly pipeline
+- Assemble only chapters from the report plan and content supplied for those chapters.
+- Include only claims with APPROVED status, explicit approval status and traceable evidence references.
+- Insert South Indian chart HTML only from validated placement data; do not infer or recalculate placements in the renderer.
+- HTML is an intermediate print artifact, not a PDF. Keep PDF generation, page inspection and final release as distinct steps.
+- Report status remains REVIEW when the plan is not ready or unapproved claims are present.
