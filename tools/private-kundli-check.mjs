@@ -51,6 +51,12 @@ function comparePoint(name, actual, expected, isLagna = false) {
     row.referenceStatus = difference <= tolerance ? 'PASS' : 'MISMATCH';
     if (row.referenceStatus === 'MISMATCH') addIssue('FAIL', name + ' longitude differs from reference by ' + row.differenceArcMinutes + ' arcminutes.');
   }
+  if (!isLagna && Number.isFinite(longitude) && Number.isFinite(chart.lagna.longitude)) {
+    const planetSign = Math.floor((((longitude % 360) + 360) % 360) / 30);
+    const ascSign = Math.floor((((chart.lagna.longitude % 360) + 360) % 360) / 30);
+    const expectedHouse = ((planetSign - ascSign + 12) % 12) + 1;
+    if (actual.house !== expectedHouse) addIssue('FAIL', name + ' house does not agree with whole-sign mapping.');
+  }
   const fields = isLagna ? ['sign'] : ['sign','house','navamsaSign','retrograde','nakshatra','pada'];
   for (const field of fields) {
     row[field] = actual[field];
@@ -86,6 +92,9 @@ if (rahu && ketu) {
   const expectedKetu = ((rahu.siderealLon + 180) % 360 + 360) % 360;
   if (angularDifference(expectedKetu, ketu.siderealLon) > 1e-7) addIssue('FAIL', 'Ketu longitude does not equal Rahu plus 180 degrees.');
 }
+
+const expectedNavamsaLagna = expectedFromLongitude(chart.lagna.longitude).navamsaSign;
+if (chart.navamsaLagna?.sign !== expectedNavamsaLagna) addIssue('FAIL', 'Navamsa Ascendant does not agree with the D9 longitude division.');
 
 // Dasha timeline must be chronological and internally contiguous.
 const entries = chart.dashaTimeline?.entries ?? [];
