@@ -85,3 +85,35 @@ Do not mark any planetary fixture as convention-compatible merely because both o
 5. Capture the Horizons full request/response and raw-byte digest only after the convention is frozen.
 
 No reference values have been acquired or certified by this audit.
+
+
+## Exact 2.1.19 source confirmation
+
+The exact tagged TypeScript source was inspected at `cosinekitty/astronomy` tag `v2.1.19` (source commit `f0b9b3730654d66d0292d599f4ea16a1edf0a286`).
+
+This resolves the earlier open question about the third argument to `GeoVector`:
+
+- `GeoVector(body, date, aberration)` **always applies light-travel-time correction** through `BackdatePosition`.
+- The boolean controls only whether aberration correction is applied. The core passes `false`, so its other-planet vectors are light-time corrected but have aberration left uncorrected.
+- `GeoVector` returns the observation time in the vector's `t` field, even though the body position was evaluated at its light-departure (backdated) time.
+- `GeoVector(Body.Moon,...)` is a special case that returns `GeoMoon` directly; it does not use the same `BackdatePosition` path.
+- `GeoMoon` computes its lunar position in the mean equinox of date, precesses it back to J2000 EQJ, and the core then calls `Ecliptic` to convert it to ECT.
+- `Ecliptic` uses the vector's attached time to apply precession, nutation, and true obliquity before producing ECT coordinates.
+- `SunPosition` separately shifts the calculation time by the Sun's light travel time and returns geocentric true-ecliptic-of-date coordinates. The wrapper returns longitude only.
+
+The `AstroTime` constructor treats JavaScript `Date` as UTC, stores UT days from J2000, and calculates TT using the library's Delta-T model. Its documentation describes UT1 and UTC as approximated equal.
+
+### Updated Horizons compatibility rule
+
+For the non-Moon planets, a candidate Horizons comparison must account for:
+1. geocentric Earth centre;
+2. light-time correction enabled;
+3. aberration correction disabled;
+4. output coordinates transformed to the same true ecliptic-of-date (ECT) frame and epoch used by Astronomy Engine;
+5. compatible time-scale treatment.
+
+A Horizons vector request with `VEC_CORR=NONE` is therefore **not compatible** with the core's non-Moon `GeoVector(..., false)` path. A light-time-only Horizons option may be a closer candidate, but its exact semantics and the ECT transformation must be proven before use.
+
+For the Moon, the source path and model differ and must have a separate reference contract. For the Sun, `SunPosition` is its own apparent/light-time-corrected implementation; do not assume it is interchangeable with the planetary `GeoVector` path.
+
+This is a source-level convention audit only. It does not establish numerical accuracy or supply reference values.
