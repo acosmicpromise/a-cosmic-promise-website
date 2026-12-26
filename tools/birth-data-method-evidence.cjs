@@ -14,7 +14,7 @@ function buildBirthDataMethodEvidence({birthInput,options={},engine,generatedAt}
   if(typeof birthInput.timezone!=='string'||!birthInput.timezone.trim()) issues.push('IANA timezone is missing.');
   else {try{new Intl.DateTimeFormat('en-US',{timeZone:birthInput.timezone}).format(new Date(0));}catch{issues.push('IANA timezone is invalid.');}}
  }
- if(typeof options.ayanamsa!=='string'||!options.ayanamsa.trim()) issues.push('Ayanamsa selection is missing.');
+ if(typeof options.ayanamsa!=='string'||!['lahiri','raman','kp'].includes(options.ayanamsa)) issues.push('Ayanamsa selection is missing or unsupported; expected lahiri, raman, or kp.');
  if(typeof options.asOf!=='string'||!Number.isFinite(Date.parse(options.asOf))||!/(?:Z|[+-]\d{2}:\d{2})$/.test(options.asOf)) issues.push('A timezone-aware evaluation timestamp is missing.');
  if(!engine||typeof engine!=='object'||!Object.keys(engine).length) issues.push('Calculation engine metadata is missing.');
  if(typeof generatedAt!=='string'||!Number.isFinite(Date.parse(generatedAt))) issues.push('Report generation timestamp is missing.');
