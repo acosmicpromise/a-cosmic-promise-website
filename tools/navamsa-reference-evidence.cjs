@@ -1,16 +1,22 @@
 const wrap=x=>((x%360)+360)%360;
 function parashariNavamsaSignIndex(siderealLongitude){
  if(!Number.isFinite(siderealLongitude))throw new TypeError('Sidereal longitude must be finite.');
- const lon=wrap(siderealLongitude);\n const signIndex=Math.floor(lon/30),withinSign=Math.floor((lon%30)/3);\n const startOffset=[0,8,4][signIndex%3];\n return (signIndex+startOffset+withinSign)%12;
+ const lon=wrap(siderealLongitude);
+ const segmentSize=30/9;
+ const signIndex=Math.floor(lon/30);
+ const withinSign=Math.floor((lon%30)/segmentSize);
+ const startOffset=[0,8,4][signIndex%3];
+ return (signIndex+startOffset+withinSign)%12;
 }
 function navamsaLongitude(siderealLongitude){
- const lon=wrap(siderealLongitude),segment=30/9,index=Math.floor(lon/segment),within=lon-index*segment;
+ const lon=wrap(siderealLongitude),segmentSize=30/9;
+ const within=lon%segmentSize;
  return wrap(parashariNavamsaSignIndex(lon)*30+within*9);
 }
 function validateNavamsaEvidence({fixtures,metadata}={}){
  const issues=[];
  if(!Array.isArray(fixtures)||!fixtures.length)return {status:'REVIEW',fixtureCount:0,rows:[],issues:['No independent Navamsa fixtures supplied.'],limitations:['No divisional chart comparison performed.']};
- if(metadata?.scheme!=='Parashari' || !metadata?.source || !metadata?.version || !metadata?.ayanamsa || !metadata?.ayanamsaModel)issues.push('Named Parashari scheme, independent source/version and ayanamsa model are required.');
+ if(metadata?.scheme!=='Parashari'||!metadata?.source||!metadata?.version||!metadata?.ayanamsa||!metadata?.ayanamsaModel)issues.push('Named Parashari scheme, independent source/version and ayanamsa model are required.');
  const rows=[],seen=new Set();
  for(let i=0;i<fixtures.length;i++){
   const f=fixtures[i],id=f?.id??String(i),row={id};
