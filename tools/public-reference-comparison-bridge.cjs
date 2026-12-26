@@ -6,6 +6,7 @@ function comparePublicReferencePack({pack,engineSamples,maximumLongitudeDifferen
  if(packCheck.status!=='PASS')return {status:'FAIL',fixtureCount:packCheck.fixtureCount,issues:['Public reference fixture pack failed structural validation.',...packCheck.issues],packStatus:packCheck.status,comparisonPerformed:false,limitations:['No engine comparison was performed because the reference pack did not pass structural validation.']};
  if(!Array.isArray(engineSamples))return {status:'REVIEW',fixtureCount:pack.fixtures.length,issues:['Engine samples must be supplied as an array.'],comparisonPerformed:false,limitations:['No numerical comparison was performed.']};
  const issues=[],byId=new Map();
+ if(engineSamples.length!==pack.fixtures.length)issues.push('Engine sample count must exactly equal the public fixture count.');
  for(let i=0;i<engineSamples.length;i++){
   const s=engineSamples[i];
   if(!s||typeof s!=='object'||Array.isArray(s)||Object.keys(s).some(k=>!ENGINE_KEYS.has(k))){issues.push('Engine sample '+i+' has an invalid shape or unexpected field.');continue;}
