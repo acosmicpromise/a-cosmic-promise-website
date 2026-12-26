@@ -40,3 +40,10 @@ test('private validation report includes a separate birth-data and method proven
   assert.match(source,/buildBirthDataMethodEvidence/);
   assert.match(source,/birthDataAndMethod/);
 });
+
+test('private Kundli runner rejects nonexistent and ambiguous local wall-clock times',()=>{
+ assert.match(source,/local-wall-time-validation\.cjs/);
+ assert.match(source,/localWallTimeCandidates/);
+ assert.match(source,/wallTimeResolution\.status === 'VALID'/);
+ assert.match(source,/wallTimeResolution,/);
+});
