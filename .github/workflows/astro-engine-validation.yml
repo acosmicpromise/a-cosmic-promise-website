@@ -35,6 +35,8 @@ jobs:
         run: node --test tools/planetary-condition.test.cjs
       - name: Run planetary friendship tests
         run: node --test tools/planetary-friendship.test.cjs
+      - name: Run combustion tests
+        run: node --test tools/combustion.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
