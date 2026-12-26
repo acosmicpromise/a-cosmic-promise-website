@@ -1,26 +1,7 @@
 /**
  * Private local Kundli comparison runner.
- *
- * Run locally only. Keep input.json and report.json outside Git.
- * Required local input shape:
- * {
- *   "birthInput": {
- *     "dateOfBirth": "YYYY-MM-DD",
- *     "timeOfBirth": "HH:MM:SS",
- *     "latitude": 0,
- *     "longitude": 0,
- *     "timezone": "Area/City"
- *   },
- *   "options": { "ayanamsa": "lahiri", "asOf": "YYYY-MM-DDT00:00:00.000Z" },
- *   "toleranceArcMinutes": 1,
- *   "reference": {
- *     "Lagna": { "longitude": 0 },
- *     "Sun": { "longitude": 0, "nakshatra": "", "pada": 1 }
- *   }
- * }
- *
- * Longitudes are absolute sidereal degrees (0..360), not degrees within sign.
- * This file intentionally contains no personal birth data or reference chart.
+ * Personal input/reference/report files must remain outside Git and public CI.
+ * Reference longitudes are absolute sidereal degrees in [0, 360).
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { generateKundli } from '@tattvasphere/tattva-astro-core';
@@ -28,89 +9,117 @@ import { generateKundli } from '@tattvasphere/tattva-astro-core';
 const inputPath = process.argv[2] ?? './private-kundli-input.json';
 const outputPath = process.argv[3] ?? './private-kundli-report.json';
 const input = JSON.parse(await readFile(inputPath, 'utf8'));
-
 const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
-if (!birthInput || !reference) {
-  throw new Error('Input must contain birthInput and reference objects.');
-}
+
+function requireValue(ok, message) { if (!ok) throw new Error(message); }
+requireValue(birthInput && reference, 'Input must contain birthInput and reference objects.');
 const date = birthInput.dateOfBirth;
-if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '')) {
-  throw new Error('dateOfBirth must be YYYY-MM-DD.');
-}
+requireValue(/^\\d{4}-\\d{2}-\\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')), 'dateOfBirth must be a valid YYYY-MM-DD date.');
+requireValue(/^\\d{2}:\\d{2}(:\\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeOfBirth must be local wall-clock HH:MM or HH:MM:SS.');
+requireValue(Number.isFinite(birthInput.latitude) && birthInput.latitude >= -90 && birthInput.latitude <= 90, 'latitude must be between -90 and 90.');
+requireValue(Number.isFinite(birthInput.longitude) && birthInput.longitude >= -180 && birthInput.longitude <= 180, 'longitude must be between -180 and 180.');
+requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.includes('/'), 'timezone must be an IANA timezone such as Asia/Kolkata.');
+requireValue(Number.isFinite(toleranceArcMinutes) && toleranceArcMinutes > 0 && toleranceArcMinutes <= 60, 'toleranceArcMinutes must be >0 and <=60.');
 
-const chart = generateKundli(
-  {
-    ...birthInput,
-    dateOfBirth: new Date(date + 'T00:00:00.000Z'),
-  },
-  options
-);
-
+const chart = generateKundli({ ...birthInput, dateOfBirth: new Date(date + 'T00:00:00.000Z') }, options);
 const tolerance = toleranceArcMinutes / 60;
-const angularDifference = (a, b) => {
-  const d = Math.abs(a - b) % 360;
-  return Math.min(d, 360 - d);
-};
+const angularDifference = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
 const rows = [];
-const compare = (name, actualLongitude, expected) => {
-  if (!expected || typeof expected.longitude !== 'number') {
-    rows.push({ point: name, status: 'NOT SUPPLIED', actualLongitude });
-    return;
-  }
-  const difference = angularDifference(actualLongitude, expected.longitude);
-  rows.push({
-    point: name,
-    referenceLongitude: expected.longitude,
-    engineLongitude: actualLongitude,
-    differenceArcMinutes: Number((difference * 60).toFixed(3)),
-    toleranceArcMinutes,
-    status: difference <= tolerance ? 'PASS' : 'MISMATCH',
-  });
-};
+const issues = [];
+const requiredBodies = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+const seen = new Set();
+const addIssue = (level, message) => issues.push({ level, message });
 
-compare('Lagna', chart.lagna.longitude, reference.Lagna);
-for (const planet of chart.planets) {
-  const expected = reference[planet.name];
-  compare(planet.name, planet.siderealLon, expected);
-  const row = rows[rows.length - 1];
-  row.sign = planet.sign;
-  row.nakshatra = planet.nakshatra;
-  row.pada = planet.pada;
-  row.navamsaSign = planet.navamsaSign;
-  row.house = planet.house;
-  row.retrograde = planet.retrograde;
-  if (expected?.nakshatra && expected.nakshatra !== planet.nakshatra) row.nakshatraStatus = 'MISMATCH';
-  if (expected?.pada && expected.pada !== planet.pada) row.padaStatus = 'MISMATCH';
+function comparePoint(name, actual, expected, isLagna = false) {
+  const row = { point: name, engineLongitude: actual.longitude ?? actual.siderealLon };
+  const longitude = row.engineLongitude;
+  if (!Number.isFinite(longitude) || longitude < 0 || longitude >= 360) {
+    row.invariantStatus = 'FAIL';
+    addIssue('FAIL', name + ' longitude is non-finite or outside [0,360).');
+  }
+  if (!expected || typeof expected.longitude !== 'number') {
+    row.referenceStatus = 'NOT SUPPLIED';
+    addIssue('REVIEW', name + ' has no reference longitude.');
+  } else {
+    const difference = angularDifference(longitude, expected.longitude);
+    row.referenceLongitude = expected.longitude;
+    row.differenceArcMinutes = Number((difference * 60).toFixed(3));
+    row.toleranceArcMinutes = toleranceArcMinutes;
+    row.referenceStatus = difference <= tolerance ? 'PASS' : 'MISMATCH';
+    if (row.referenceStatus === 'MISMATCH') addIssue('FAIL', name + ' longitude differs from reference by ' + row.differenceArcMinutes + ' arcminutes.');
+  }
+  const fields = isLagna ? ['sign'] : ['sign','house','navamsaSign','retrograde','nakshatra','pada'];
+  for (const field of fields) {
+    row[field] = actual[field];
+    if (expected?.[field] === undefined) {
+      row[field + 'ReferenceStatus'] = 'NOT SUPPLIED';
+      addIssue('REVIEW', name + ' reference ' + field + ' was not supplied.');
+    } else {
+      const same = actual[field] === expected[field];
+      row[field + 'ReferenceStatus'] = same ? 'PASS' : 'MISMATCH';
+      if (!same) addIssue('FAIL', name + ' ' + field + ' differs from reference.');
+    }
+  }
+  rows.push(row);
 }
 
+comparePoint('Lagna', chart.lagna, reference.Lagna, true);
+for (const planet of chart.planets) {
+  if (seen.has(planet.name)) addIssue('FAIL', 'Duplicate body: ' + planet.name);
+  seen.add(planet.name);
+  comparePoint(planet.name, planet, reference[planet.name]);
+}
+for (const body of requiredBodies) if (!seen.has(body)) addIssue('FAIL', 'Missing body: ' + body);
+
+// In this engine's documented mean-node model, both node positions are retrograde
+// and must remain exactly opposite. A future true-node profile needs its own rule.
+const rahu = chart.planets.find(p => p.name === 'Rahu');
+const ketu = chart.planets.find(p => p.name === 'Ketu');
+if (rahu && ketu) {
+  const nodeSeparation = angularDifference(rahu.siderealLon, ketu.siderealLon);
+  const oppositeError = Math.abs(nodeSeparation - 180);
+  if (oppositeError > 1e-7) addIssue('FAIL', 'Rahu and Ketu are not exactly opposite in the selected engine node model.');
+  if (rahu.retrograde !== true || ketu.retrograde !== true) addIssue('FAIL', 'Mean-node motion flags must mark both Rahu and Ketu retrograde.');
+}
+
+// Dasha timeline must be chronological and internally contiguous.
+const entries = chart.dashaTimeline?.entries ?? [];
+if (!entries.length) addIssue('REVIEW', 'Dasha timeline is missing or empty.');
+for (let i = 0; i < entries.length; i++) {
+  const start = new Date(entries[i].startDate).getTime();
+  const end = new Date(entries[i].endDate).getTime();
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) addIssue('FAIL', 'Invalid Dasha interval at index ' + i + '.');
+  if (i && Math.abs(start - new Date(entries[i-1].endDate).getTime()) > 86400000) addIssue('REVIEW', 'Dasha timeline has a gap or overlap exceeding one day at index ' + i + '.');
+}
+const status = issues.some(x => x.level === 'FAIL') ? 'FAIL' : issues.some(x => x.level === 'REVIEW') ? 'REVIEW' : 'PASS';
 const report = {
+  status,
   generatedAt: new Date().toISOString(),
   engine: chart.engine,
-  configuration: {
-    ayanamsa: options.ayanamsa ?? 'lahiri',
-    houseSystem: chart.engine.houseSystem,
-    toleranceArcMinutes,
-  },
+  configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
+  checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length },
+  issues,
   lagna: chart.lagna,
   navamsaLagna: chart.navamsaLagna,
   moonSign: chart.moonSign,
   sunSign: chart.sunSign,
   planetaryComparisons: rows,
-  dasha: {
-    atBirth: chart.dashaAtBirth,
-    current: chart.currentDasha,
-    timeline: chart.dashaTimeline,
-  },
+  dasha: { atBirth: chart.dashaAtBirth, current: chart.currentDasha, timeline: chart.dashaTimeline },
   yogas: chart.yogas,
   doshas: chart.doshas,
   shadbala: chart.shadbala,
+  releaseEligible: status === 'PASS',
   limitations: [
-    'This report compares only reference fields supplied in the private input file.',
-    'Tradition-dependent rules require separate human review.',
-    'Maandi is not part of the standard KundliResult and requires a separate calculation.',
-    'A PASS means numerical agreement within the configured tolerance, not universal astrological validation.',
-  ],
+    'PASS requires every supplied reference field to match and all implemented invariants to pass.',
+    'An incomplete reference produces REVIEW, never PASS.',
+    'Independent-source provenance and calculation settings must be recorded before release.',
+    'Tradition-dependent yogas, aspects, dignity and interpretation require a separately versioned rule profile.',
+    'Maandi is not included in the standard KundliResult and requires separate validation.',
+    'This runner does not itself prove astrological interpretation or replace qualified review of rule conventions.'
+  ]
 };
 await writeFile(outputPath, JSON.stringify(report, null, 2), { mode: 0o600 });
-console.log(`Private report written to ${outputPath}`);
-console.log(rows.map(r => `${r.point}: ${r.status ?? r.nakshatraStatus ?? 'REVIEW'}`).join('\n'));
+console.log('Private report status: ' + status);
+console.log('Report written to ' + outputPath);
+for (const issue of issues) console.log(issue.level + ': ' + issue.message);
+process.exitCode = status === 'FAIL' ? 1 : 0;
