@@ -5,6 +5,8 @@
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { generateKundli } from '@tattvasphere/tattva-astro-core';
+import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
+const { validateDashaHierarchy } = dashaHierarchy;
 
 const inputPath = process.argv[2] ?? './private-kundli-input.json';
 const outputPath = process.argv[3] ?? './private-kundli-report.json';
@@ -117,13 +119,15 @@ for (let i = 0; i < entries.length; i++) {
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) addIssue('FAIL', 'Invalid Dasha interval at index ' + i + '.');
   if (i && Math.abs(start - new Date(entries[i-1].endDate).getTime()) > 86400000) addIssue('REVIEW', 'Dasha timeline has a gap or overlap exceeding one day at index ' + i + '.');
 }
+const dashaHierarchyResult = validateDashaHierarchy(entries);
+for (const message of dashaHierarchyResult.issues) addIssue('REVIEW', message);
 const status = issues.some(x => x.level === 'FAIL') ? 'FAIL' : issues.some(x => x.level === 'REVIEW') ? 'REVIEW' : 'PASS';
 const report = {
   status,
   generatedAt: new Date().toISOString(),
   engine: chart.engine,
   configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
-  checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length },
+  checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length, dashaHierarchy: dashaHierarchyResult },
   issues,
   lagna: chart.lagna,
   navamsaLagna: chart.navamsaLagna,
