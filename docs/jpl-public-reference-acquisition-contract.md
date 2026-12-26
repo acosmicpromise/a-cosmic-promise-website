@@ -53,3 +53,35 @@ The Sun wrapper does not return ecliptic latitude. The sample generator therefor
 - A successful synthetic test validates code paths only; it is not an accuracy certification.
 
 No customer names, birth dates, times, coordinates, chart data or report contents belong in this dataset.
+
+
+## Pinned Astronomy Engine 2.1.19 semantics audit
+
+The core repository lockfile pins `astronomy-engine` to **2.1.19** (the package manifest permits a compatible semver range, so the lockfile is the effective version record).
+
+The public JavaScript reference for Astronomy Engine documents these relevant semantics:
+
+- A JavaScript `Date` is interpreted as a UTC instant. Its `AstroTime` model approximates UT1 and UTC as equal.
+- The library derives TT from UT using the Espenak–Meeus piecewise polynomial Delta-T model.
+- `Ecliptic(vector)` converts a J2000 mean-equator (EQJ) vector to true ecliptic-of-date (ECT) coordinates.
+- `SunPosition(date)` returns apparent geocentric true-ecliptic-of-date coordinates.
+- `GeoVector` is documented as a geocentric vector; the core calls it with the third argument `false`. The exact meaning and consequences of that boolean must be confirmed against the 2.1.19 source, not inferred from a newer README.
+- The Moon wrapper calls `GeoMoon` then `Ecliptic`, while other planets call `GeoVector(..., false)` then `Ecliptic`.
+
+Sources: Astronomy Engine JavaScript API reference (time model, frames, coordinate transforms and SunPosition): https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md. Package version: https://github.com/cosinekitty/astronomy/blob/master/source/csharp/astronomy.csproj.
+
+### Consequence for Horizons requests
+
+The proposed Horizons vector setup (`REF_SYSTEM=ICRF`, `REF_PLANE=ECLIPTIC`, `VEC_CORR=NONE`) is not established as equivalent to Astronomy Engine's ECT output. ECT is date-dependent and true-of-date; the Horizons request's ICRF/ecliptic configuration may represent a different plane/equinox convention. A geometric vector is also not automatically the same observable as the apparent Sun position.
+
+Do not mark any planetary fixture as convention-compatible merely because both outputs are called geocentric ecliptic longitude/latitude. A conversion must be derived from the exact 2.1.19 source, documented, independently tested, and represented in fixture metadata. Until then, all external numerical comparisons remain REVIEW.
+
+### Open source-level checks
+
+1. Inspect the exact npm 2.1.19 TypeScript implementation for `GeoVector` and the third boolean argument, including light-time and aberration behaviour.
+2. Confirm the exact time argument used internally by each call, including Delta-T handling.
+3. Confirm whether `SunPosition` and `Ecliptic(GeoVector(...))` are numerically on the same ECT realization for the pinned release.
+4. Define the Horizons output mode and frame to match, or implement a separately validated conversion.
+5. Capture the Horizons full request/response and raw-byte digest only after the convention is frozen.
+
+No reference values have been acquired or certified by this audit.
