@@ -64,3 +64,14 @@ These findings are **OPEN / NEEDS INDEPENDENT REFERENCE VALIDATION**. Do not sil
 
 The engine's internal tests and arithmetic consistency checks cannot establish independent astronomical accuracy. Until the reference comparison and human review are complete, chart generation remains validation-only.
 
+
+## Local birth-time and daylight-saving validation — 26 December 2026
+
+The private comparison runner now resolves a supplied civil date, wall-clock time and IANA timezone into candidate UTC instants before calling the engine. It accepts the input only when exactly one UTC instant matches the supplied local clock reading.
+
+- Ordinary local times produce one candidate and may proceed.
+- Spring-forward gaps produce zero candidates and are rejected as nonexistent.
+- Autumn clock rollbacks produce multiple candidates and are rejected as ambiguous until the user supplies an explicit disambiguation policy or a verified UTC instant.
+- Invalid civil dates, clock times and timezone identifiers are rejected.
+
+This prevents the runner from silently treating a nonexistent or ambiguous local time as an ordinary birth instant. It does not alter the underlying engine's timezone resolver. Existing fixtures that intentionally model a DST gap remain historical engine fixtures; the private reference-validation runner now applies the stricter gate.
