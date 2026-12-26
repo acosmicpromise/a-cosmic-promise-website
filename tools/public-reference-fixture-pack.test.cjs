@@ -14,3 +14,12 @@ test('non-HTTPS source is rejected',()=>assert.equal(validatePublicReferenceFixt
 test('invalid digest is rejected',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,rawResponseSha256:'bad'}]}).status,'FAIL'));
 test('mismatched time convention is rejected',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,timeScale:'UTC'}]}).status,'FAIL'));
 test('invalid body and out-of-range longitude are rejected',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,body:'Chiron',referenceLongitudeDeg:360}]}).status,'FAIL'));
+
+test('Sun fixture explicitly represents unavailable latitude as null',()=>{
+ const sun={...fixture,id:'sun-epoch-2026',body:'Sun',referenceLatitudeDeg:null};
+ assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[sun]}).status,'PASS');
+});
+test('Sun fixture rejects invented numeric latitude',()=>{
+ const sun={...fixture,id:'sun-epoch-2026',body:'Sun',referenceLatitudeDeg:0};
+ assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[sun]}).status,'FAIL');
+});
