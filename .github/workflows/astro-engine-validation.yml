@@ -29,6 +29,8 @@ jobs:
         run: node --test tools/d1-evidence.test.cjs
       - name: Run report claim tests
         run: node --test tools/report-claims.test.cjs
+      - name: Run planetary profile tests
+        run: node --test tools/planetary-profiles.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
