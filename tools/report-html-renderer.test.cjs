@@ -37,7 +37,7 @@ test('accepts a safe embedded brand logo and rejects unsafe logo sources',()=>{
 test('accepts the official embedded SVG brand mark for cover and repeating header',()=>{
  const svg='data:image/svg+xml;base64,PHN2Zy8+';
  const html=renderReportHtml({brand:{name:'A Cosmic Promise',logoDataUri:svg},chapters:[{title:'Chapter'}]});
- assert.equal((html.match(/data:image\\/svg\\+xml;base64/g)||[]).length,2);
+ assert.equal(html.split(svg).length-1,2);
  assert.match(html,/class="cover-logo"/);
  assert.match(html,/class="brand-logo"/);
 });
