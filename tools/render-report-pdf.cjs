@@ -10,6 +10,7 @@ async function main(){
  const modules=[...new Set(REQUIRED_SECTIONS)].map(module=>({module,status:'PASS'}));
  const reportPlan={status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart Overview',status:'READY_FOR_DRAFT'},{id:'methodology',title:'Methodology and Limitations',status:'READY_FOR_DRAFT'}]};
  const logoPath=process.env.ACP_LOGO_PATH;
+ if(!logoPath) throw new Error('ACP_LOGO_PATH must be set to the official brand mark');
  const logoExtension=logoPath?path.extname(logoPath).slice(1).toLowerCase():'';
  const logoMime=logoExtension==='jpg'||logoExtension==='jpeg'?'jpeg':logoExtension==='svg'?'svg+xml':logoExtension;
  if(logoPath&&!['png','jpeg','webp','svg+xml'].includes(logoMime)) throw new Error('ACP_LOGO_PATH must point to a PNG, JPEG, WebP or SVG image');
@@ -30,6 +31,8 @@ async function main(){
  try{
   const page=await browser.newPage({viewport:{width:1280,height:1600},deviceScaleFactor:1});
   await page.setContent(report.html,{waitUntil:'networkidle'});
+  const logoState=await page.locator('.cover-logo').evaluate(img=>({complete:img.complete,naturalWidth:img.naturalWidth,naturalHeight:img.naturalHeight}));
+  if(!logoState.complete||logoState.naturalWidth<1||logoState.naturalHeight<1) throw new Error('Official cover logo did not load in Chromium');
   await page.emulateMedia({media:'print'});
   await page.pdf({path:out,format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false});
   const title=await page.title();
