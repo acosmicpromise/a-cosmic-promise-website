@@ -22,3 +22,11 @@ test('a failed upstream module propagates FAIL',()=>{
 test('requires source-backed synthesis profile',()=>{
  assert.throws(()=>buildIntegratedEvidence({modules:complete,profile:{}}),/source-backed/);
 });
+
+test('birth-data-and-method is a first-class integrated evidence module',()=>{
+ assert.ok(MODULES.includes('birth-data-and-method'));
+ const modules={...complete,'birth-data-and-method':{status:'REVIEW',evidenceRefs:[]}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.reviewModules.includes('birth-data-and-method'));
+});
