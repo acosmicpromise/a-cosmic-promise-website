@@ -37,5 +37,5 @@ test('every configured graha aspect offset is preserved for all twelve source ho
 });
 test('wraparound aspects land in houses 1 and 12 correctly',()=>{
  assert.deepEqual(r.aspectsFromHouse('Saturn',4).map(x=>x.targetHouse),[6,10,1]);
- assert.deepEqual(r.aspectsFromHouse('Mars',5).map(x=>x.targetHouse),[8,12,1]);
+ assert.deepEqual(r.aspectsFromHouse('Mars',5).map(x=>x.targetHouse),[8,11,12]);
 });
