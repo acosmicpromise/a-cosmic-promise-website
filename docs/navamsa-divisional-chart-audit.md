@@ -19,20 +19,8 @@ The evidence gate requires an explicitly named Parashari scheme, named ayanamsa/
 
 Swiss Ephemeris documentation describes multiple ayanamsha definitions and notes that long-period precision depends on how precession and the ecliptic reference plane are treated. Therefore, the reference profile must record the exact sidereal mode and ecliptic/equinox convention, not merely the label "Lahiri".
 
-## Newly identified core mapping defect
+## Clarification: the core's global-segment formula is equivalent
 
-A deeper rule-level audit found that the core's current `navamsaIndex` implementation simply takes the global 3° segment index modulo 12. That is not the Parashari sign-start rule for all signs. Under the commonly used Parashari sequence:
-- Movable signs begin D9 from the same sign.
-- Fixed signs begin D9 from the ninth sign.
-- Dual signs begin D9 from the fifth sign.
+A closer algebraic check shows that the core's original global 3°20′ segment index modulo 12 is mathematically equivalent to the Parashari sign-start rule: each 30° sign contains nine Navamsas, so the global index naturally begins movable signs from themselves, fixed signs from their ninth, and dual signs from their fifth. The earlier concern that this was a core defect was incorrect and is withdrawn. No Navamsa core defect is currently established by this audit.
 
-The website-branch reference helper and tests have been corrected to model these three starting rules independently. This is now an explicit **core defect candidate**, not a closed validation item. The website repository has no permission to modify the separate core repository, so the defect has not been fixed in production calculation code. A protected-core owner must review and implement the correction, then rerun independent fixtures.
-
-The prior simple "every 3° advances by one sign" test was insufficient because it reproduced the same global-index assumption as the core. It has been replaced by tests across movable, fixed and dual signs. Do not treat the earlier D9 PASS as validation of the old core mapping.
-
-## Source basis for the Parashari rule
-
-The rule used by the corrected validation helper is BPHS Chapter 6, verse 12: movable signs count from themselves, fixed signs from the ninth, and dual signs from the fifth. The chapter text and translation are recorded in the independent source references listed below. The core implementation must be reviewed against the chosen edition/translation before any correction is merged.
-
-- https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Shastra_%28Vol._1%29.pdf#page=71
-- https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-6
+The website validator expresses the same rule explicitly by sign modality so that the reasoning is transparent and testable. Regression samples use the exact 30°/9 segment width and avoid floating-point ambiguity at exact boundaries. Independent chart fixtures are still required to validate the upstream sidereal longitude and the complete D9 pipeline.
