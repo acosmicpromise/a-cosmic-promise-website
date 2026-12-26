@@ -77,6 +77,23 @@ jobs:
         run: node --test tools/south-indian-chart-html.test.cjs
       - name: Run customer report assembler tests
         run: node --test tools/customer-report-assembler.test.cjs
+      - name: Test PDF rendering harness
+        run: node --test tools/render-report-pdf.test.cjs
+      - name: Install PDF rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Render sample PDF
+        run: node tools/render-report-pdf.cjs /tmp/a-cosmic-promise-sample.pdf
+      - name: Upload sample PDF and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: a-cosmic-promise-rendering-fixture
+          path: |
+            /tmp/a-cosmic-promise-sample.pdf
+            /tmp/a-cosmic-promise-sample-first-page.png
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
