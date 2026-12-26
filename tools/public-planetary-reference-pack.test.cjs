@@ -1,0 +1,16 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validatePublicPlanetaryReferencePack}=require('./public-planetary-reference-pack.cjs');
+const metadata={provider:'JPL Horizons',model:'JPL planetary ephemeris',version:'DE441',referenceFrame:'ICRF',equinox:'J2000',timeScale:'TDB',center:'500@399',correctionMode:'NONE',retrievedAt:'2026-12-26T00:00:00Z'};
+const fixture={id:'mars-epoch-2026',body:'Mars',utc:'2026-01-01T00:00:00Z',referenceLongitudeDeg:120.1,referenceLatitudeDeg:1.2,referenceFrame:'ICRF',equinox:'J2000',timeScale:'TDB',center:'500@399',correctionMode:'NONE',sourceUrl:'https://ssd.jpl.nasa.gov/api/horizons.api',retrievedAt:'2026-12-26T00:00:00Z',rawResponseSha256:'a'.repeat(64)};
+const pack={schemaVersion:1,datasetId:'public-epoch-2026',metadata,fixtures:[fixture]};
+const observation={id:fixture.id,body:fixture.body,utc:fixture.utc,longitudeDeg:120.1001,latitudeDeg:1.2001};
+test('joins exact fixture IDs and returns planetary comparison PASS',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation]}).status,'PASS'));
+test('structural failure blocks numerical comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack:{...pack,birthDate:'private'},engineObservations:[observation]}).status,'REVIEW'));
+test('missing engine observation remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[]}).status,'REVIEW'));
+test('unexpected engine observation remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation,{...observation,id:'extra'}]}).status,'REVIEW'));
+test('duplicate engine observation ID remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation,observation]}).status,'REVIEW'));
+test('body mismatch blocks comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,body:'Venus'}]}).status,'REVIEW'));
+test('UTC mismatch blocks comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,utc:'2026-01-02T00:00:00Z'}]}).status,'REVIEW'));
+test('angular mismatch fails',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,longitudeDeg:121}]}).status,'FAIL'));
+test('invalid numeric engine output fails closed',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,latitudeDeg:NaN}]}).status,'FAIL'));
