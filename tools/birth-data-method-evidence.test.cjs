@@ -23,3 +23,12 @@ test('does not describe provenance completeness as astronomy validation',()=>{
  const x=buildBirthDataMethodEvidence({birthInput:input,options,engine,generatedAt});
  assert.ok(x.limitations.some(s=>s.includes('does not certify astronomical accuracy')));
 });
+
+test('rejects unsupported ayanamsa labels instead of passing provenance',()=>{
+ for(const ayanamsa of ['made-up','lahiri-approx','',null]){
+  const x=buildBirthDataMethodEvidence({birthInput:input,options:{...options,ayanamsa},engine,generatedAt});
+  assert.equal(x.status,'REVIEW',String(ayanamsa));
+  assert.ok(x.issues.some(s=>s.includes('unsupported')));
+  assert.deepEqual(x.evidenceRefs,[]);
+ }
+});
