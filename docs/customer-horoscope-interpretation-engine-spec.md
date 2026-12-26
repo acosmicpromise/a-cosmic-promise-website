@@ -179,3 +179,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - The private birth-data-and-method evidence module checks structural completeness of the local birth-input record, IANA timezone, coordinates, ayanamsa, fixed evaluation timestamp and engine metadata. Its PASS state confirms provenance completeness only; it is not an independent astronomical comparison or geocoding certificate.
 - The life-area synthesis assembler groups only claims with APPROVED status, APPROVED review status, a source-backed rule profile and traceable evidence references. Career, wealth, relationships, health, education and home each have declared minimum evidence modules.
 - A life area remains NOT_ASSESSED until its approved claims collectively cover every required module. The assembler does not create narrative prose or event predictions. Missing evidence remains REVIEW.
+
+
+## Functional benefic/malefic classification gate
+- Derive each classical graha's whole-sign house ownership from the D1 Ascendant and the configured sign-lord table.
+- Functional benefic/malefic, mixed, neutral and yogakaraka labels require an explicit ascendant-specific, versioned, source-backed profile.
+- The profile must state how it handles kendradhipati, trikona, dusthana, maraka and mixed lordships; no universal shortcut is assumed.
+- If the profile is absent or does not cover a graha, show "Not assessed". Nodes remain not assessed unless a separate named convention is configured.
+- Functional nature is not a strength score and does not by itself generate a life-event prediction. Placement, dignity, aspects, divisional evidence and Dasha context remain separate.
