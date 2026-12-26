@@ -12,7 +12,7 @@ function assembleShadbala({planet,components,profile}){
  const rows=COMPONENTS.map(name=>{
   const item=components[name];
   if(!item) return {name,status:'NOT_ASSESSED',value:null,reason:'No validated calculation supplied.'};
-  if(item.status!=='PASS'||!Number.isFinite(item.value)||typeof item.source!=='string'||!item.source.trim()||typeof item.method!=='string'||!item.method.trim()){
+  if(item.status!=='PASS'||!Number.isFinite(item.value)||typeof item.source!=='string'||!item.source.trim()||typeof item.method!=='string'||!item.method.trim()||(item.unit!==undefined&&item.unit!==profile.unit)){
    return {name,status:'REVIEW',value:null,reason:'Value must include PASS status, finite numeric result, source and method.'};
   }
   return {name,status:'PASS',value:item.value,unit:item.unit??profile.unit,source:item.source,method:item.method,evidenceId:item.evidenceId??null};
