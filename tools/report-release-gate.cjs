@@ -7,7 +7,7 @@ function evaluateReportRelease(evidence){
  if(!evidence||typeof evidence!=='object') throw new TypeError('Release evidence object is required');
  const checks=REQUIRED.map(key=>{
   const item=evidence[key];
-  const ok=!!item&&item.status==='PASS'&&item.evidenceRef;
+  const ok=!!item&&item.status==='PASS'&&typeof item.evidenceRef==='string'&&item.evidenceRef.trim().length>0;
   return {gate:key,status:ok?'PASS':item?.status==='FAIL'?'FAIL':'REVIEW',evidenceRef:item?.evidenceRef??null,reason:ok?null:item?.reason??'Required evidence or approval is missing.'};
  });
  const status=checks.some(x=>x.status==='FAIL')?'FAIL':checks.every(x=>x.status==='PASS')?'PASS':'REVIEW';
