@@ -30,3 +30,11 @@ test('birth-data-and-method is a first-class integrated evidence module',()=>{
  assert.equal(x.status,'REVIEW');
  assert.ok(x.reviewModules.includes('birth-data-and-method'));
 });
+
+test('life-area-synthesis is a first-class integrated evidence module',()=>{
+ assert.ok(MODULES.includes('life-area-synthesis'));
+ const modules={...complete,'life-area-synthesis':{status:'REVIEW',evidenceRefs:[]}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.reviewModules.includes('life-area-synthesis'));
+});
