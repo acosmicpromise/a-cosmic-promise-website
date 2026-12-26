@@ -150,3 +150,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Missing inspection evidence is REVIEW, never an assumed PASS.
 - Founder signature is prohibited unless the complete report release gate is PASS.
 - The preflight validator consumes renderer inspection metadata; it is not itself a PDF renderer or pixel-level inspection tool.
+
+
+## Print-ready report presentation implementation
+- The dependency-free HTML renderer produces an A4 print stylesheet, cover page, chapter breaks, repeating brand watermark, running header and footer, metadata, tables and assessment disclosures.
+- Customer-supplied and generated text must be HTML-escaped before rendering.
+- Founder signature text is included only when releaseGateStatus is PASS and an explicit signature value is supplied; otherwise the report displays a withheld notice.
+- The South Indian chart component uses the fixed-sign perimeter, one central brand mark and the established graha colour palette. It renders only placements supplied by validated chart data.
+- HTML output is a print-ready intermediate artifact. Actual PDF creation, visual inspection and page-by-page preflight must be performed in a real browser/rendering environment before release.
