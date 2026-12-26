@@ -9,7 +9,7 @@ test('builds D9 houses, lords, occupants and aspects from Navamsa signs',()=>{
  assert.equal(x.houses[0].lord,'Saturn');
  assert.equal(x.houses[11].sign,'Capricorn');
  assert.deepEqual(x.houses[11].occupants,['Saturn','Rahu']);
- assert.deepEqual(x.planets.find(p=>p.name==='Saturn').aspectsCast.map(a=>a.targetHouse),[3,7,12]);
+ assert.deepEqual(x.planets.find(p=>p.name==='Saturn').aspectsCast.map(a=>a.targetHouse),[2,6,9]);
  assert.equal(x.chart,'D9');
 });
 test('rejects unknown signs and duplicate planets',()=>{
