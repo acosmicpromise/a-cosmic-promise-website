@@ -90,3 +90,12 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Every D9 statement must cite its D9 rule profile and source placements, just as D1 statements cite their own evidence.
 - Moolatrikona ranges require a named profile with exact degree boundaries and endpoint policy. Without it, display "Not assessed".
 - A combined planetary condition dossier must keep dignity, combustion, Moolatrikona, friendship, retrograde state and avasthas as separate fields. It must not create an unvalidated composite score or equate these fields with Shadbala.
+
+
+## Shadbala calculation and reporting requirements
+- Report all six components separately: Sthana Bala, Dig Bala, Kala Bala, Cheshta Bala, Naisargika Bala and Drik Bala.
+- Each component must record the exact method profile, unit, input evidence, calculation method and source.
+- A Shadbala total may be displayed only when all six components are calculated by validated modules under the same compatible method profile and unit.
+- Missing components must be shown as "Not assessed"; do not estimate, interpolate or substitute dignity labels.
+- Never equate sign dignity, combustion, friendship or retrogression directly with Shadbala.
+- Any minimum required Bala or interpretation threshold must be attributed to a named source and convention profile.
