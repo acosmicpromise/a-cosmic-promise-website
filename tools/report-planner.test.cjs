@@ -15,7 +15,7 @@ test('plans all major chapters and holds sections whose evidence is genuinely ab
  assert.ok(!x.chapters.some(c=>c.missingModules.includes('house-and-lord-analysis')));
 });
 test('missing or held evidence holds relevant chapters',()=>{
- const x=planHoroscopeReport({evidenceGraph:{modules:[{module:'d1',status:'PASS'}]}});
+ const x=planHoroscopeReport({evidenceGraph:{status:'REVIEW',modules:[{module:'d1',status:'PASS'}]}});
  assert.equal(x.status,'REVIEW');
  assert.ok(x.chapters.some(c=>c.status==='REVIEW'));
 });
@@ -23,8 +23,9 @@ test('signature remains withheld before final release',()=>{
  const x=planHoroscopeReport({evidenceGraph:{modules:[]}});
  assert.equal(x.rendering.founderSignature,'WITHHELD_UNTIL_FINAL_RELEASE_PASS');
 });
-test('requires integrated evidence graph',()=>{
+test('requires integrated evidence graph with an overall status',()=>{
  assert.throws(()=>planHoroscopeReport({}),/evidence graph/);
+ assert.throws(()=>planHoroscopeReport({evidenceGraph:{modules:[]}}),/overall status/);
 });
 
 test('resolves D1, D9 and Vimshottari aliases against integrated evidence modules',()=>{
@@ -42,4 +43,12 @@ test('resolves D1, D9 and Vimshottari aliases against integrated evidence module
  assert.ok(!dasha.missingModules.includes('vimshottari-dasha'));
  assert.ok(x.chapters.some(c=>c.missingModules.includes('birth-data-and-method')));
  assert.ok(x.chapters.some(c=>c.missingModules.includes('life-area-synthesis')));
+});
+
+test('propagates a failed upstream evidence graph to report release status',()=>{
+ const modules=Object.fromEntries(MODULES.map(module=>[module,{status:'PASS',evidenceRefs:['fixture:'+module]}]));
+ const graph=buildIntegratedEvidence({modules,profile:{id:'planner-fail-fixture-v1',source:'Test fixture only'}});
+ const failed={...graph,status:'FAIL'};
+ const x=planHoroscopeReport({evidenceGraph:failed});
+ assert.equal(x.status,'FAIL');
 });
