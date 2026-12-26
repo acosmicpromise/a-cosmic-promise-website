@@ -27,7 +27,7 @@ test('private Kundli runner applies nested Dasha hierarchy validation',()=>{
 });
 
 test('private Dasha comparison requires a reproducible timezone-aware as-of instant',()=>{
-  assert.match(source,/options\.asOf === 'string'/);
+  assert.match(source,/isTimezoneAwareIsoTimestamp\(options\.asOf\)/);
   assert.match(source,/explicit ISO timestamp with timezone/);
 });
 
