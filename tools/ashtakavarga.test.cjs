@@ -15,7 +15,7 @@ test('incomplete rows remain REVIEW and are not fabricated',()=>{
  assert.equal(x.sarvashtakavarga,null);
 });
 test('invalid bindu values and missing source profile are rejected or reviewed',()=>{
- const bad={...rows,Sun:[...rows.Sun.slice(0,11),9]};
+ const bad={...rows,Sun:{...rows.Sun,values:[...rows.Sun.values.slice(0,11),9]}};
  assert.equal(assembleAshtakavarga({bhinnashtakavarga:bad,profile}).status,'REVIEW');
  assert.throws(()=>assembleAshtakavarga({bhinnashtakavarga:rows,profile:{}}),/approved/);
 });
