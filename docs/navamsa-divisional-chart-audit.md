@@ -29,3 +29,10 @@ A deeper rule-level audit found that the core's current `navamsaIndex` implement
 The website-branch reference helper and tests have been corrected to model these three starting rules independently. This is now an explicit **core defect candidate**, not a closed validation item. The website repository has no permission to modify the separate core repository, so the defect has not been fixed in production calculation code. A protected-core owner must review and implement the correction, then rerun independent fixtures.
 
 The prior simple "every 3° advances by one sign" test was insufficient because it reproduced the same global-index assumption as the core. It has been replaced by tests across movable, fixed and dual signs. Do not treat the earlier D9 PASS as validation of the old core mapping.
+
+## Source basis for the Parashari rule
+
+The rule used by the corrected validation helper is BPHS Chapter 6, verse 12: movable signs count from themselves, fixed signs from the ninth, and dual signs from the fifth. The chapter text and translation are recorded in the independent source references listed below. The core implementation must be reviewed against the chosen edition/translation before any correction is merged.
+
+- https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Shastra_%28Vol._1%29.pdf#page=71
+- https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-6
