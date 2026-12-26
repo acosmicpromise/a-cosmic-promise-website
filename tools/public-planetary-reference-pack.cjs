@@ -13,10 +13,13 @@ function validatePublicPlanetaryReferencePack({pack,engineObservations,maximumLo
  const expectedIds=new Set(pack.fixtures.map(f=>f.id));
  for(const id of expectedIds)if(!byId.has(id))issues.push('Missing engine observation for fixture '+id+'.');
  for(const id of byId.keys())if(!expectedIds.has(id))issues.push('Unexpected engine observation id '+id+'.');
- if(issues.length)return {status:'REVIEW',structureStatus:'PASS',fixtureCount:pack.fixtures.length,issues,limitations:['Numerical comparison was not performed because engine observations did not exactly match fixture IDs.']};
+ for(const f of pack.fixtures){
+  const o=byId.get(f.id);
+  if(o&&(o.body!==f.body||o.utc!==f.utc))issues.push('Engine observation body or UTC does not match fixture '+f.id+'.');
+ }
+ if(issues.length)return {status:'REVIEW',structureStatus:'PASS',fixtureCount:pack.fixtures.length,issues,limitations:['Numerical comparison was not performed because engine observations did not exactly match fixture IDs, bodies and UTC instants.']};
  const fixtures=pack.fixtures.map(f=>{
   const o=byId.get(f.id);
-  if(o.body!==f.body||o.utc!==f.utc)return {...f,engineLongitudeDeg:NaN,engineLatitudeDeg:NaN};
   return {...f,engineLongitudeDeg:o.longitudeDeg,engineLatitudeDeg:o.latitudeDeg};
  });
  const comparisonMetadata={...pack.metadata};
