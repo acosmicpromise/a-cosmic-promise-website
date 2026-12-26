@@ -46,3 +46,11 @@ test('functionalNature is a first-class integrated evidence module',()=>{
  assert.equal(x.status,'REVIEW');
  assert.ok(x.reviewModules.includes('functionalNature'));
 });
+
+test('claim-contradictions is a first-class integrated evidence module',()=>{
+ assert.ok(MODULES.includes('claim-contradictions'));
+ const modules={...complete,'claim-contradictions':{status:'REVIEW',evidenceRefs:[]}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.reviewModules.includes('claim-contradictions'));
+});
