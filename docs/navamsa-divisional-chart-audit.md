@@ -18,3 +18,14 @@ The evidence gate requires an explicitly named Parashari scheme, named ayanamsa/
 ## Reference-method warning
 
 Swiss Ephemeris documentation describes multiple ayanamsha definitions and notes that long-period precision depends on how precession and the ecliptic reference plane are treated. Therefore, the reference profile must record the exact sidereal mode and ecliptic/equinox convention, not merely the label "Lahiri".
+
+## Newly identified core mapping defect
+
+A deeper rule-level audit found that the core's current `navamsaIndex` implementation simply takes the global 3° segment index modulo 12. That is not the Parashari sign-start rule for all signs. Under the commonly used Parashari sequence:
+- Movable signs begin D9 from the same sign.
+- Fixed signs begin D9 from the ninth sign.
+- Dual signs begin D9 from the fifth sign.
+
+The website-branch reference helper and tests have been corrected to model these three starting rules independently. This is now an explicit **core defect candidate**, not a closed validation item. The website repository has no permission to modify the separate core repository, so the defect has not been fixed in production calculation code. A protected-core owner must review and implement the correction, then rerun independent fixtures.
+
+The prior simple "every 3° advances by one sign" test was insufficient because it reproduced the same global-index assumption as the core. It has been replaced by tests across movable, fixed and dual signs. Do not treat the earlier D9 PASS as validation of the old core mapping.
