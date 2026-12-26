@@ -53,6 +53,8 @@ jobs:
         run: node --test tools/ashtakavarga.test.cjs
       - name: Run yoga rule tests
         run: node --test tools/yoga-rules.test.cjs
+      - name: Run dosha rule tests
+        run: node --test tools/dosha-rules.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
