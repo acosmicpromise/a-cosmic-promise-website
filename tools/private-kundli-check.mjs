@@ -6,6 +6,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { generateKundli } from '@tattvasphere/tattva-astro-core';
 import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
+import birthDataMethod from './birth-data-method-evidence.cjs';
 const { validateDashaHierarchy } = dashaHierarchy;
 
 const inputPath = process.argv[2] ?? './private-kundli-input.json';
@@ -123,9 +124,12 @@ for (let i = 0; i < entries.length; i++) {
 const dashaHierarchyResult = validateDashaHierarchy(entries);
 for (const message of dashaHierarchyResult.issues) addIssue('REVIEW', message);
 const status = issues.some(x => x.level === 'FAIL') ? 'FAIL' : issues.some(x => x.level === 'REVIEW') ? 'REVIEW' : 'PASS';
+const generatedAt = new Date().toISOString();
+const birthDataAndMethod = birthDataMethod.buildBirthDataMethodEvidence({birthInput, options:{...options,ayanamsa:options.ayanamsa??'lahiri'}, engine:chart.engine, generatedAt});
 const report = {
   status,
-  generatedAt: new Date().toISOString(),
+  generatedAt,
+  birthDataAndMethod,
   engine: chart.engine,
   configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', asOf: options.asOf, houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
   checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length, dashaHierarchy: dashaHierarchyResult },
