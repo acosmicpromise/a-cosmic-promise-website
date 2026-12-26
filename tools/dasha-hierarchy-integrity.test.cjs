@@ -15,6 +15,7 @@ function validTimeline(){
  const mahadashas=periods(start,9,9*day);
  for(const md of mahadashas){
   md.antardashas=periods(Date.parse(md.startDate),9,day);
+  md.antardashas.forEach(ad=>{ad.isCurrent=md.isCurrent&&ad.isCurrent;});
   const active=md.antardashas[2];
   if(md.isCurrent) active.pratyantardashas=periods(Date.parse(active.startDate),9,day/9);
  }
