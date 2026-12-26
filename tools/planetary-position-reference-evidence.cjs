@@ -12,7 +12,7 @@ function validatePlanetaryPositionEvidence({fixtures,metadata,maximumLongitudeDi
  for(let i=0;i<fixtures.length;i++){
   const f=fixtures[i],id=f?.id??String(i),row={id};
   if(seen.has(id)){row.status='INVALID';row.issue='Duplicate fixture ID.';issues.push('Duplicate fixture ID: '+id+'.');rows.push(row);continue;}seen.add(id);
-  const valid=f&&ALLOWED_BODIES.has(f.body)&&Number.isFinite(Date.parse(f.utc))&&Number.isFinite(f.referenceLongitudeDeg)&&Number.isFinite(f.engineLongitudeDeg)&&Number.isFinite(f.referenceLatitudeDeg)&&Number.isFinite(f.engineLatitudeDeg)&&f.referenceLongitudeDeg>=0&&f.referenceLongitudeDeg<360&&f.engineLongitudeDeg>=0&&f.engineLongitudeDeg<360&&Math.abs(f.referenceLatitudeDeg)<=90&&Math.abs(f.engineLatitudeDeg)<=90;
+  const latitudeValid=f?.body==='Sun'?f.referenceLatitudeDeg===null&&f.engineLatitudeDeg===null:Number.isFinite(f?.referenceLatitudeDeg)&&Number.isFinite(f?.engineLatitudeDeg)&&Math.abs(f.referenceLatitudeDeg)<=90&&Math.abs(f.engineLatitudeDeg)<=90;\n  const valid=f&&ALLOWED_BODIES.has(f.body)&&Number.isFinite(Date.parse(f.utc))&&Number.isFinite(f.referenceLongitudeDeg)&&Number.isFinite(f.engineLongitudeDeg)&&latitudeValid&&f.referenceLongitudeDeg>=0&&f.referenceLongitudeDeg<360&&f.engineLongitudeDeg>=0&&f.engineLongitudeDeg<360;
   if(!valid){row.status='INVALID';row.issue='Fixture needs supported body, UTC, longitudes in [0,360), and latitudes in [-90,90].';issues.push('Fixture '+id+' is invalid.');rows.push(row);continue;}
   const conventionFields=['referenceFrame','equinox','timeScale','center','correctionMode'];
   const mismatched=conventionFields.filter(k=>!f[k]||f[k]!==metadata?.[k]);
