@@ -9,7 +9,9 @@ test('PDF renderer uses Chromium print-to-PDF and keeps fixture clearly non-cust
  assert.match(source,/NOT FOR CUSTOMER USE/);
  assert.match(source,/customerData:false/);
  assert.match(source,/logoExtension==='svg'\?'svg\\+xml'/);
- assert.match(source,/ACP_LOGO_PATH/);
+ assert.match(source,/ACP_LOGO_PATH must be set to the official brand mark/);
+ assert.match(source,/naturalWidth<1/);
+ assert.match(source,/Official cover logo did not load in Chromium/);
 });
 test('PDF renderer verifies PDF signature and page count',()=>{
  assert.match(source,/\%PDF-/);
