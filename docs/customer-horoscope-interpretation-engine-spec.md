@@ -133,3 +133,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - D1 and D9 evidence must remain distinguishable; do not flatten divisional placements into a single chart.
 - Contradictory or tradition-dependent indications must be presented as competing interpretations with source profiles, not silently reconciled.
 - The evidence graph does not itself authorize narrative or event prediction. Each interpretive claim needs a separately versioned rule, cited evidence and review status.
+
+
+## Long-form customer report structure
+- Plan a detailed report with separate chapters for the birth chart, twelve houses, grahas, D9, yogas, doshas, Dasha, Shadbala, Ashtakavarga and major life areas.
+- Each chapter declares its required evidence modules. Missing or held modules mark the chapter REVIEW.
+- Chapter planning is not narrative generation and does not certify astrology.
+- Watermark and brand footer are required on every rendered page, including appendices and continuation pages.
+- Founder signature remains withheld until the complete report release gate passes, including independent reference checks and final PDF rendering review.
