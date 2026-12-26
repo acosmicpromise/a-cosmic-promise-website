@@ -1,0 +1,51 @@
+# Customer Horoscope Interpretation Engine — v1 specification
+
+## Goal
+Generate a readable, evidence-traceable Jyotisha report. Every interpretive sentence must point to chart facts and a named rule profile. A beautiful PDF is not evidence of a correct chart.
+
+## Required report sequence
+1. Birth-data and calculation profile: civil date, local time, place coordinates, IANA timezone, ayanamsa, house system, node mode, engine/version, calculation timestamp.
+2. D1 South Indian fixed-sign chart with one brand mark only in the centre; houses numbered from the Ascendant.
+3. Planet-by-planet table: sign, exact longitude, house, nakshatra/pada, D9 sign, retrograde status, sign lord, dignity (only where rule table is configured), combustion (only where orb rules are configured).
+4. House-by-house reading: house sign, house lord, lord placement, occupants, graha drishti received, and evidence-backed themes.
+5. Graha drishti: each classical planet's targets and the planets/houses receiving its aspect, with the selected Parashari rule profile named.
+6. Yoga and dosha register: present / absent / not assessed, rule reference, contributing placements, cancellation conditions, and caveats.
+7. Strength section: Shadbala values with units and source method; no invented scores. Dignity and Shadbala are distinct measures.
+8. Dasha section: birth balance, Mahadasha/Antardasha timeline, as-of timestamp, source calculation.
+9. Integrated synthesis: career, finances, relationships, education, health, family, spiritual interests. Each paragraph includes chart evidence and distinguishes potential from certainty.
+10. Summary, practical reflection, glossary, methodology and limitations.
+11. Astrologer signature block: T R BALAJI — Founder & Astrologer. Signature image only if explicitly supplied/approved.
+
+## Rule profiles and conventions
+- Default D1 house mapping: whole-sign houses, explicitly disclosed.
+- Default classical Parashari aspects: Sun, Moon, Mercury, Venus 7th; Mars 4th/7th/8th; Jupiter 5th/7th/9th; Saturn 3rd/7th/10th.
+- Rahu/Ketu aspects excluded by default; selectable profile may be added only with explicit tradition label.
+- Nodes: engine's mean-node mode marks Rahu and Ketu retrograde. Do not infer motion labels from a generic UI default.
+- D9 is calculated from longitude subdivisions; D9 house placement requires a D9 ascendant and D9 sign mapping.
+- Dignity, combustion, planetary friendship, yogas, cancellations and special node rules must each have a versioned source table. If a rule is not configured, show "Not assessed", not a guessed value.
+- Maandi/Gulika is not in the current engine result; never fabricate it.
+
+## Evidence model
+Each claim should carry: claim id, rule-profile id/version, relevant planet(s), house(s), longitude-derived inputs, rule condition, result, and plain-language explanation.
+No paragraph should be generated from a planet name alone. Example evidence: "Saturn occupies house 4 in Capricorn; under whole-sign mapping this is house 4; Saturn's configured 10th aspect reaches house 1."
+Contradictory indications must be shown together rather than silently discarded.
+
+## Language and safety
+- Use "may indicate", "can be associated with", and "traditionally interpreted as"; avoid guaranteed predictions.
+- No medical diagnosis, legal conclusion, investment recommendation, or fatalistic statements.
+- Health section must be reflective and non-diagnostic.
+- Never claim a dosha causes infertility, death, divorce, illness or financial ruin.
+- No fear-based gemstone/remedy sales language.
+
+## Release gates
+- Chart calculation passes private reference comparison.
+- Input completeness and timezone validation pass.
+- House/aspect derivations pass unit tests.
+- Unsupported fields clearly say "Not assessed".
+- All displayed claims have evidence references.
+- PDF is rendered and reviewed on mobile and desktop.
+- Human astrologer approves content and convention profile.
+- Production deployment requires separate explicit owner approval.
+
+## Status
+Specification only. It does not claim the interpretation engine or production PDF generator is complete.
