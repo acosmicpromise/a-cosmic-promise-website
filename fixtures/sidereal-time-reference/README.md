@@ -14,7 +14,7 @@ Capture from the US Naval Observatory Sidereal Time service/API, which provides 
 
 Official service: https://aa.usno.navy.mil/data/siderealtime
 API description: https://aa.usno.navy.mil/data/api
-The API returns GMST, GAST, LMST, LAST and equation-of-equInox values. The validator in `tools/sidereal-time-reference-evidence.cjs` consumes the corresponding normalized fixture records.
+The API returns GMST, GAST, LMST, LAST and equation-of-equinoxes values. The validator in `tools/sidereal-time-reference-evidence.cjs` consumes the corresponding normalized fixture records.
 
 ## Normalized record shape
 
