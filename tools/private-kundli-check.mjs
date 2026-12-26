@@ -3,7 +3,10 @@
  * Personal input/reference/report files must remain outside Git and public CI.
  * Reference longitudes are absolute sidereal degrees in [0, 360).
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { generateKundli } from '@tattvasphere/tattva-astro-core';
 import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
 import birthDataMethod from './birth-data-method-evidence.cjs';
@@ -11,8 +14,18 @@ import timeValidation from './private-kundli-time-validation.cjs';
 import wallTimeValidation from './local-wall-time-validation.cjs';
 const { validateDashaHierarchy } = dashaHierarchy;
 
-const inputPath = process.argv[2] ?? './private-kundli-input.json';
-const outputPath = process.argv[3] ?? './private-kundli-report.json';
+const privateDir = path.join(homedir(), '.acosmic-promise');
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const inputPath = path.resolve(process.argv[2] ?? path.join(privateDir, 'private-kundli-input.json'));
+const outputPath = path.resolve(process.argv[3] ?? path.join(privateDir, 'private-kundli-report.json'));
+function isInside(parent, candidate) {
+  const relative = path.relative(parent, candidate);
+  return relative === '' || (!relative.startsWith('..' + path.sep) && relative !== '..' && !path.isAbsolute(relative));
+}
+if (isInside(repoRoot, inputPath) || isInside(repoRoot, outputPath)) {
+  throw new Error('Privacy guard: private input and report paths must be outside the Git repository.');
+}
+await mkdir(path.dirname(outputPath), { recursive: true });
 const input = JSON.parse(await readFile(inputPath, 'utf8'));
 const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
 
