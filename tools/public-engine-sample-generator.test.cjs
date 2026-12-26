@@ -15,7 +15,7 @@ const core={
 test('generates one exact UTC engine sample per public fixture',()=>{
  const result=generatePublicEngineSamples({fixtures,core});
  assert.deepEqual(result,[
-  {id:'sun-epoch-1',body:'Sun',utc:fixtures[0].utc,engineLongitudeDeg:1,engineLatitudeDeg:0},
+  {id:'sun-epoch-1',body:'Sun',utc:fixtures[0].utc,engineLongitudeDeg:1,engineLatitudeDeg:null},
   {id:'moon-epoch-1',body:'Moon',utc:fixtures[1].utc,engineLongitudeDeg:42,engineLatitudeDeg:1.5},
   {id:'mars-epoch-1',body:'Mars',utc:fixtures[2].utc,engineLongitudeDeg:180,engineLatitudeDeg:-0.5}
  ]);
