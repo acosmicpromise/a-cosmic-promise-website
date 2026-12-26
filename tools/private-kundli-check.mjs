@@ -127,7 +127,7 @@ const report = {
   status,
   generatedAt: new Date().toISOString(),
   engine: chart.engine,
-  configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
+  configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', asOf: options.asOf, houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
   checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length, dashaHierarchy: dashaHierarchyResult },
   issues,
   lagna: chart.lagna,
