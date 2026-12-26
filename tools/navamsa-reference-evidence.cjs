@@ -1,7 +1,7 @@
 const wrap=x=>((x%360)+360)%360;
 function parashariNavamsaSignIndex(siderealLongitude){
  if(!Number.isFinite(siderealLongitude))throw new TypeError('Sidereal longitude must be finite.');
- return Math.floor(wrap(siderealLongitude)/ (30/9))%12;
+ const lon=wrap(siderealLongitude);\n const signIndex=Math.floor(lon/30),withinSign=Math.floor((lon%30)/3);\n const startOffset=[0,8,4][signIndex%3];\n return (signIndex+startOffset+withinSign)%12;
 }
 function navamsaLongitude(siderealLongitude){
  const lon=wrap(siderealLongitude),segment=30/9,index=Math.floor(lon/segment),within=lon-index*segment;
