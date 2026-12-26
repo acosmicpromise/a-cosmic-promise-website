@@ -59,6 +59,8 @@ jobs:
         run: node --test tools/report-coverage.test.cjs
       - name: Run Dasha interpretation tests
         run: node --test tools/dasha-interpretation.test.cjs
+      - name: Run avastha tests
+        run: node --test tools/avastha.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
