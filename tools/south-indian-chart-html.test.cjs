@@ -11,7 +11,7 @@ test('uses the standard fixed-sign South Indian perimeter',()=>{
 });
 test('renders one central brand label and coloured planet labels',()=>{
  const html=renderSouthIndianChart({placements:{Libra:['Sun','Moon']}});
- assert.equal((html.match(/A COSMIC PROMISE/g)||[]).length,0);
+ assert.equal((html.match(/A COSMIC PROMISE/g)||[]).length,1);
  assert.match(html,/--planet:#F0783F/);
  assert.match(html,/--planet:#E9E9F5/);
 });
