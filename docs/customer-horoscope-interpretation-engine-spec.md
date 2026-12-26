@@ -71,3 +71,12 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - The watermark is a brand-identification and attribution feature, not proof that astronomical calculations or astrological interpretations have been independently certified.
 - Keep the watermark on all pages in print and digital exports; verify it in rendered page-by-page PDF previews, including long tables and page-break continuations.
 - Do not add the founder's signature to every page. The signature block remains at the approved report ending and only appears when the report passes release gates.
+
+
+## Combustion convention and evidence requirements
+- Combustion must be calculated from the shortest angular separation between the planet's sidereal longitude and the Sun's sidereal longitude.
+- Never apply one generic threshold to all planets. Each configured planet requires an explicit threshold, source citation, convention name/version and effective range.
+- Where a selected tradition distinguishes direct and retrograde Mercury/Venus (or any other body), the profile must specify separate thresholds. Do not infer missing thresholds.
+- If no approved threshold exists, display "Not assessed" rather than guessing.
+- Record the exact separation, selected threshold, motion state, rule ID and result in the report.
+- Combustion is not itself a complete strength score; do not infer cancellation, severity or prediction without separate documented rules.
