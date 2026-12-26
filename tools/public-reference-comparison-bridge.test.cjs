@@ -13,4 +13,4 @@ test('duplicate engine sample IDs withhold comparison',()=>assert.equal(compareP
 test('unexpected engine sample fields are rejected',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[{...engine,latitude:12.9}]}).status,'REVIEW'));
 test('invalid public pack fails before comparison',()=>assert.equal(comparePublicReferencePack({pack:{...pack,customerName:'Example'},engineSamples:[engine]}).comparisonPerformed,false));
 test('numerical mismatch fails through planetary evidence validator',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[{...engine,engineLongitudeDeg:121}]}).status,'FAIL'));
-test('extra engine samples are rejected as ambiguous input',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[engine,{...engine,id:'extra'}]}).status,'PASS'));
+test('extra engine samples withhold comparison',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[engine,{...engine,id:'extra'}]}).status,'REVIEW'));
