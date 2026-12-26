@@ -55,3 +55,14 @@ No authenticated JPL Horizons fixture values are committed in this directory yet
 - JPL Horizons manual: https://ssd.jpl.nasa.gov/horizons/manual.html
 - JPL Horizons API documentation: https://ssd-api.jpl.nasa.gov/doc/horizons.html
 - Astronomy Engine project documentation: https://github.com/cosinekitty/astronomy
+
+## Automated evidence gate
+
+The website branch now includes `tools/planetary-position-reference-evidence.cjs` and its regression tests. The validator requires each fixture to identify the body, UTC instant, reference and engine longitude/latitude, and matching coordinate frame, equinox, time scale, centre and correction mode. It also requires a source URL, retrieval timestamp and SHA-256 digest of the preserved raw response.
+
+- Empty fixtures and incomplete provenance remain REVIEW.
+- Incompatible coordinate/time conventions remain REVIEW.
+- Invalid fixture records and angular tolerance breaches produce FAIL.
+- PASS means only that supplied, traceable records meet the configured angular tolerances; it does not certify downstream astrology calculations.
+
+The fixture suite's metadata and each row's convention fields must agree exactly. The raw response itself must be preserved alongside the fixture by the maintainer; the validator does not fetch or authenticate the URL.
