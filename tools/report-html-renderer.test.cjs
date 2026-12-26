@@ -4,10 +4,10 @@ const {renderReportHtml,escapeHtml}=require('./report-html-renderer.cjs');
 
 test('renders print-ready branded report with repeating header and footer',()=>{
  const html=renderReportHtml({title:'Sample Horoscope',chapters:[{title:'Birth Chart',paragraphs:['Evidence-based sample.']}]});
- assert.match(html,/@page\\{size:A4/);
+ assert.match(html,/@page\{size:A4/);
  assert.match(html,/class="running-header"/);
  assert.match(html,/class="running-footer"/);
- assert.match(html,/acosmicpromise\\.com/);
+ assert.match(html,/acosmicpromise\.com/);
 });
 test('escapes untrusted report text and metadata',()=>{
  const html=renderReportHtml({title:'<script>alert(1)</script>',metadata:{Name:'A & B'},chapters:[{title:'<img src=x>',paragraphs:['<script>']}]});
@@ -37,7 +37,7 @@ test('accepts a safe embedded brand logo and rejects unsafe logo sources',()=>{
 test('does not render an intrusive diagonal watermark',()=>{
  const html=renderReportHtml({chapters:[{title:'Chapter'}]});
  assert.doesNotMatch(html,/class="watermark"/);
- assert.doesNotMatch(html,/rotate\\(-28deg\\)/);
+ assert.doesNotMatch(html,/rotate\(-28deg\)/);
 });
 test('requires chapters and escapes HTML entities',()=>{
  assert.throws(()=>renderReportHtml({chapters:[]}),/chapter/);
