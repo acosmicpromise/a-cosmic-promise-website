@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Run report-critical node motion invariants
         run: node --test tools/planet-motion.test.cjs
+      - name: Run public reference comparison bridge tests
+        run: node --test tools/public-reference-comparison-bridge.test.cjs
       - name: Run public reference fixture pack privacy and schema tests
         run: node --test tools/public-reference-fixture-pack.test.cjs
       - name: Run public fixture to planetary comparison adapter tests
