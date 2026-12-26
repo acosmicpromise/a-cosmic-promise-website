@@ -1,12 +1,13 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {renderReportHtml,escapeHtml}=require('./report-html-renderer.cjs');
-test('renders print-ready branded report with repeating watermark and footer',()=>{
+
+test('renders print-ready branded report with repeating header and footer',()=>{
  const html=renderReportHtml({title:'Sample Horoscope',chapters:[{title:'Birth Chart',paragraphs:['Evidence-based sample.']}]});
- assert.match(html,/@page\{size:A4/);
- assert.match(html,/class="watermark"/);
+ assert.match(html,/@page\\{size:A4/);
+ assert.match(html,/class="running-header"/);
  assert.match(html,/class="running-footer"/);
- assert.match(html,/acosmicpromise\.com/);
+ assert.match(html,/acosmicpromise\\.com/);
 });
 test('escapes untrusted report text and metadata',()=>{
  const html=renderReportHtml({title:'<script>alert(1)</script>',metadata:{Name:'A & B'},chapters:[{title:'<img src=x>',paragraphs:['<script>']}]});
@@ -24,6 +25,19 @@ test('renders chapter tables and unassessed disclosure',()=>{
  const html=renderReportHtml({chapters:[{title:'D1',assessmentStatus:'NOT_ASSESSED',tableRows:[['Planet','Sign'],['Sun','Leo']]}]});
  assert.match(html,/NOT_ASSESSED/);
  assert.match(html,/<table>/);
+});
+test('accepts a safe embedded brand logo and rejects unsafe logo sources',()=>{
+ const safe='data:image/png;base64,iVBORw0KGgo=';
+ const html=renderReportHtml({brand:{name:'A Cosmic Promise',logoDataUri:safe},chapters:[{title:'Chapter'}]});
+ assert.match(html,/class="brand-logo"/);
+ assert.ok(html.includes(safe));
+ const unsafe=renderReportHtml({brand:{logoDataUri:'https://example.com/logo.png'},chapters:[{title:'Chapter'}]});
+ assert.doesNotMatch(unsafe,/class="brand-logo"/);
+});
+test('does not render an intrusive diagonal watermark',()=>{
+ const html=renderReportHtml({chapters:[{title:'Chapter'}]});
+ assert.doesNotMatch(html,/class="watermark"/);
+ assert.doesNotMatch(html,/rotate\\(-28deg\\)/);
 });
 test('requires chapters and escapes HTML entities',()=>{
  assert.throws(()=>renderReportHtml({chapters:[]}),/chapter/);
