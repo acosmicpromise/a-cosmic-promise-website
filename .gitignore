@@ -1,0 +1,6 @@
+# Local/private astrology inputs and generated comparison reports
+.private/
+private-kundli-input*.json
+private-kundli-report*.json
+*.private-kundli.json
+*.private-kundli-report.json
