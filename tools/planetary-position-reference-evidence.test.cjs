@@ -1,0 +1,15 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validatePlanetaryPositionEvidence,longitudeDifference}=require('./planetary-position-reference-evidence.cjs');
+const metadata={provider:'JPL Horizons',model:'JPL planetary ephemeris',version:'DE441',referenceFrame:'ICRF',equinox:'J2000',timeScale:'TDB',center:'500@399',correctionMode:'NONE',retrievedAt:'2026-12-26T00:00:00Z'};
+const good={id:'mars-2026',body:'Mars',utc:'2026-01-01T00:00:00Z',referenceLongitudeDeg:120.1,engineLongitudeDeg:120.1001,referenceLatitudeDeg:1.2,engineLatitudeDeg:1.2001,referenceFrame:'ICRF',equinox:'J2000',timeScale:'TDB',center:'500@399',correctionMode:'NONE',sourceUrl:'https://ssd.jpl.nasa.gov/api/horizons.api?...',retrievedAt:'2026-12-26T00:00:00Z',rawResponseSha256:'a'.repeat(64)};
+test('wrap-safe longitude difference',()=>assert.ok(Math.abs(longitudeDifference(359.9,0.1)-0.2)<1e-10));
+test('empty fixture set remains REVIEW',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[],metadata}).status,'REVIEW'));
+test('fully traceable convention-matched fixture passes',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[good],metadata,maximumLongitudeDifferenceArcsec:60,maximumLatitudeDifferenceArcsec:60}).status,'PASS'));
+test('longitude mismatch fails',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,engineLongitudeDeg:121}],metadata}).status,'FAIL'));
+test('latitude mismatch fails independently',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,engineLatitudeDeg:2}],metadata}).status,'FAIL'));
+test('coordinate convention mismatch remains REVIEW',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,timeScale:'UTC'}],metadata}).status,'REVIEW'));
+test('missing source response digest remains REVIEW',()=>{const {rawResponseSha256,...f}=good;assert.equal(validatePlanetaryPositionEvidence({fixtures:[f],metadata}).status,'REVIEW');});
+test('unsupported body is invalid',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,body:'Chiron'}],metadata}).status,'FAIL'));
+test('duplicate fixture IDs are invalid',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[good,good],metadata}).status,'FAIL'));
+test('invalid metadata provider remains REVIEW',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[good],metadata:{...metadata,provider:'unknown'}}).status,'REVIEW'));
