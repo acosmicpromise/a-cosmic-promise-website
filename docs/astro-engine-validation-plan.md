@@ -88,3 +88,18 @@ This is an independent geometric derivation of the same idealized spherical geom
 - Date-dependent obliquity, apparent versus mean sidereal time, nutation, polar motion, time-scale conversion and external Swiss Ephemeris comparison remain outside this check.
 
 The result supports the analytic expression for the tested ordinary-latitude cases but identifies a high-latitude branch-selection defect that must be resolved in the core engine before treating those cases as reliable. The independent geometric helper is a validation tool, not yet a production replacement. It does not close the independent astronomical validation gate.
+
+### Ascendant branch-selection correction candidate — 26 December 2026
+
+The 180° discrepancy has now been reduced to an explicit branch-selection condition. The current analytic expression returns one of the two antipodal intersections of the ecliptic and the local horizon. Define its eastward projection:
+
+`E = cos(latitude) cos(obliquity) + sin(latitude) sin(obliquity) sin(LST)`
+
+For the convention used by the independent geometric helper:
+- If E is positive, retain the analytic longitude.
+- If E is negative, add 180° and normalize to [0°, 360°).
+- If |E| is within the configured numerical tolerance, return REVIEW rather than arbitrarily choosing a branch.
+
+A branch-corrected analytic validation function has been added to the website validation harness. It is compared against the independent 3D plane-intersection helper across a broad latitude/LST grid, including high latitudes. This is a candidate core correction, not a change to the protected Tattva Astro Core repository. The geometric cross-check and corrected formula share the same idealized spherical geometry and fixed obliquity; their agreement is a mathematical consistency result, not an independent astronomical certification.
+
+Before a core change is accepted, the core maintainers must review the intended Ascendant convention, confirm that the selected intersection matches their definition of the eastern horizon, and add reference fixtures against a pinned independent implementation. The connected GitHub integration previously denied branch creation in the core repository, so no core source has been modified.
