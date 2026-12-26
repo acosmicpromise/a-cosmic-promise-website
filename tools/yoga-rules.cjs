@@ -7,7 +7,8 @@
 function evaluateYogaCancellation({yoga,profile,condition,planets,houses}){
  if(!yoga||typeof yoga.id!=='string'||!yoga.id.trim()) throw new TypeError('Yoga result is required');
  if(yoga.status!=='PRESENT') return {status:'NOT_APPLICABLE',reason:'Cancellation is evaluated only for a yoga whose formation is PRESENT.'};
- if(!profile||typeof profile.id!=='string'||!profile.source) throw new TypeError('Named source-backed cancellation profile is required');
+ if(!profile) return {status:'NOT_ASSESSED',reason:'No reviewed cancellation profile was supplied.'};
+ if(typeof profile.id!=='string'||!profile.id.trim()||!profile.source) throw new TypeError('Named source-backed cancellation profile is required');
  if(!Array.isArray(planets)||!Array.isArray(houses)) throw new TypeError('Planet and house evidence arrays are required');
  if(typeof condition!=='function') return {status:'NOT_ASSESSED',ruleProfile:profile.id,reason:'No executable reviewed cancellation condition was supplied.'};
  const result=condition({planets,houses,yoga});
