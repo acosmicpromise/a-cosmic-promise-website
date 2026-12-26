@@ -1,0 +1,14 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {parashariNavamsaSignIndex,navamsaLongitude,validateNavamsaEvidence}=require('./navamsa-reference-evidence.cjs');
+const metadata={scheme:'Parashari',source:'independent documented reference',version:'1',ayanamsa:'Lahiri',ayanamsaModel:'named Lahiri model'};
+const fixture=(id,lon)=>({id,siderealLongitude:lon,referenceD9SignIndex:parashariNavamsaSignIndex(lon),engineD9SignIndex:parashariNavamsaSignIndex(lon),sourceRecord:'ref:'+id,calculationId:'calc:'+id});
+test('Navamsa sign advances every three degrees',()=>{for(let i=0;i<120;i++)assert.equal(parashariNavamsaSignIndex(i*3),i%12);});
+test('longitude wraps at 360 degrees',()=>assert.equal(parashariNavamsaSignIndex(360),parashariNavamsaSignIndex(0)));
+test('Navamsa longitude preserves within-segment progression',()=>{assert.equal(navamsaLongitude(0),0);assert.equal(navamsaLongitude(1),9);assert.equal(navamsaLongitude(3),30);});
+test('matching D9 reference and engine records pass',()=>assert.equal(validateNavamsaEvidence({fixtures:[fixture('d9-1',123.4)],metadata}).status,'PASS'));
+test('engine mapping mismatch fails',()=>{const f=fixture('bad',123.4);f.engineD9SignIndex=(f.engineD9SignIndex+1)%12;assert.equal(validateNavamsaEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('independent reference mismatch fails',()=>{const f=fixture('ref-bad',123.4);f.referenceD9SignIndex=(f.referenceD9SignIndex+1)%12;assert.equal(validateNavamsaEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('missing reference provenance is invalid',()=>{const f=fixture('missing',10);delete f.sourceRecord;assert.equal(validateNavamsaEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('missing fixtures remain REVIEW',()=>assert.equal(validateNavamsaEvidence({fixtures:[],metadata}).status,'REVIEW'));
+test('wrong scheme remains REVIEW',()=>assert.equal(validateNavamsaEvidence({fixtures:[fixture('wrong',9)],metadata:{...metadata,scheme:'unknown'}}).status,'REVIEW'));
