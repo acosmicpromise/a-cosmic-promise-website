@@ -71,6 +71,12 @@ jobs:
         run: node --test tools/publishable-claims.test.cjs
       - name: Run PDF preflight tests
         run: node --test tools/pdf-preflight.test.cjs
+      - name: Run report HTML renderer tests
+        run: node --test tools/report-html-renderer.test.cjs
+      - name: Run South Indian chart HTML tests
+        run: node --test tools/south-indian-chart-html.test.cjs
+      - name: Run customer report assembler tests
+        run: node --test tools/customer-report-assembler.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
