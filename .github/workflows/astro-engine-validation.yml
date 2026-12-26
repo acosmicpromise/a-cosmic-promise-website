@@ -43,6 +43,8 @@ jobs:
         run: node --test tools/planetary-condition-dossier.test.cjs
       - name: Run D9 evidence tests
         run: node --test tools/d9-evidence.test.cjs
+      - name: Run Dasha integrity tests
+        run: node --test tools/dasha-integrity.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
