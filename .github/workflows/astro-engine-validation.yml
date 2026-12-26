@@ -27,6 +27,8 @@ jobs:
         run: node --test tools/public-reference-comparison-bridge.test.cjs
       - name: Run public engine sample generator tests
         run: node --test tools/public-engine-sample-generator.test.cjs
+      - name: Run public reference comparison pipeline tests
+        run: node --test tools/public-reference-comparison-runner.test.cjs
       - name: Run public reference fixture pack privacy and schema tests
         run: node --test tools/public-reference-fixture-pack.test.cjs
       - name: Run public fixture to planetary comparison adapter tests
