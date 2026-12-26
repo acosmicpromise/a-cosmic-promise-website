@@ -35,6 +35,8 @@ jobs:
         run: node --test tools/functional-nature.test.cjs
       - name: Run D1 evidence tests
         run: node --test tools/d1-evidence.test.cjs
+      - name: Run cross-chart consistency tests
+        run: node --test tools/cross-chart-consistency.test.cjs
       - name: Run report claim tests
         run: node --test tools/report-claims.test.cjs
       - name: Run planetary profile tests
