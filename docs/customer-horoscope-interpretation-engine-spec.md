@@ -49,3 +49,15 @@ Contradictory indications must be shown together rather than silently discarded.
 
 ## Status
 Specification only. It does not claim the interpretation engine or production PDF generator is complete.
+
+## Planet-colour chart convention
+Planet names and their small marker/dot in all D1/D9 charts, planet lists and aspect legends use a consistent planet-specific palette. Keep labels readable against dark or light backgrounds; do not colour entire house cells. Selected planets use a brighter outline but retain their identity colour.
+- Sun: orange #F0783F
+- Moon: pearl white #E9E9F5
+- Mars: red #E0443E
+- Mercury: emerald green #49AD70
+- Jupiter: golden yellow #E5BD50
+- Venus: pale rose #E6C8DF
+- Saturn: indigo #8396CA
+- Rahu: smoky violet #9A82B8
+- Ketu: copper #BD875C
