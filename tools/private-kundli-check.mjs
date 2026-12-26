@@ -7,6 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { generateKundli } from '@tattvasphere/tattva-astro-core';
 import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
 import birthDataMethod from './birth-data-method-evidence.cjs';
+import timeValidation from './private-kundli-time-validation.cjs';
 const { validateDashaHierarchy } = dashaHierarchy;
 
 const inputPath = process.argv[2] ?? './private-kundli-input.json';
@@ -27,7 +28,7 @@ requireValue(Number.isFinite(birthInput.longitude) && birthInput.longitude >= -1
 requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.length > 0, 'timezone must be an IANA timezone such as Asia/Kolkata.');
 try { new Intl.DateTimeFormat('en-US', { timeZone: birthInput.timezone }).format(new Date(0)); } catch { throw new Error('timezone must be a valid IANA timezone.'); }
 requireValue(Number.isFinite(toleranceArcMinutes) && toleranceArcMinutes > 0 && toleranceArcMinutes <= 60, 'toleranceArcMinutes must be >0 and <=60.');
-requireValue(typeof options.asOf === 'string' && /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(options.asOf) && Number.isFinite(Date.parse(options.asOf)), 'options.asOf must be an explicit ISO timestamp with timezone for reproducible Dasha evaluation.');
+requireValue(timeValidation.isTimezoneAwareIsoTimestamp(options.asOf), 'options.asOf must be an explicit ISO timestamp with timezone for reproducible Dasha evaluation.');
 
 const chart = generateKundli({ ...birthInput, dateOfBirth: new Date(date + 'T00:00:00.000Z') }, options);
 const tolerance = toleranceArcMinutes / 60;
