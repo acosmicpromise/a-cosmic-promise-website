@@ -4,7 +4,7 @@ const { deriveOppositeNode, motionFromSignedSpeed } = require("./planet-motion.c
 
 test("mean Ketu is opposite Rahu and inherits the same signed speed", () => {
   const ketu = deriveOppositeNode(131.522, -0.052);
-  assert.equal(ketu.longitude, 311.522);
+  assert.ok(Math.abs(ketu.longitude - 311.522) < 1e-9);
   assert.equal(ketu.speed, -0.052);
   assert.equal(ketu.motion, "Retrograde");
 });
