@@ -7,7 +7,7 @@ function generatePublicEngineSamples({fixtures,core}={}){
  }
  const seen=new Set();
  return fixtures.map((fixture,index)=>{
-  if(!fixture||typeof fixture!=='object'||!SUPPORTED_BODIES.has(fixture.body)||typeof fixture.id!=='string'||seen.has(fixture.id)||typeof fixture.utc!=='string'||!/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?Z$/.test(fixture.utc)||!Number.isFinite(Date.parse(fixture.utc)))throw new TypeError('Invalid public fixture at index '+index);
+  if(!fixture||typeof fixture!=='object'||!SUPPORTED_BODIES.has(fixture.body)||typeof fixture.id!=='string'||seen.has(fixture.id)||typeof fixture.utc!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\\.\d{1,9})?Z$/.test(fixture.utc)||!Number.isFinite(Date.parse(fixture.utc)))throw new TypeError('Invalid public fixture at index '+index);
   seen.add(fixture.id);
   const date=new Date(fixture.utc);
   let position;
