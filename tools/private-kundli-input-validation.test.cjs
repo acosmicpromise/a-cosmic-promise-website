@@ -19,3 +19,9 @@ test('date and time patterns accept valid inputs and reject malformed inputs', (
   assert.equal(time.test('01:55:00'), true);
   assert.equal(time.test('1:55'), false);
 });
+
+test('private Kundli runner applies nested Dasha hierarchy validation',()=>{
+  assert.match(source,/dasha-hierarchy-integrity\.cjs/);
+  assert.match(source,/validateDashaHierarchy\(entries\)/);
+  assert.match(source,/dashaHierarchy: dashaHierarchyResult/);
+});
