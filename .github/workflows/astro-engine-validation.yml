@@ -21,6 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Run report-critical node motion invariants
+        run: node --test tools/planet-motion.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
