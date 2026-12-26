@@ -11,9 +11,10 @@ function timestamp(value,label){
 function validateLevel(entries,{label,parentStart,parentEnd,maxBoundaryDifferenceMs=1000,requireNine=true}={}){
  const issues=[];
  if(!Array.isArray(entries)||!entries.length){
-  return {status:'REVIEW',issues:[label+' sequence is missing or empty.'],count:0};
+  return {status:'REVIEW',issues:[label+' sequence is missing or empty.'],count:0,currentCount:0,normalized:[]};
  }
  if(requireNine&&entries.length!==9) issues.push(label+' must contain exactly nine periods.');
+ let previousEnd=null;
  const normalized=entries.map((entry,index)=>{
   if(!entry||typeof entry.lord!=='string'||!entry.lord.trim()) throw new TypeError(label+' entry '+index+' requires a lord.');
   const start=timestamp(entry.startDate,label+' startDate');
@@ -22,10 +23,8 @@ function validateLevel(entries,{label,parentStart,parentEnd,maxBoundaryDifferenc
   if(parentStart!==undefined&&(start<parentStart-maxBoundaryDifferenceMs||end>parentEnd+maxBoundaryDifferenceMs)){
    issues.push(label+' period '+index+' falls outside its parent.');
   }
-  if(index){
-   const gap=start-normalized[index-1].end;
-   if(Math.abs(gap)>maxBoundaryDifferenceMs) issues.push(label+' has a gap or overlap before period '+index+'.');
-  }
+  if(index&&Math.abs(start-previousEnd)>maxBoundaryDifferenceMs) issues.push(label+' has a gap or overlap before period '+index+'.');
+  previousEnd=end;
   return {entry,start,end};
  });
  if(parentStart!==undefined&&normalized.length){
