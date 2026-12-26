@@ -11,14 +11,14 @@ function generatePublicEngineSamples({fixtures,core}={}){
   seen.add(fixture.id);
   const date=new Date(fixture.utc);
   let position;
-  if(fixture.body==='Sun')position={lon:core.sunTropicalElongation(date),lat:0};
+  if(fixture.body==='Sun')position={lon:core.sunTropicalElongation(date),lat:null};
   else if(fixture.body==='Moon')position=core.moonTropicalEcliptic(date);
   else {
    const body=core.Body[fixture.body];
    if(body===undefined)throw new TypeError('Core Body enum missing '+fixture.body);
    position=core.planetTropicalEcliptic(body,date);
   }
-  if(!position||!Number.isFinite(position.lon)||!Number.isFinite(position.lat))throw new TypeError('Core returned invalid coordinates for '+fixture.id);
+  if(!position||!Number.isFinite(position.lon)||(fixture.body!=='Sun'&&!Number.isFinite(position.lat))||(fixture.body==='Sun'&&position.lat!==null))throw new TypeError('Core returned invalid coordinates for '+fixture.id);
   return {id:fixture.id,body:fixture.body,utc:fixture.utc,engineLongitudeDeg:((position.lon%360)+360)%360,engineLatitudeDeg:position.lat};
  });
 }
