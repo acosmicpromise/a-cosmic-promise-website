@@ -34,3 +34,9 @@ test('private Dasha comparison requires a reproducible timezone-aware as-of inst
 test('private validation report records the fixed Dasha evaluation instant',()=>{
   assert.match(source,/asOf: options\.asOf/);
 });
+
+test('private validation report includes a separate birth-data and method provenance module',()=>{
+  assert.match(source,/birth-data-method-evidence\.cjs/);
+  assert.match(source,/buildBirthDataMethodEvidence/);
+  assert.match(source,/birthDataAndMethod/);
+});
