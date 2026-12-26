@@ -8,6 +8,7 @@ import { generateKundli } from '@tattvasphere/tattva-astro-core';
 import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
 import birthDataMethod from './birth-data-method-evidence.cjs';
 import timeValidation from './private-kundli-time-validation.cjs';
+import wallTimeValidation from './local-wall-time-validation.cjs';
 const { validateDashaHierarchy } = dashaHierarchy;
 
 const inputPath = process.argv[2] ?? './private-kundli-input.json';
@@ -27,6 +28,8 @@ requireValue(Number.isFinite(birthInput.latitude) && birthInput.latitude >= -90 
 requireValue(Number.isFinite(birthInput.longitude) && birthInput.longitude >= -180 && birthInput.longitude <= 180, 'longitude must be between -180 and 180.');
 requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.length > 0, 'timezone must be an IANA timezone such as Asia/Kolkata.');
 try { new Intl.DateTimeFormat('en-US', { timeZone: birthInput.timezone }).format(new Date(0)); } catch { throw new Error('timezone must be a valid IANA timezone.'); }
+const wallTimeResolution = wallTimeValidation.localWallTimeCandidates({date,time:birthInput.timeOfBirth,timezone:birthInput.timezone});
+requireValue(wallTimeResolution.status === 'VALID', 'Birth local time must resolve to exactly one UTC instant; got ' + wallTimeResolution.status + '. ' + wallTimeResolution.reason);
 requireValue(Number.isFinite(toleranceArcMinutes) && toleranceArcMinutes > 0 && toleranceArcMinutes <= 60, 'toleranceArcMinutes must be >0 and <=60.');
 requireValue(timeValidation.isTimezoneAwareIsoTimestamp(options.asOf), 'options.asOf must be an explicit ISO timestamp with timezone for reproducible Dasha evaluation.');
 
@@ -131,6 +134,7 @@ const report = {
   status,
   generatedAt,
   birthDataAndMethod,
+  wallTimeResolution,
   engine: chart.engine,
   configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', asOf: options.asOf, houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
   checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length, dashaHierarchy: dashaHierarchyResult },
