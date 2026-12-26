@@ -125,3 +125,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Missing chart evidence forces REVIEW; unsupported combinations remain NOT_ASSESSED.
 - Transit triggers, divisional-chart weighting, functional benefic/malefic classification and tradition-specific synthesis require explicit, versioned source profiles.
 - Never describe a period as guaranteed to produce wealth, marriage, illness, loss or another event.
+
+
+## Integrated interpretation evidence graph
+- Preserve each upstream module's own status, evidence references, calculation profile and limitations.
+- Missing evidence or any upstream REVIEW holds synthesis for review; upstream FAIL propagates FAIL.
+- D1 and D9 evidence must remain distinguishable; do not flatten divisional placements into a single chart.
+- Contradictory or tradition-dependent indications must be presented as competing interpretations with source profiles, not silently reconciled.
+- The evidence graph does not itself authorize narrative or event prediction. Each interpretive claim needs a separately versioned rule, cited evidence and review status.
