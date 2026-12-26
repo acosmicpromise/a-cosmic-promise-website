@@ -30,3 +30,8 @@ test('rejects missing exports and invalid engine coordinates',()=>{
  const bad={...core,sunTropicalElongation:()=>NaN};
  assert.throws(()=>generatePublicEngineSamples({fixtures:[fixtures[0]],core:bad}),/invalid coordinates/);
 });
+
+test('accepts valid fractional UTC seconds',()=>{
+ const result=generatePublicEngineSamples({fixtures:[{id:'fractional-sun',body:'Sun',utc:'2026-01-01T00:00:00.123Z'}],core});
+ assert.equal(result[0].utc,'2026-01-01T00:00:00.123Z');
+});
