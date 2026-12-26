@@ -83,6 +83,8 @@ if (rahu && ketu) {
   const oppositeError = Math.abs(nodeSeparation - 180);
   if (oppositeError > 1e-7) addIssue('FAIL', 'Rahu and Ketu are not exactly opposite in the selected engine node model.');
   if (rahu.retrograde !== true || ketu.retrograde !== true) addIssue('FAIL', 'Mean-node motion flags must mark both Rahu and Ketu retrograde.');
+  const expectedKetu = ((rahu.siderealLon + 180) % 360 + 360) % 360;
+  if (angularDifference(expectedKetu, ketu.siderealLon) > 1e-7) addIssue('FAIL', 'Ketu longitude does not equal Rahu plus 180 degrees.');
 }
 
 // Dasha timeline must be chronological and internally contiguous.
