@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Run report-critical node motion invariants
         run: node --test tools/planet-motion.test.cjs
+      - name: Run interpretation rule tests
+        run: node --test tools/interpretation-rules.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
