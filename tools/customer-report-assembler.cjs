@@ -19,7 +19,7 @@ function assembleCustomerReport({reportPlan,chapters,claims=[],charts=[],metadat
  });
  const html=renderReportHtml({title:'Personal Horoscope Report',subtitle:'Where the Stars Meet Your Destiny.',metadata,chapters:planned,brand,releaseGateStatus,signatureText:founderSignature});
  const chartHtml=charts.map(chart=>renderSouthIndianChart(chart)).join('');
- const withCharts=html.replace('</main>',chartHtml+'</main>');
+ const withCharts=chartHtml?html.replace('<section class="closing">',chartHtml+'<section class="closing">'):html;
  const heldClaims=claims.filter(c=>c.status!=='APPROVED'||c.reviewStatus!=='APPROVED'||!Array.isArray(c.evidenceRefs)||!c.evidenceRefs.length).map(c=>c.id||'unidentified');
  return {html:withCharts,chapterCount:planned.length,chartCount:charts.length,heldClaimIds:heldClaims,reportStatus:reportPlan.status==='READY_FOR_DRAFT'&&heldClaims.length===0?'READY_FOR_DRAFT':'REVIEW',pdfGenerated:false,releaseGateStatus,limitations:['This is an HTML assembly step only','Report text must be supplied and reviewed; no horoscope narrative is generated','Charts must be populated from validated placements','PDF generation and page-by-page visual inspection remain separate release steps']};
 }
