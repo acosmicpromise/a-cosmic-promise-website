@@ -1,0 +1,44 @@
+name: Validate Tattva Astro Core
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - astro-engine-validation
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website test branch
+        uses: actions/checkout@v4
+      - name: Check out astrology engine
+        uses: actions/checkout@v4
+        with:
+          repository: Tattvasphere/tattva-astro-core
+          path: astro-core
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        working-directory: astro-core
+        run: npm install
+      - name: Type-check
+        working-directory: astro-core
+        run: npm run typecheck
+      - name: Build
+        working-directory: astro-core
+        run: npm run build
+      - name: Reference tests
+        working-directory: astro-core
+        run: npm test
+      - name: Certification tests
+        working-directory: astro-core
+        run: npm run test:cert
+      - name: Standard tests
+        working-directory: astro-core
+        run: npm run test:standard
+      - name: Golden baseline tests
+        working-directory: astro-core
+        run: npm run test:baseline
