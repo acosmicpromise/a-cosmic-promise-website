@@ -73,7 +73,7 @@ From `.private-kundli/`:
 node ./private-kundli-check.mjs ./private-kundli-input.json ./private-kundli-report.json
 ```
 
-Keep the report local. Review mismatches and convention differences before treating any result as validated.
+Keep the report local. The runner requires an explicit timezone-aware `options.asOf` timestamp so Dasha/transit output is reproducible. It checks the Mahadasha sequence, all nine Antardashas within each Mahadasha, and the current Antardasha's nine Pratyantardashas for continuity, containment and current-period consistency. Review mismatches and convention differences before treating any result as validated.
 
 ## 5. Clean up
 Delete the private input and report when no longer needed. Do not upload them to GitHub, issue trackers, chat logs, or public artifacts.
