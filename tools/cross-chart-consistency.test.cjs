@@ -20,3 +20,12 @@ test('fails when a planet is missing from one input',()=>{
 test('rejects missing arrays',()=>{
  assert.throws(()=>compareD1D9WithPlanetaryProfiles({}),/required/);
 });
+
+test('rejects duplicate planet rows rather than silently taking the last one',()=>{
+ assert.throws(()=>compareD1D9WithPlanetaryProfiles({d1:{planets:[...d1.planets,...d1.planets]},d9,planetaryProfiles:profiles}),/duplicate planet/);
+});
+test('fails when longitude-derived comparison fields are incomplete',()=>{
+ const x=compareD1D9WithPlanetaryProfiles({d1,d9,planetaryProfiles:[{name:'Saturn',sign:'Capricorn'}]});
+ assert.equal(x.status,'FAIL');
+ assert.match(x.comparisons[0].mismatches[0],/missing required/);
+});
