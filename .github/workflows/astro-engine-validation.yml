@@ -67,6 +67,8 @@ jobs:
         run: node --test tools/interpretive-claims.test.cjs
       - name: Run report planner tests
         run: node --test tools/report-planner.test.cjs
+      - name: Run publishable claims tests
+        run: node --test tools/publishable-claims.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
