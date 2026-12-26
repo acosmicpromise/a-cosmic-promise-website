@@ -87,7 +87,9 @@ jobs:
           sudo apt-get install -y poppler-utils
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - name: Render sample PDF
+      - name: Render sample PDF with official SVG brand mark
+        env:
+          ACP_LOGO_PATH: assets/cosmic-promise-mark.svg
         run: node tools/render-report-pdf.cjs /tmp/a-cosmic-promise-sample.pdf
       - name: Upload sample PDF and preview
         uses: actions/upload-artifact@v4
