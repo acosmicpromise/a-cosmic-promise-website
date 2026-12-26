@@ -173,3 +173,9 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - The harness verifies PDF file signature, title and page count, and uploads the PDF plus a first-page preview as CI artifacts.
 - This proves that the rendering path can produce a PDF in CI; it does not certify every page visually or verify astrology.
 - A real customer report remains blocked until its own source evidence, claim approvals, independent calculation checks and page-by-page visual review pass.
+
+
+## Provenance and life-area synthesis implementation notes
+- The private birth-data-and-method evidence module checks structural completeness of the local birth-input record, IANA timezone, coordinates, ayanamsa, fixed evaluation timestamp and engine metadata. Its PASS state confirms provenance completeness only; it is not an independent astronomical comparison or geocoding certificate.
+- The life-area synthesis assembler groups only claims with APPROVED status, APPROVED review status, a source-backed rule profile and traceable evidence references. Career, wealth, relationships, health, education and home each have declared minimum evidence modules.
+- A life area remains NOT_ASSESSED until its approved claims collectively cover every required module. The assembler does not create narrative prose or event predictions. Missing evidence remains REVIEW.
