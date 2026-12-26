@@ -3,7 +3,7 @@
  * Links validated evidence modules into one auditable structure. It does not
  * resolve conflicting traditions, generate prose or make predictions.
  */
-const MODULES=['birth-data-and-method','life-area-synthesis','d1','d9','planetaryProfiles','planetaryConditions','aspects','yogas','doshas','dasha','shadbala','ashtakavarga','avasthas'];
+const MODULES=['birth-data-and-method','functionalNature','life-area-synthesis','d1','d9','planetaryProfiles','planetaryConditions','aspects','yogas','doshas','dasha','shadbala','ashtakavarga','avasthas'];
 function buildIntegratedEvidence({modules,profile}){
  if(!modules||typeof modules!=='object'||Array.isArray(modules)) throw new TypeError('Evidence modules object is required');
  if(!profile||typeof profile.id!=='string'||!profile.source) throw new TypeError('A named, source-backed synthesis profile is required');
