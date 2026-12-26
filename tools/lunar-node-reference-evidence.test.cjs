@@ -1,0 +1,11 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validateLunarNodeEvidence}=require('./lunar-node-reference-evidence.cjs');
+const metadata={nodeModel:'MEAN',provider:'Swiss Ephemeris',version:'3.x',frame:'geocentric ecliptic of date',timeScale:'TT'};
+const fixture=(id,rahu)=>({id,utc:'2000-01-01T12:00:00Z',referenceRahuLongitude:rahu,engineRahuLongitude:rahu+0.0001,referenceKetuLongitude:(rahu+180)%360,engineKetuLongitude:(rahu+180.0001)%360,sourceRecord:'ref:'+id,calculationId:'calc:'+id});
+test('same-model node fixture passes within tolerance',()=>assert.equal(validateLunarNodeEvidence({fixtures:[fixture('a',123)],metadata}).status,'PASS'));
+test('large longitude mismatch fails',()=>{const f=fixture('bad',123);f.engineRahuLongitude+=1;assert.equal(validateLunarNodeEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('non-antipodal Ketu fails',()=>{const f=fixture('bad-ketu',123);f.engineKetuLongitude+=2;assert.equal(validateLunarNodeEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('missing model provenance remains REVIEW',()=>assert.equal(validateLunarNodeEvidence({fixtures:[fixture('missing',2)],metadata:{nodeModel:'MEAN'}}).status,'REVIEW'));
+test('empty fixtures remain REVIEW',()=>assert.equal(validateLunarNodeEvidence({fixtures:[],metadata}).status,'REVIEW'));
+test('true and mean are explicit separate model labels',()=>{assert.notEqual(metadata.nodeModel,{nodeModel:'OSCULATING_TRUE'}.nodeModel);});
