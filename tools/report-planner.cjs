@@ -10,12 +10,12 @@ const MODULE_ALIASES={
  'house-and-lord-analysis':'d1'
 };
 const CHAPTERS=[
- ['executive-overview','Executive Overview',['birth-data-and-method','rasi-d1','navamsa-d9','life-area-synthesis']],
- ['birth-chart','Birth Chart and Planetary Map',['rasi-d1','planetaryProfiles','aspects']],
+ ['executive-overview','Executive Overview',['birth-data-and-method','rasi-d1','navamsa-d9','cross-chart-consistency','life-area-synthesis']],
+ ['birth-chart','Birth Chart and Planetary Map',['rasi-d1','planetaryProfiles','aspects','cross-chart-consistency']],
  ['lagna-and-personality','Ascendant and Foundational Themes',['d1','planetaryConditions']],
  ['houses-1-12','Twelve-House Analysis',['d1','house-and-lord-analysis','aspects']],
  ['nine-grahas','Nine-Graha Analysis',['planetaryProfiles','planetaryConditions','avasthas']],
- ['navamsa-analysis','Navamsa and D9 Analysis',['d9','planetaryConditions']],
+ ['navamsa-analysis','Navamsa and D9 Analysis',['d9','planetaryConditions','cross-chart-consistency']],
  ['yoga-analysis','Yoga Formation and Cancellations',['yogas']],
  ['dosha-analysis','Dosha Formation and Cancellations',['doshas']],
  ['vimshottari-dasha','Vimshottari Dasha Timeline',['vimshottari-dasha','dasha']],
