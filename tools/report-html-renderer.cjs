@@ -26,7 +26,7 @@ function renderReportHtml({title='Personal Horoscope Report',subtitle='',metadat
 const CSS=`
 @page{size:A4;margin:22mm 18mm 22mm 18mm}
 *{box-sizing:border-box}html{color:#20263a;background:#fff}body{margin:0;font:11pt/1.58 Georgia,'Times New Roman',serif}
-.brand-logo{width:13mm;height:13mm;object-fit:contain;vertical-align:middle;margin-right:3mm}.cover-brand{margin-bottom:12mm}.cover-logo{width:42mm;height:42mm;object-fit:contain}.header-brand{display:flex;align-items:center;gap:2mm}
+.brand-logo{width:13mm;height:13mm;object-fit:contain;vertical-align:middle;margin-right:3mm}.cover-brand{margin-bottom:12mm;text-align:center}.cover-logo{width:42mm;height:42mm;object-fit:contain}.header-brand{display:flex;align-items:center;gap:2mm}
 .running-header,.running-footer{position:fixed;left:0;right:0;display:flex;justify-content:space-between;gap:12px;color:#9a7b42;font:700 8pt Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
 .running-header{top:-14mm;border-bottom:1px solid #d8c9a8;padding-bottom:5px}.running-footer{bottom:-14mm;border-top:1px solid #d8c9a8;padding-top:5px}
 main{position:relative;z-index:1}.cover{min-height:235mm;display:flex;flex-direction:column;justify-content:center;page-break-after:always;break-after:page}
