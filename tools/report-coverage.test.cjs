@@ -18,3 +18,10 @@ test('missing evidence references cannot pass',()=>{
  assert.equal(x.status,'REVIEW');
  assert.ok(x.issues.some(s=>s.includes('rasi-d1')));
 });
+
+test('functional nature is required report coverage',()=>{
+ assert.ok(REQUIRED_SECTIONS.includes('functional-nature'));
+ const x=assessReportCoverage({sections:complete.filter(s=>s.id!=='functional-nature')});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.missingSections.includes('functional-nature'));
+});
