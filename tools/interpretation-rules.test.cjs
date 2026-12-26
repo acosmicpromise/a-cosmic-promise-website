@@ -25,3 +25,17 @@ test('invalid house and sign inputs are rejected',()=>{
  assert.throws(()=>r.houseForSign(12,0),RangeError);
  assert.throws(()=>r.aspectsFromHouse('Saturn',0),RangeError);
 });
+
+test('every configured graha aspect offset is preserved for all twelve source houses',()=>{
+ for(const [planet,offsets] of Object.entries(r.ASPECT_OFFSETS)){
+  for(let sourceHouse=1;sourceHouse<=12;sourceHouse++){
+   const actual=r.aspectsFromHouse(planet,sourceHouse);
+   assert.deepEqual(actual.map(x=>x.targetHouse),offsets.map(offset=>((sourceHouse+offset-2)%12+12)%12+1));
+   assert.ok(actual.every(x=>x.ruleProfile==='parashari-classical-v1'));
+  }
+ }
+});
+test('wraparound aspects land in houses 1 and 12 correctly',()=>{
+ assert.deepEqual(r.aspectsFromHouse('Saturn',4).map(x=>x.targetHouse),[6,10,1]);
+ assert.deepEqual(r.aspectsFromHouse('Mars',5).map(x=>x.targetHouse),[8,12,1]);
+});
