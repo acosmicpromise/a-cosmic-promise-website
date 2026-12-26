@@ -10,7 +10,7 @@ test('plans all major chapters and holds sections whose evidence is genuinely ab
  assert.equal(x.status,'REVIEW');
  assert.equal(x.rendering.watermarkEveryPage,true);
  assert.equal(x.rendering.pdfGenerated,false);
- assert.ok(x.chapters.some(c=>c.missingModules.includes('birth-data-and-method')));
+ assert.ok(!x.chapters.some(c=>c.missingModules.includes('birth-data-and-method')));
  assert.ok(x.chapters.some(c=>c.missingModules.includes('life-area-synthesis')));
  assert.ok(!x.chapters.some(c=>c.missingModules.includes('house-and-lord-analysis')));
 });
