@@ -25,6 +25,8 @@ jobs:
         run: node --test tools/planet-motion.test.cjs
       - name: Run public reference fixture pack privacy and schema tests
         run: node --test tools/public-reference-fixture-pack.test.cjs
+      - name: Run public fixture to planetary comparison adapter tests
+        run: node --test tools/public-planetary-reference-pack.test.cjs
       - name: Run private Kundli input validation regression tests
         run: node --test tools/private-kundli-input-validation.test.cjs
       - name: Run private Kundli timestamp validation tests
