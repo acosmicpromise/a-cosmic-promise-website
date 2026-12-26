@@ -31,7 +31,7 @@ const CHAPTERS=[
  ['methodology','Methodology, Limitations and Evidence Appendix',['birth-data-and-method']]
 ].map(([id,title,requiredModules])=>({id,title,requiredModules}));
 function planHoroscopeReport({evidenceGraph,claims=[],brand={name:'A COSMIC PROMISE',website:'acosmicpromise.com'}}){
- if(!evidenceGraph||!Array.isArray(evidenceGraph.modules)) throw new TypeError('Integrated evidence graph is required');
+ if(!evidenceGraph||!Array.isArray(evidenceGraph.modules)||!['PASS','REVIEW','FAIL'].includes(evidenceGraph.status)) throw new TypeError('Integrated evidence graph with a valid overall status is required');
  const statusByModule=new Map(evidenceGraph.modules.map(m=>[m.module,m.status]));
  const resolveModule=name=>{
   const canonical=MODULE_ALIASES[name]||name;
