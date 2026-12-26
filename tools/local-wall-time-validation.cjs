@@ -7,7 +7,7 @@ function localWallTimeCandidates({date,time,timezone}){
  const dm=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
  const tm=/^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(time);
  if(!dm||!tm) return {status:'INVALID',candidates:[],reason:'Expected YYYY-MM-DD and HH:MM or HH:MM:SS.'};
- const [year,month,day]=dm.slice(1).map(Number),[hour,minute,second=0]=tm.slice(1).map(Number);
+ const [year,month,day]=dm.slice(1).map(Number),hour=Number(tm[1]),minute=Number(tm[2]),second=tm[3]===undefined?0:Number(tm[3]);
  const wall=new Date(Date.UTC(year,month-1,day,hour,minute,second));
  if(wall.getUTCFullYear()!==year||wall.getUTCMonth()+1!==month||wall.getUTCDate()!==day||hour>23||minute>59||second>59) return {status:'INVALID',candidates:[],reason:'The supplied civil date or clock time is invalid.'};
  let formatter;
