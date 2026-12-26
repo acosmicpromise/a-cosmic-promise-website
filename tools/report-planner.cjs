@@ -47,6 +47,6 @@ function planHoroscopeReport({evidenceGraph,claims=[],brand={name:'A COSMIC PROM
   const chapterClaims=claims.filter(c=>c&&Array.isArray(c.evidenceRefs)&&c.evidenceRefs.some(e=>moduleNames.has(e.module)));
   return {...ch,resolvedModules:resolved, status:missing.length||held.length?'REVIEW':'READY_FOR_DRAFT',missingModules:missing,heldModules:held,claimIds:chapterClaims.map(c=>c.id)};
  });
- return {brand,reportType:'LONG_FORM_HOROSCOPE',status:chapters.some(c=>c.status==='REVIEW')?'REVIEW':'READY_FOR_DRAFT',chapterCount:chapters.length,chapters,rendering:{watermarkEveryPage:true,footerEveryPage:true,founderSignature:'WITHHELD_UNTIL_FINAL_RELEASE_PASS',pdfGenerated:false},limitations:['Chapter readiness does not certify the underlying astrology','No narrative text is generated','Unapproved claims must not be inserted into customer prose','Pagination and final PDF quality require a separate rendering review']};
+ return {brand,reportType:'LONG_FORM_HOROSCOPE',status:evidenceGraph.status==='FAIL'?'FAIL':evidenceGraph.status==='REVIEW'||chapters.some(c=>c.status==='REVIEW')?'REVIEW':'READY_FOR_DRAFT',chapterCount:chapters.length,chapters,rendering:{watermarkEveryPage:true,footerEveryPage:true,founderSignature:'WITHHELD_UNTIL_FINAL_RELEASE_PASS',pdfGenerated:false},limitations:['Chapter readiness does not certify the underlying astrology','No narrative text is generated','Unapproved claims must not be inserted into customer prose','Pagination and final PDF quality require a separate rendering review']};
 }
 module.exports={CHAPTERS,planHoroscopeReport};
