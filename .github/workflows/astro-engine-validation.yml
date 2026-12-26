@@ -47,6 +47,8 @@ jobs:
         run: node --test tools/d9-evidence.test.cjs
       - name: Run Dasha integrity tests
         run: node --test tools/dasha-integrity.test.cjs
+      - name: Run nested Dasha hierarchy tests
+        run: node --test tools/dasha-hierarchy-integrity.test.cjs
       - name: Run Shadbala tests
         run: node --test tools/shadbala.test.cjs
       - name: Run report release gate tests
