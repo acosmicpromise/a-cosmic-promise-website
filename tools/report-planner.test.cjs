@@ -41,7 +41,7 @@ test('resolves D1, D9 and Vimshottari aliases against integrated evidence module
  assert.equal(dasha.resolvedModules.find(m=>m.name==='dasha').status,'PASS');
  assert.ok(!birth.missingModules.includes('rasi-d1'));
  assert.ok(!dasha.missingModules.includes('vimshottari-dasha'));
- assert.ok(x.chapters.some(c=>c.missingModules.includes('birth-data-and-method')));
+ assert.ok(!x.chapters.some(c=>c.missingModules.includes('birth-data-and-method')));
  assert.ok(x.chapters.some(c=>c.missingModules.includes('life-area-synthesis')));
 });
 
