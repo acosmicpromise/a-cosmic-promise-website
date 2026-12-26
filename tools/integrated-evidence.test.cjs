@@ -38,3 +38,11 @@ test('life-area-synthesis is a first-class integrated evidence module',()=>{
  assert.equal(x.status,'REVIEW');
  assert.ok(x.reviewModules.includes('life-area-synthesis'));
 });
+
+test('functionalNature is a first-class integrated evidence module',()=>{
+ assert.ok(MODULES.includes('functionalNature'));
+ const modules={...complete,functionalNature:{status:'REVIEW',evidenceRefs:[]}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.reviewModules.includes('functionalNature'));
+});
