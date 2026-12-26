@@ -108,3 +108,11 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Validate row lengths, allowed bindu values, sign ordering and arithmetic consistency before display.
 - Prastara Ashtakavarga, Trikona Shodhana and Ekadhipatya Shodhana are separate advanced calculations; do not imply they are included unless implemented and validated.
 - Bindu totals alone do not establish guaranteed outcomes. Interpretation requires separately cited traditional rules and contextual chart evidence.
+
+
+## Report coverage gate
+- Every requested report section must be present with an explicit state: ASSESSED, NOT_ASSESSED or NOT_APPLICABLE.
+- Each section must carry traceable evidence references; a section heading or narrative paragraph alone is not evidence.
+- Missing sections, invalid states or missing evidence references force REVIEW.
+- NOT_ASSESSED and NOT_APPLICABLE sections must be visibly disclosed in the report; do not silently omit them.
+- Passing coverage is only a completeness check. It does not prove astronomical accuracy, interpretive validity or PDF rendering quality.
