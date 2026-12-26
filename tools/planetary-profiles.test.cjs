@@ -7,7 +7,9 @@ test('derives sign, whole-sign house, nakshatra, pada and navamsa from longitude
  assert.equal(p.house,2);
  assert.equal(p.nakshatra,'Jyeshtha');
  assert.equal(p.pada,3);
- assert.equal(p.navamsaSign,'Aquarius');\n assert.equal(p.ascendantSign,'Libra');\n assert.equal(p.navamsaAscendantSign,'Aries');
+ assert.equal(p.navamsaSign,'Aquarius');
+ assert.equal(p.ascendantSign,'Libra');
+ assert.equal(p.navamsaAscendantSign,'Aries');
 });
 test('does not guess motion state and rejects invalid longitudes',()=>{
  assert.throws(()=>derivePlanetProfile({name:'Mars',longitude:40,ascendantLongitude:180}),/Retrograde/);
