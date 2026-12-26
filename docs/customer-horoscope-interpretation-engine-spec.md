@@ -141,3 +141,12 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Chapter planning is not narrative generation and does not certify astrology.
 - Watermark and brand footer are required on every rendered page, including appendices and continuation pages.
 - Founder signature remains withheld until the complete report release gate passes, including independent reference checks and final PDF rendering review.
+
+
+## PDF rendering preflight requirements
+- Inspect every rendered page, not only the first and last.
+- Confirm sequential page numbers, visible A COSMIC PROMISE watermark and brand footer on every page.
+- Check text and table clipping, watermark collisions, embedded fonts and visual layout on every page.
+- Missing inspection evidence is REVIEW, never an assumed PASS.
+- Founder signature is prohibited unless the complete report release gate is PASS.
+- The preflight validator consumes renderer inspection metadata; it is not itself a PDF renderer or pixel-level inspection tool.
