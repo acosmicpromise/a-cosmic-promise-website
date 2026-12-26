@@ -47,3 +47,20 @@ Do not integrate the engine into the production website until:
 
 ## Current status
 The engine's repository test suites have passed in the isolated CI workflow. This is not proof that an individual user's chart has been validated. Personal-chart execution and comparison remain pending.
+
+## Calculation-method audit — 26 December 2026
+
+The current source inspection identified method-level limitations that must remain visible in the release gate:
+
+- The Kundli engine's Lahiri ayanamsa is currently implemented as a J2000 epoch constant plus a single linear precession rate. This is an approximation, not an implementation of the full Swiss Ephemeris Lahiri sidereal mode.
+- The engine's ascendant calculation uses a fixed mean obliquity constant (23.4393°) and a simplified local-sidereal-time conversion. It has not yet been independently certified against a high-precision reference.
+- The engine's Shadbala implementation explicitly describes several components as simplified proxies. It must not be described as a complete traditional six-fold Shadbala calculation.
+- Planetary D9 subdivisions are arithmetic transformations of sidereal longitudes; their correctness therefore depends on the underlying longitude and ayanamsa accuracy.
+- The Swiss Ephemeris documentation explains that ayanamsa definitions depend on their reference epoch and precession model, and warns that a simple linear subtraction can be too simplistic when high accuracy is required. Reference: https://www.astro.com/swisseph/swisseph3.htm?lang=e and https://www.astro.com/swisseph/swephprg3.htm?lang=r&nho2=143
+
+### Required disposition
+
+These findings are **OPEN / NEEDS INDEPENDENT REFERENCE VALIDATION**. Do not silently substitute a different ayanamsa convention or change engine algorithms without a documented, versioned decision. Add dated reference fixtures for multiple epochs and geographic locations, then compare the current implementation against a pinned Swiss Ephemeris release configured for the same Lahiri definition, tropical coordinate flags, node convention, and time scale. A comparison is meaningful only when those settings match.
+
+The engine's internal tests and arithmetic consistency checks cannot establish independent astronomical accuracy. Until the reference comparison and human review are complete, chart generation remains validation-only.
+
