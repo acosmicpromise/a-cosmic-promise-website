@@ -80,3 +80,13 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - If no approved threshold exists, display "Not assessed" rather than guessing.
 - Record the exact separation, selected threshold, motion state, rule ID and result in the report.
 - Combustion is not itself a complete strength score; do not infer cancellation, severity or prediction without separate documented rules.
+
+
+## D1/D9 structured evidence requirements
+- D1 and D9 must be calculated and presented as distinct charts, each with its own Ascendant, whole-sign house map, house lords, occupants and configured aspect network.
+- D9 planetary signs must be derived from the underlying sidereal longitudes using the documented Navamsa subdivision method; never accept manually typed D9 signs as calculation truth.
+- D9 house placement must use the independently derived D9 Ascendant, not the D1 Ascendant.
+- Report D1 and D9 facts separately before any integrated interpretation. Do not infer marriage outcomes or other life events from D9 placements alone.
+- Every D9 statement must cite its D9 rule profile and source placements, just as D1 statements cite their own evidence.
+- Moolatrikona ranges require a named profile with exact degree boundaries and endpoint policy. Without it, display "Not assessed".
+- A combined planetary condition dossier must keep dignity, combustion, Moolatrikona, friendship, retrograde state and avasthas as separate fields. It must not create an unvalidated composite score or equate these fields with Shadbala.
