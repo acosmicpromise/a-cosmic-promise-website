@@ -4,6 +4,7 @@ const {CHAPTERS,planHoroscopeReport}=require('./report-planner.cjs');
 const {MODULES,buildIntegratedEvidence}=require('./integrated-evidence.cjs');
 test('plans all major chapters and holds sections whose evidence is genuinely absent',()=>{
  const modules=Object.fromEntries(MODULES.map(module=>[module,{status:'PASS',evidenceRefs:['fixture:'+module]}]));
+ delete modules['life-area-synthesis'];
  const graph=buildIntegratedEvidence({modules,profile:{id:'planner-integration-v1',source:'Test fixture only'}});
  const x=planHoroscopeReport({evidenceGraph:graph});
  assert.equal(x.chapterCount,19);
@@ -30,6 +31,7 @@ test('requires integrated evidence graph with an overall status',()=>{
 
 test('resolves D1, D9 and Vimshottari aliases against integrated evidence modules',()=>{
  const modules=Object.fromEntries(MODULES.map(module=>[module,{status:'PASS',evidenceRefs:['fixture:'+module]}]));
+ delete modules['life-area-synthesis'];
  const graph=buildIntegratedEvidence({modules,profile:{id:'integration-fixture-v1',source:'Test fixture only'}});
  const x=planHoroscopeReport({evidenceGraph:graph});
  const birth=x.chapters.find(c=>c.id==='birth-chart');
