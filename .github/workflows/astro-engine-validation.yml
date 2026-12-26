@@ -49,6 +49,8 @@ jobs:
         run: node --test tools/shadbala.test.cjs
       - name: Run report release gate tests
         run: node --test tools/report-release-gate.test.cjs
+      - name: Run Ashtakavarga tests
+        run: node --test tools/ashtakavarga.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
