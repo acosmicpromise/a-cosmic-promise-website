@@ -78,7 +78,7 @@ This prevents the runner from silently treating a nonexistent or ambiguous local
 
 ## Ascendant geometry cross-check — 26 December 2026
 
-A separate validation helper now computes the ecliptic/horizon intersection using 3D plane normals, selects the eastern intersection using the local east vector, and compares it with the analytic atan2 form used by the core engine. The two methods agree across a grid of ordinary and high geographic latitudes and multiple local sidereal angles in the regression suite.
+A separate validation helper now computes the ecliptic/horizon intersection using 3D plane normals, selects the eastern intersection using the local east vector, and compares it with the analytic atan2 form used by the core engine. The two methods agree across ordinary latitudes in the regression suite. The expanded high-latitude grid exposed a 180° branch disagreement at 80° latitude for some local sidereal angles: the existing analytic expression can select the opposite horizon intersection from the independently selected eastern intersection.
 
 This is an independent geometric derivation of the same idealized spherical geometry, not an independent astronomical ephemeris or a certification of the core engine's complete Ascendant output. In particular:
 
@@ -87,4 +87,4 @@ This is an independent geometric derivation of the same idealized spherical geom
 - Geographic poles are marked UNDEFINED because a unique local east direction is not defined there.
 - Date-dependent obliquity, apparent versus mean sidereal time, nutation, polar motion, time-scale conversion and external Swiss Ephemeris comparison remain outside this check.
 
-The result supports the mathematical form of the Ascendant conversion away from singular configurations. It does not close the independent astronomical validation gate.
+The result supports the analytic expression for the tested ordinary-latitude cases but identifies a high-latitude branch-selection defect that must be resolved in the core engine before treating those cases as reliable. The independent geometric helper is a validation tool, not yet a production replacement. It does not close the independent astronomical validation gate.
