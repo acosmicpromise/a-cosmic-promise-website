@@ -15,3 +15,14 @@ test('unsupported claim is not presented as fact',()=>{
 test('missing evidence forces review',()=>{
  assert.equal(evaluateInterpretiveClaim({...base,evidence:[]}).status,'REVIEW');
 });
+
+test('preserves explicit contradiction metadata on reviewed claims',()=>{
+ const x=evaluateInterpretiveClaim({...base,review:'APPROVED',conflictKey:'career-outlook',position:'SUPPORTS'});
+ assert.equal(x.conflictKey,'career-outlook');
+ assert.equal(x.position,'SUPPORTS');
+});
+test('rejects partial or invalid contradiction metadata',()=>{
+ assert.throws(()=>evaluateInterpretiveClaim({...base,conflictKey:'career-outlook'}),/supplied together/);
+ assert.throws(()=>evaluateInterpretiveClaim({...base,position:'MAYBE'}),/SUPPORTS or CHALLENGES/);
+ assert.throws(()=>evaluateInterpretiveClaim({...base,conflictKey:'  ',position:'SUPPORTS'}),/non-empty string/);
+});
