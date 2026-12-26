@@ -75,3 +75,16 @@ The private comparison runner now resolves a supplied civil date, wall-clock tim
 - Invalid civil dates, clock times and timezone identifiers are rejected.
 
 This prevents the runner from silently treating a nonexistent or ambiguous local time as an ordinary birth instant. It does not alter the underlying engine's timezone resolver. Existing fixtures that intentionally model a DST gap remain historical engine fixtures; the private reference-validation runner now applies the stricter gate.
+
+## Ascendant geometry cross-check — 26 December 2026
+
+A separate validation helper now computes the ecliptic/horizon intersection using 3D plane normals, selects the eastern intersection using the local east vector, and compares it with the analytic atan2 form used by the core engine. The two methods agree across a grid of ordinary and high geographic latitudes and multiple local sidereal angles in the regression suite.
+
+This is an independent geometric derivation of the same idealized spherical geometry, not an independent astronomical ephemeris or a certification of the core engine's complete Ascendant output. In particular:
+
+- The core still supplies local sidereal time and uses a fixed obliquity value; this check uses the same stated obliquity input to isolate geometry.
+- A singular north/south-horizon configuration is explicitly marked REVIEW because east/west branch selection becomes indeterminate at that instant.
+- Geographic poles are marked UNDEFINED because a unique local east direction is not defined there.
+- Date-dependent obliquity, apparent versus mean sidereal time, nutation, polar motion, time-scale conversion and external Swiss Ephemeris comparison remain outside this check.
+
+The result supports the mathematical form of the Ascendant conversion away from singular configurations. It does not close the independent astronomical validation gate.
