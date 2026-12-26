@@ -27,7 +27,7 @@ The API returns GMST, GAST, LMST, LAST and equation-of-equinoxes values. The val
   "ut1MinusUtcSeconds": 0.0,
   "longitudeDeg": 77.5946,
   "referenceGmstHours": 0.0,
-  "referenceGastHours": 0.0,
+  "referenceGastHours": 0.0,\n  "referenceGmstHours": 0.0,
   "referenceEquationOfEquinoxesSeconds": 0.0,
   "engineGmstHours": 0.0,
   "engineGastHours": 0.0,
