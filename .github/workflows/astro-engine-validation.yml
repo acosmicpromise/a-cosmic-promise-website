@@ -65,6 +65,8 @@ jobs:
         run: node --test tools/integrated-evidence.test.cjs
       - name: Run interpretive claim tests
         run: node --test tools/interpretive-claims.test.cjs
+      - name: Run report planner tests
+        run: node --test tools/report-planner.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
