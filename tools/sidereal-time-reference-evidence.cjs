@@ -21,7 +21,7 @@ function validateSiderealReferenceEvidence({fixtures,metadata,maximumDifferenceS
   row.differenceSeconds=Number(seconds.toFixed(6));
   row.status=seconds<=maximumDifferenceSeconds?'PASS':'MISMATCH';
   if(row.status==='MISMATCH') issues.push('Fixture '+row.id+' exceeds sidereal-time tolerance.');
-  if(!Number.isFinite(f.referenceEquationOfEquinoxesSeconds)||!Number.isFinite(f.engineGmstHours)){
+  if(!Number.isFinite(f.referenceEquationOfEquinoxesSeconds)||!Number.isFinite(f.referenceGmstHours)||!Number.isFinite(f.engineGmstHours)){
    row.equationOfEquinoxesStatus='NOT_ASSESSED';
    issues.push('Fixture '+row.id+' lacks GMST or equation-of-equinoxes data.');
   }else{
