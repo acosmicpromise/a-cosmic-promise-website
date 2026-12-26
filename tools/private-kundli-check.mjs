@@ -28,7 +28,18 @@ const chart = generateKundli({ ...birthInput, dateOfBirth: new Date(date + 'T00:
 const tolerance = toleranceArcMinutes / 60;
 const angularDifference = (a, b) => { const d = Math.abs(a - b) % 360; return Math.min(d, 360 - d); };
 const rows = [];
-const issues = [];\nif (secondsTruncated) issues.push({ level: 'REVIEW', message: 'Engine input contract accepts HH:MM only; non-zero birth seconds would be truncated. Do not release until this is resolved.' });
+const issues = [];
+const RASHIS = ['Mesha','Vrishabha','Mithuna','Karka','Simha','Kanya','Tula','Vrischika','Dhanu','Makara','Kumbha','Meena'];
+const NAKSHATRAS = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+function expectedFromLongitude(lon) {
+  const normalized = ((lon % 360) + 360) % 360;
+  const signIndex = Math.floor(normalized / 30);
+  const nakshatraIndex = Math.floor(normalized / (360 / 27));
+  const pada = Math.floor((normalized - nakshatraIndex * (360 / 27)) / (360 / 108)) + 1;
+  const navamsaIndex = Math.floor(normalized / (30 / 9)) % 12;
+  return { sign: RASHIS[signIndex], nakshatra: NAKSHATRAS[nakshatraIndex], pada, navamsaSign: RASHIS[navamsaIndex] };
+}
+if (secondsTruncated) issues.push({ level: 'REVIEW', message: 'Engine input contract accepts HH:MM only; non-zero birth seconds would be truncated. Do not release until this is resolved.' });
 const requiredBodies = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
 const seen = new Set();
 const addIssue = (level, message) => issues.push({ level, message });
