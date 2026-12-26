@@ -24,3 +24,13 @@ test('propagates numerical comparison failure',()=>{
  assert.equal(result.comparisonPerformed,true);
  assert.equal(result.status,'FAIL');
 });
+
+test('compares Sun longitude without inventing a latitude value',()=>{
+ const sunFixture={id:'sun-epoch-001',utc:'2026-01-01T00:00:00Z',body:'Sun',referenceLongitudeDeg:280,referenceLatitudeDeg:null,referenceFrame:'ICRF',equinox:'J2000',timeScale:'UTC',center:'500@399',correctionMode:'geometric',sourceUrl:'https://example.org/synthetic-sun',retrievedAt:'2026-12-26T00:00:00Z',rawResponseSha256:'b'.repeat(64)};
+ const sunPack={...pack,fixtures:[sunFixture]};
+ const sunCore={...core,sunTropicalElongation:()=>280};
+ const result=runPublicReferenceComparison({pack:sunPack,core:sunCore});
+ assert.equal(result.status,'PASS');
+ assert.equal(result.rows[0].latitudeDifferenceArcsec,null);
+ assert.equal(result.rows[0].latitudeComparison,'NOT_AVAILABLE_FROM_CORE');
+});
