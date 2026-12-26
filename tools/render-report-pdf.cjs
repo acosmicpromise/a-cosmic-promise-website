@@ -9,6 +9,8 @@ async function main(){
  const out=process.argv[2]||'/tmp/a-cosmic-promise-sample.pdf';
  const modules=[...new Set(REQUIRED_SECTIONS)].map(module=>({module,status:'PASS'}));
  const reportPlan={status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart Overview',status:'READY_FOR_DRAFT'},{id:'methodology',title:'Methodology and Limitations',status:'READY_FOR_DRAFT'}]};
+ const logoPath=process.env.ACP_LOGO_PATH;
+ const logoDataUri=logoPath?`data:image/${path.extname(logoPath).slice(1).toLowerCase()};base64,${fs.readFileSync(logoPath).toString('base64')}`:undefined;
  const report=assembleCustomerReport({
   reportPlan,
   chapters:[
@@ -17,6 +19,7 @@ async function main(){
   ],
   charts:[{title:'Illustrative D1 Chart',placements:{Libra:['Sun'],Scorpio:['Moon'],Cancer:[{name:'Jupiter',retrograde:true}]}}],
   metadata:{Report:'Automated rendering fixture',Status:'NOT FOR CUSTOMER USE',Brand:'A COSMIC PROMISE'},
+  brand:{name:'A COSMIC PROMISE',website:'acosmicpromise.com',...(logoDataUri?{logoDataUri}:{})},
   releaseGateStatus:'REVIEW'
  });
  fs.mkdirSync(path.dirname(out),{recursive:true});
