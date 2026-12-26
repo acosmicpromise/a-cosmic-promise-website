@@ -1,6 +1,6 @@
 # Navamsa (D9) calculation audit
 
-The current core's `navamsaIndex` maps sidereal longitude into 108 equal 3° segments and returns the segment index modulo 12. The D9 longitude reconstruction preserves the position within each 3° segment and expands it across a 30° sign.
+The current core's `navamsaIndex` maps sidereal longitude into 108 equal 3°20′ segments and returns the segment index modulo 12. The D9 longitude reconstruction preserves the position within each 3° segment and expands it across a 30° sign.
 
 The website validation branch now includes:
 - `tools/navamsa-reference-evidence.cjs`
