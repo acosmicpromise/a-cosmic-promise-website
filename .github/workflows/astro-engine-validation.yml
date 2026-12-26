@@ -31,6 +31,8 @@ jobs:
         run: node --test tools/life-area-synthesis.test.cjs
       - name: Run interpretation rule tests
         run: node --test tools/interpretation-rules.test.cjs
+      - name: Run functional planetary nature tests
+        run: node --test tools/functional-nature.test.cjs
       - name: Run D1 evidence tests
         run: node --test tools/d1-evidence.test.cjs
       - name: Run report claim tests
