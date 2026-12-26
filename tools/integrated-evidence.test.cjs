@@ -1,0 +1,24 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {MODULES,buildIntegratedEvidence}=require('./integrated-evidence.cjs');
+const profile={id:'integrated-demo-v1',source:'Test fixture only'};
+const complete=Object.fromEntries(MODULES.map(m=>[m,{status:'PASS',evidenceRefs:['fixture:'+m],methodProfile:m+'-v1'}]));
+test('integrates all evidence modules when each has PASS and evidence',()=>{
+ const x=buildIntegratedEvidence({modules:complete,profile});
+ assert.equal(x.status,'PASS');
+ assert.equal(x.modules.length,MODULES.length);
+ assert.equal(x.narrativeGeneration,'NOT_PERFORMED');
+});
+test('missing and review modules hold synthesis for review',()=>{
+ const modules={...complete,d9:{status:'REVIEW',evidenceRefs:[]}};
+ const x=buildIntegratedEvidence({modules,profile});
+ assert.equal(x.status,'REVIEW');
+ assert.ok(x.reviewModules.includes('d9'));
+});
+test('a failed upstream module propagates FAIL',()=>{
+ const x=buildIntegratedEvidence({modules:{...complete,d1:{status:'FAIL',evidenceRefs:['bad']}},profile});
+ assert.equal(x.status,'FAIL');
+});
+test('requires source-backed synthesis profile',()=>{
+ assert.throws(()=>buildIntegratedEvidence({modules:complete,profile:{}}),/source-backed/);
+});
