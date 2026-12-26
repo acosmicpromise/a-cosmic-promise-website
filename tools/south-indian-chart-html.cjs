@@ -6,9 +6,9 @@ const SIGN_LAYOUT=[
  ['Sagittarius','Scorpio','Libra','Virgo']
 ];
 const PLANET_COLOURS={Sun:'#F0783F',Moon:'#E9E9F5',Mars:'#E0443E',Mercury:'#49AD70',Jupiter:'#E5BD50',Venus:'#E6C8DF',Saturn:'#8396CA',Rahu:'#9A82B8',Ketu:'#BD875C',Maandi:'#A88A6A'};
-function renderSouthIndianChart({title='D1 Rashi Chart',placements={},centreLabel='A COSMIC PROMISE'}){
+function renderSouthIndianChart({title='D1 Rashi Chart',placements={},centreLabel='A COSMIC PROMISE'}){\n let centreWritten=false;
  const cells=SIGN_LAYOUT.map(row=>row.map(sign=>{
-  if(!sign) return '<td class="chart-centre"></td>';
+  if(!sign){ if(!centreWritten){centreWritten=true;return '<td class="chart-centre"><span class="centre-brand">'+escape(centreLabel)+'</span></td>'; } return '<td class="chart-centre"></td>'; }
   const items=Array.isArray(placements[sign])?placements[sign]:[];
   const planets=items.map(item=>{
    const name=typeof item==='string'?item:item.name;
