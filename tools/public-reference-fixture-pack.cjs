@@ -33,7 +33,7 @@ function validatePublicReferenceFixturePack(pack){
   if(!BODIES.has(f.body))add(where,'unsupported solar-system body.');
   if(!validIso(f.utc))add(where,'utc must be an ISO-8601 UTC timestamp ending in Z.');
   if(!Number.isFinite(f.referenceLongitudeDeg)||f.referenceLongitudeDeg<0||f.referenceLongitudeDeg>=360)add(where,'referenceLongitudeDeg must be in [0,360).');
-  if(!Number.isFinite(f.referenceLatitudeDeg)||Math.abs(f.referenceLatitudeDeg)>90)add(where,'referenceLatitudeDeg must be in [-90,90].');
+  if(f.body==='Sun'?(f.referenceLatitudeDeg!==null):( !Number.isFinite(f.referenceLatitudeDeg)||Math.abs(f.referenceLatitudeDeg)>90))add(where,'referenceLatitudeDeg must be null for Sun and numeric in [-90,90] for other bodies.');
   for(const k of ['referenceFrame','equinox','timeScale','center','correctionMode'])if(typeof f[k]!=='string'||f[k]!==m?.[k])add(where,'missing or mismatched '+k+'.');
   if(!validUrl(f.sourceUrl))add(where,'sourceUrl must be an HTTPS URL.');
   if(!validIso(f.retrievedAt))add(where,'retrievedAt must be an ISO-8601 UTC timestamp ending in Z.');
