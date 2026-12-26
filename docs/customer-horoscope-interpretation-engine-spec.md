@@ -187,3 +187,10 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - The profile must state how it handles kendradhipati, trikona, dusthana, maraka and mixed lordships; no universal shortcut is assumed.
 - If the profile is absent or does not cover a graha, show "Not assessed". Nodes remain not assessed unless a separate named convention is configured.
 - Functional nature is not a strength score and does not by itself generate a life-event prediction. Placement, dignity, aspects, divisional evidence and Dasha context remain separate.
+
+
+## Contradiction register
+- Contradictions are detected only when reviewed claim records explicitly share a topic and conflict key and declare opposing positions (SUPPORTS / CHALLENGES).
+- The engine must not infer polarity from prose or silently choose the more favourable indication.
+- Each detected conflict is surfaced as UNRESOLVED with supporting and challenging claim IDs and evidence references. Resolution remains NOT_PERFORMED until a separately reviewed synthesis rule and human approval are supplied.
+- Claims without approved status, review approval, rule profile or evidence references are held and cannot create a contradiction finding.
