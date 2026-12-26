@@ -30,3 +30,7 @@ test('private Dasha comparison requires a reproducible timezone-aware as-of inst
   assert.match(source,/options\.asOf === 'string'/);
   assert.match(source,/explicit ISO timestamp with timezone/);
 });
+
+test('private validation report records the fixed Dasha evaluation instant',()=>{
+  assert.match(source,/asOf: options\.asOf/);
+});
