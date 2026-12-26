@@ -1,8 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {COMPONENTS,assembleShadbala}=require('./shadbala.cjs');
-const profile={id:'shadbala-method-demo-v1',unit:'virupa'};
-const complete=Object.fromEntries(COMPONENTS.map((name,i)=>[name,{status:'PASS',value:i+1,source:'Fixture reference',method:'Fixture calculation'}]));
+const profile={id:'shadbala-method-v1',version:'1.0.0',status:'APPROVED',source:'Reviewed calculation specification',unit:'virupa'};
+const complete=Object.fromEntries(COMPONENTS.map((name,i)=>[name,{status:'PASS',value:i+1,source:'Reviewed calculation output',method:'Validated component calculator',methodProfile:profile.id,methodVersion:profile.version,unit:profile.unit,evidenceId:'evidence-'+i}]));
 test('assembles total only when all six components carry evidence',()=>{
  const x=assembleShadbala({planet:'Jupiter',components:complete,profile});
  assert.equal(x.status,'PASS');
