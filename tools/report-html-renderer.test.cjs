@@ -43,3 +43,13 @@ test('requires chapters and escapes HTML entities',()=>{
  assert.throws(()=>renderReportHtml({chapters:[]}),/chapter/);
  assert.equal(escapeHtml('A&B'), 'A&amp;B');
 });
+
+test('places the official brand mark prominently on the cover as well as in the repeating header',()=>{
+ const safe='data:image/png;base64,iVBORw0KGgo=';
+ const html=renderReportHtml({brand:{name:'A Cosmic Promise',logoDataUri:safe},chapters:[{title:'Chapter'}]});
+ assert.match(html,/class="cover-brand"/);
+ assert.match(html,/class="cover-logo"/);
+ assert.match(html,/class="brand-logo"/);
+ assert.match(html,/\.cover-logo\{width:42mm;height:42mm/);
+ assert.doesNotMatch(html,/<section class="cover">1<p/);
+});
