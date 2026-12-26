@@ -8,6 +8,8 @@ test('PDF renderer uses Chromium print-to-PDF and keeps fixture clearly non-cust
  assert.match(source,/page\.pdf/);
  assert.match(source,/NOT FOR CUSTOMER USE/);
  assert.match(source,/customerData:false/);
+ assert.match(source,/logoExtension==='svg'\?'svg\\+xml'/);
+ assert.match(source,/ACP_LOGO_PATH/);
 });
 test('PDF renderer verifies PDF signature and page count',()=>{
  assert.match(source,/\%PDF-/);
