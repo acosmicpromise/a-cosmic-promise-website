@@ -45,6 +45,8 @@ jobs:
         run: node --test tools/d9-evidence.test.cjs
       - name: Run Dasha integrity tests
         run: node --test tools/dasha-integrity.test.cjs
+      - name: Run Shadbala tests
+        run: node --test tools/shadbala.test.cjs
       - name: Install dependencies
         working-directory: astro-core
         run: npm install
