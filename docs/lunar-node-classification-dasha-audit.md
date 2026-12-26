@@ -38,3 +38,11 @@ Repository inspected: `Tattvasphere/tattva-astro-core`, branch `main`. This is a
 ## Current conclusion
 
 The discrete equal-division classifier is suitable for deterministic regression tests. Mean-node choice, millisecond handling, upstream lunar longitude, ayanamsa, and the Dasha year convention remain separate accuracy or product-method decisions. No core source was modified by this audit.
+
+## Dasha reference comparison gate
+
+The website branch now includes `tools/dasha-reference-evidence.cjs` and regression tests. It compares Mahadasha, Antardasha and supplied Pratyantardasha lord sequences and start/end instants. It requires a named reference/version, explicit matching ayanamsa model, the 365.25-day year convention, timezone convention and a non-reversible birth-input fingerprint.
+
+No raw birth data should be stored in the fixture. A different year convention is REVIEW until the product explicitly supports and aligns that convention. Boundary or lord mismatches beyond tolerance fail. Missing reference data remains REVIEW.
+
+This is a comparison harness only. No independent Dasha reference timeline has been captured or certified.
