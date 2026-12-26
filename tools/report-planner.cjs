@@ -6,7 +6,8 @@
 const MODULE_ALIASES={
  'rasi-d1':'d1',
  'navamsa-d9':'d9',
- 'vimshottari-dasha':'dasha'
+ 'vimshottari-dasha':'dasha',
+ 'house-and-lord-analysis':'d1'
 };
 const CHAPTERS=[
  ['executive-overview','Executive Overview',['birth-data-and-method','rasi-d1','navamsa-d9','life-area-synthesis']],
