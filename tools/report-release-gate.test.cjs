@@ -30,3 +30,13 @@ test('empty or non-string evidence references cannot pass a release gate',()=>{
  malformed.d9={status:'PASS',evidenceRef:{}};
  assert.equal(evaluateReportRelease(malformed).status,'REVIEW');
 });
+
+test('unresolved contradiction review blocks customer release',()=>{
+ const evidence=Object.fromEntries(REQUIRED.map(k=>[k,{status:'PASS',evidenceRef:'evidence:'+k}]));
+ evidence.contradictionReview={status:'REVIEW',evidenceRef:'contradictions:unresolved'};
+ const x=evaluateReportRelease(evidence);
+ assert.equal(x.status,'REVIEW');
+ assert.equal(x.releaseEligible,false);
+ assert.equal(x.founderSignatureAllowed,false);
+ assert.ok(x.blockedReasons.some(reason=>reason.startsWith('contradictionReview:')));
+});
