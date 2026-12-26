@@ -14,8 +14,8 @@ const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
 function requireValue(ok, message) { if (!ok) throw new Error(message); }
 requireValue(birthInput && reference, 'Input must contain birthInput and reference objects.');
 const date = birthInput.dateOfBirth;
-requireValue(/^\\d{4}-\\d{2}-\\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')), 'dateOfBirth must be a valid YYYY-MM-DD date.');
-requireValue(/^\\d{2}:\\d{2}(:\\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeOfBirth must be local wall-clock HH:MM or HH:MM:SS.');
+requireValue(/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')), 'dateOfBirth must be a valid YYYY-MM-DD date.');
+requireValue(/^\d{2}:\d{2}(:\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeOfBirth must be local wall-clock HH:MM or HH:MM:SS.');
 const timeParts = birthInput.timeOfBirth.split(':').map(Number);
 requireValue(timeParts[0] <= 23 && timeParts[1] <= 59 && (timeParts[2] ?? 0) <= 59, 'timeOfBirth contains an invalid clock time.');
 const secondsTruncated = (timeParts[2] ?? 0) !== 0;
