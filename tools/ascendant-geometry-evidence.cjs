@@ -13,8 +13,13 @@ function ascendantFromPlaneIntersection(lstDeg,latitudeDeg,obliquityDeg=23.4393)
   zenith[2]*eclipticNormal[0]-zenith[0]*eclipticNormal[2],
   zenith[0]*eclipticNormal[1]-zenith[1]*eclipticNormal[0]
  ];
+ const magnitude=Math.hypot(...v);
+ if(magnitude<1e-12) return {status:'UNDEFINED',reason:'The horizon/ecliptic intersection is numerically degenerate.'};
+ v=v.map(x=>x/magnitude);
  const east=[-Math.sin(theta),Math.cos(theta),0];
- if(v[0]*east[0]+v[1]*east[1]+v[2]*east[2]<0) v=v.map(x=>-x);
+ const eastComponent=v[0]*east[0]+v[1]*east[1]+v[2]*east[2];
+ if(Math.abs(eastComponent)<1e-10) return {status:'REVIEW',reason:'The intersection lies on the north/south horizon; rising-side selection is singular at this configuration.'};
+ if(eastComponent<0) v=v.map(x=>-x);
  const longitude=norm360(Math.atan2(v[1]/Math.cos(eps),v[0])/DEG);
  return {status:'CALCULATED',longitude};
 }
