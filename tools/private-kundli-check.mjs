@@ -14,14 +14,15 @@ const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
 function requireValue(ok, message) { if (!ok) throw new Error(message); }
 requireValue(birthInput && reference, 'Input must contain birthInput and reference objects.');
 const date = birthInput.dateOfBirth;
-requireValue(/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')), 'dateOfBirth must be a valid YYYY-MM-DD date.');
+requireValue(/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')) && new Date(date + 'T00:00:00Z').toISOString().slice(0,10) === date, 'dateOfBirth must be a real calendar date in YYYY-MM-DD format.');
 requireValue(/^\d{2}:\d{2}(:\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeOfBirth must be local wall-clock HH:MM or HH:MM:SS.');
 const timeParts = birthInput.timeOfBirth.split(':').map(Number);
 requireValue(timeParts[0] <= 23 && timeParts[1] <= 59 && (timeParts[2] ?? 0) <= 59, 'timeOfBirth contains an invalid clock time.');
 const secondsTruncated = (timeParts[2] ?? 0) !== 0;
 requireValue(Number.isFinite(birthInput.latitude) && birthInput.latitude >= -90 && birthInput.latitude <= 90, 'latitude must be between -90 and 90.');
 requireValue(Number.isFinite(birthInput.longitude) && birthInput.longitude >= -180 && birthInput.longitude <= 180, 'longitude must be between -180 and 180.');
-requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.includes('/'), 'timezone must be an IANA timezone such as Asia/Kolkata.');
+requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.length > 0, 'timezone must be an IANA timezone such as Asia/Kolkata.');
+try { new Intl.DateTimeFormat('en-US', { timeZone: birthInput.timezone }).format(new Date(0)); } catch { throw new Error('timezone must be a valid IANA timezone.'); }
 requireValue(Number.isFinite(toleranceArcMinutes) && toleranceArcMinutes > 0 && toleranceArcMinutes <= 60, 'toleranceArcMinutes must be >0 and <=60.');
 
 const chart = generateKundli({ ...birthInput, dateOfBirth: new Date(date + 'T00:00:00.000Z') }, options);
