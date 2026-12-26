@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {compareD1D9WithPlanetaryProfiles}=require('./cross-chart-consistency.cjs');
 const d1={planets:[{name:'Saturn',sign:'Capricorn',house:4}]};
-const d9={planets:[{name:'Saturn',navamsaSign:'Taurus',house:4}]};
+const d9={ascendant:{sign:'Aquarius',signIndex:10},planets:[{name:'Saturn',navamsaSign:'Taurus',house:4}]};
 const profiles=[{name:'Saturn',sign:'Capricorn',navamsaSign:'Taurus',house:4}];
 test('passes when D1 and D9 agree with longitude-derived profiles',()=>{
  const x=compareD1D9WithPlanetaryProfiles({d1,d9,planetaryProfiles:profiles});
@@ -28,4 +28,10 @@ test('fails when longitude-derived comparison fields are incomplete',()=>{
  const x=compareD1D9WithPlanetaryProfiles({d1,d9,planetaryProfiles:[{name:'Saturn',sign:'Capricorn'}]});
  assert.equal(x.status,'FAIL');
  assert.match(x.comparisons[0].mismatches[0],/missing required/);
+});
+
+test('fails when the D9 house does not follow its Navamsa sign and ascendant',()=>{
+ const x=compareD1D9WithPlanetaryProfiles({d1,d9:{ascendant:d9.ascendant,planets:[{name:'Saturn',navamsaSign:'Taurus',house:5}]},planetaryProfiles:profiles});
+ assert.equal(x.status,'FAIL');
+ assert.match(x.comparisons[0].mismatches[0],/D9 whole-sign house/);
 });
