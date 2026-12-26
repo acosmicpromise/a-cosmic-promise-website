@@ -25,6 +25,8 @@ jobs:
         run: node --test tools/planet-motion.test.cjs
       - name: Run public reference comparison bridge tests
         run: node --test tools/public-reference-comparison-bridge.test.cjs
+      - name: Run public engine sample generator tests
+        run: node --test tools/public-engine-sample-generator.test.cjs
       - name: Run public reference fixture pack privacy and schema tests
         run: node --test tools/public-reference-fixture-pack.test.cjs
       - name: Run public fixture to planetary comparison adapter tests
@@ -131,6 +133,8 @@ jobs:
       - name: Build
         working-directory: astro-core
         run: npm run build
+      - name: Verify public ephemeris exports for sample generation
+        run: node --input-type=module -e "import('./astro-core/dist/index.js').then(m => { for (const k of ['Body','sunTropicalElongation','moonTropicalEcliptic','planetTropicalEcliptic']) if (!(k in m)) throw new Error('Missing core export: '+k); console.log('Public ephemeris exports available'); })"
       - name: Reference tests
         working-directory: astro-core
         run: npm test
