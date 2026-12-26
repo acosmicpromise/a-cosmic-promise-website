@@ -166,3 +166,10 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Insert South Indian chart HTML only from validated placement data; do not infer or recalculate placements in the renderer.
 - HTML is an intermediate print artifact, not a PDF. Keep PDF generation, page inspection and final release as distinct steps.
 - Report status remains REVIEW when the plan is not ready or unapproved claims are present.
+
+
+## Automated PDF rendering fixture
+- CI uses headless Chromium to print an explicitly illustrative, non-customer report fixture to A4 PDF.
+- The harness verifies PDF file signature, title and page count, and uploads the PDF plus a first-page preview as CI artifacts.
+- This proves that the rendering path can produce a PDF in CI; it does not certify every page visually or verify astrology.
+- A real customer report remains blocked until its own source evidence, claim approvals, independent calculation checks and page-by-page visual review pass.
