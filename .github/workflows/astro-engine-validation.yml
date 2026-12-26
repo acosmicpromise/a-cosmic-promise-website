@@ -29,6 +29,8 @@ jobs:
         run: node --test tools/private-kundli-time-validation.test.cjs
       - name: Run DST-safe local birth time tests
         run: node --test tools/local-wall-time-validation.test.cjs
+      - name: Run independent Ascendant geometry tests
+        run: node --test tools/ascendant-geometry-evidence.test.cjs
       - name: Run birth data and method provenance tests
         run: node --test tools/birth-data-method-evidence.test.cjs
       - name: Run life-area synthesis tests
