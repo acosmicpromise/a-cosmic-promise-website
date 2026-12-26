@@ -10,7 +10,10 @@ async function main(){
  const modules=[...new Set(REQUIRED_SECTIONS)].map(module=>({module,status:'PASS'}));
  const reportPlan={status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart Overview',status:'READY_FOR_DRAFT'},{id:'methodology',title:'Methodology and Limitations',status:'READY_FOR_DRAFT'}]};
  const logoPath=process.env.ACP_LOGO_PATH;
- const logoDataUri=logoPath?`data:image/${path.extname(logoPath).slice(1).toLowerCase()};base64,${fs.readFileSync(logoPath).toString('base64')}`:undefined;
+ const logoExtension=logoPath?path.extname(logoPath).slice(1).toLowerCase():'';
+ const logoMime=logoExtension==='jpg'||logoExtension==='jpeg'?'jpeg':logoExtension;
+ if(logoPath&&!['png','jpeg','webp'].includes(logoMime)) throw new Error('ACP_LOGO_PATH must point to a PNG, JPEG or WebP image');
+ const logoDataUri=logoPath?`data:image/${logoMime};base64,${fs.readFileSync(logoPath).toString('base64')}`:undefined;
  const report=assembleCustomerReport({
   reportPlan,
   chapters:[
