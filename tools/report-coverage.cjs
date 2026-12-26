@@ -3,7 +3,7 @@
  * Checks that requested report sections exist, have evidence references and
  * explicit assessment states. It does not generate or validate astrology.
  */
-const REQUIRED_SECTIONS=['birth-data-and-method','rasi-d1','navamsa-d9','planetary-profiles','planetary-conditions','house-and-lord-analysis','aspects','yogas','doshas','vimshottari-dasha','shadbala','ashtakavarga','life-area-synthesis','limitations-and-methodology'];
+const REQUIRED_SECTIONS=['birth-data-and-method','rasi-d1','navamsa-d9','planetary-profiles','planetary-conditions','functional-nature','house-and-lord-analysis','aspects','yogas','doshas','vimshottari-dasha','shadbala','ashtakavarga','life-area-synthesis','limitations-and-methodology'];
 function assessReportCoverage({sections,requiredSections=REQUIRED_SECTIONS}){
  if(!Array.isArray(sections)||!Array.isArray(requiredSections)||requiredSections.length===0) throw new TypeError('Sections and a non-empty required section list are required');
  const byId=new Map();
