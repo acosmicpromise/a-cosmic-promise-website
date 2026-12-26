@@ -14,6 +14,9 @@ test('renders one central brand label and coloured planet labels',()=>{
  assert.equal((html.match(/A COSMIC PROMISE/g)||[]).length,1);
  assert.match(html,/--planet:#F0783F/);
  assert.match(html,/--planet:#E9E9F5/);
+ assert.match(html,/<tr>/);
+ assert.match(html,/rowspan="2" colspan="2"/);
+ assert.equal((html.match(/class="chart-centre"/g)||[]).length,1);
 });
 test('escapes sign and planet labels',()=>{
  const html=renderSouthIndianChart({title:'<script>',placements:{Aries:['<img>']}});
