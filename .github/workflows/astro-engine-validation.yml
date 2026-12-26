@@ -25,6 +25,8 @@ jobs:
         run: node --test tools/planet-motion.test.cjs
       - name: Run private Kundli input validation regression tests
         run: node --test tools/private-kundli-input-validation.test.cjs
+      - name: Run private Kundli timestamp validation tests
+        run: node --test tools/private-kundli-time-validation.test.cjs
       - name: Run birth data and method provenance tests
         run: node --test tools/birth-data-method-evidence.test.cjs
       - name: Run life-area synthesis tests
