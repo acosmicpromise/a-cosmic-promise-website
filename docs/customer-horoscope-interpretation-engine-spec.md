@@ -61,3 +61,13 @@ Planet names and their small marker/dot in all D1/D9 charts, planet lists and as
 - Saturn: indigo #8396CA
 - Rahu: smoky violet #9A82B8
 - Ketu: copper #BD875C
+
+
+## Document-wide watermark and brand-authenticity convention
+- Every page of every customer-facing PDF/report carries a subtle, consistent "A COSMIC PROMISE" watermark, including chart pages, tables, appendices and continuation pages.
+- Use the approved brand mark or wordmark only; do not invent a seal, certification badge, accreditation, registration number or claim of official verification.
+- Default placement: a pale, low-opacity diagonal wordmark behind page content, repeated consistently without reducing legibility. Keep text, chart labels, tables, footnotes and signatures readable and unobscured.
+- Add a restrained footer on every page: "A Cosmic Promise • Where the Stars Meet Your Destiny • acosmicpromise.com". Include page number and report identifier where available.
+- The watermark is a brand-identification and attribution feature, not proof that astronomical calculations or astrological interpretations have been independently certified.
+- Keep the watermark on all pages in print and digital exports; verify it in rendered page-by-page PDF previews, including long tables and page-break continuations.
+- Do not add the founder's signature to every page. The signature block remains at the approved report ending and only appears when the report passes release gates.
