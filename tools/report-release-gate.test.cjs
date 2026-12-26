@@ -21,3 +21,12 @@ test('one failed gate blocks release',()=>{
  assert.equal(x.status,'FAIL');
  assert.equal(x.releaseEligible,false);
 });
+
+test('empty or non-string evidence references cannot pass a release gate',()=>{
+ const empty=Object.fromEntries(REQUIRED.map(k=>[k,{status:'PASS',evidenceRef:'evidence:'+k}]));
+ empty.d9={status:'PASS',evidenceRef:''};
+ assert.equal(evaluateReportRelease(empty).status,'REVIEW');
+ const malformed=Object.fromEntries(REQUIRED.map(k=>[k,{status:'PASS',evidenceRef:'evidence:'+k}]));
+ malformed.d9={status:'PASS',evidenceRef:{}};
+ assert.equal(evaluateReportRelease(malformed).status,'REVIEW');
+});
