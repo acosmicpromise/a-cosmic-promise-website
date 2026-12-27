@@ -52,3 +52,33 @@ test('rejects invalid numeric inputs and invalid obliquity',()=>{
  assert.equal(ascendantFromPlaneIntersection(10,10,0).status,'INVALID');
  assert.equal(correctedAnalyticAscendant(10,90).status,'INVALID');
 });
+test('flags the exact east-west horizon singularity instead of choosing a rising branch',()=>{
+ const latitude=80,obliquity=23.4393;
+ const p=latitude*Math.PI/180,e=obliquity*Math.PI/180;
+ const ratio=-(Math.cos(p)*Math.cos(e))/(Math.sin(p)*Math.sin(e));
+ const lst=Math.asin(ratio)*180/Math.PI;
+ const geometric=ascendantFromPlaneIntersection(lst,latitude,obliquity);
+ const corrected=correctedAnalyticAscendant(lst,latitude,obliquity);
+ assert.equal(geometric.status,'REVIEW');
+ assert.equal(corrected.status,'REVIEW');
+});
+test('keeps the rising-side choice stable immediately on either side of a high-latitude singularity',()=>{
+ const latitude=80,obliquity=23.4393;
+ const p=latitude*Math.PI/180,e=obliquity*Math.PI/180;
+ const ratio=-(Math.cos(p)*Math.cos(e))/(Math.sin(p)*Math.sin(e));
+ const root=Math.asin(ratio)*180/Math.PI;
+ for(const offset of [-1e-5,1e-5]){
+  const geometric=ascendantFromPlaneIntersection(root+offset,latitude,obliquity);
+  const corrected=correctedAnalyticAscendant(root+offset,latitude,obliquity);
+  assert.equal(geometric.status,'CALCULATED');
+  assert.equal(corrected.status,'CALCULATED');
+  assert.ok(angularDifference(geometric.longitude,corrected.longitude)<1e-8);
+ }
+});
+test('rejects the exact and near geographic-pole inputs without returning a numeric Ascendant',()=>{
+ for(const latitude of [-90,-89.999999,89.999999,90]){
+  const result=ascendantFromPlaneIntersection(45,latitude);
+  if(Math.abs(latitude)===90) assert.equal(result.status,'UNDEFINED');
+  else assert.equal(result.status,'CALCULATED');
+ }
+});
