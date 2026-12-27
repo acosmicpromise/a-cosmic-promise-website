@@ -1,39 +1,23 @@
 # Tattva Astro Core — Critical Kundli Findings
 
 Date: 27 December 2026
-Status: confirmed source-level findings; remediation proposal only. The connected GitHub integration does not have permission to create a branch or modify Tattva Astro Core, so its `main` branch has not been changed.
+Status: one earlier D9 concern withdrawn after algebraic verification; Ascendant branch proposal remains unverified. The connected GitHub integration does not have permission to create a branch or modify Tattva Astro Core, so its `main` branch has not been changed.
 
-## Finding 1 — D9 Navamsa sign mapping
+## Finding 1 — D9 Navamsa sign mapping (withdrawn)
 
-File: `src/kundli/planets.ts`
+The earlier claim that the core's global 3°20′ segment index modulo 12 was incorrect for fixed and dual signs was wrong.
 
-Current implementation:
-
-```ts
-export function navamsaIndex(siderealLon: number): number {
-  return Math.floor((((siderealLon % DEG360) + DEG360) % DEG360) / (RASHI_SPAN / 9)) % 12;
-}
-```
-
-This treats the entire zodiac as a single repeating 12-segment sequence. It matches the Parashari Navamsa sign sequence only for movable signs. For fixed signs the Navamsa sequence begins from the ninth sign; for dual signs it begins from the fifth sign. The correct per-sign mapping is:
+The global formula
 
 ```ts
-export function navamsaIndex(siderealLon: number): number {
-  const lon = ((siderealLon % DEG360) + DEG360) % DEG360;
-  const signIndex = Math.floor(lon / RASHI_SPAN);
-  const withinSign = lon - signIndex * RASHI_SPAN;
-  const segment = Math.min(8, Math.floor(withinSign / (RASHI_SPAN / 9)));
-  const startOffset = [0, 8, 4][signIndex % 3]!;
-  return (signIndex + startOffset + segment) % 12;
-}
+Math.floor(normalizedSiderealLongitude / (30 / 9)) % 12
 ```
 
-Required regression coverage:
-- All 12 signs × all 9 Navamsa segments.
-- Exact segment boundaries and epsilon values immediately below/above.
-- Movable signs start from themselves, fixed signs from the ninth, dual signs from the fifth.
-- Compare D9 sign for every graha and the D9 Lagna, not only the helper output.
-- Confirm D1 sign and longitude remain unchanged by the D9 correction.
+is algebraically equivalent to the Parashari sign-start rule. Every 30° Rashi contains nine equal Navamsas; the global sequence therefore starts movable signs from themselves, fixed signs from the ninth sign, and dual signs from the fifth sign. No D9 sign-mapping defect is established by this formula.
+
+The website branch keeps an explicit modality-based implementation in `tools/parashari-navamsa-validation.cjs` because it makes the rule transparent and testable. Its tests cover all 108 segments, exact boundaries, epsilon stability and zodiac wrap. The private Kundli runner independently recomputes D9 signs from each engine longitude and checks grahas and Lagna.
+
+**Release interpretation:** these checks validate the mapping invariant only. They do not independently certify planetary longitudes, ayanamsa, the upstream D9 longitude reconstruction, or a complete customer chart. Independent convention-matched reference fixtures remain required.
 
 ## Finding 2 — Ascendant rising-branch selection
 
@@ -72,6 +56,6 @@ Required regression coverage:
 
 ## Scope and release impact
 
-These findings are from direct inspection of the public `main` source files `src/kundli/planets.ts` and `src/kundli/astronomy.ts`, not from a production customer chart. The website validation branch contains independent mathematical tests for the Parashari mapping and Ascendant geometry, but those tests do not change the installed core package. Until the core maintainer applies and validates the source corrections, D9 Navamsa and high-latitude Ascendant accuracy must remain release-blocking review items. Do not claim the core is fully certified.
+These findings are from direct inspection of the public `main` source files `src/kundli/planets.ts` and `src/kundli/astronomy.ts`, not from a production customer chart. The website validation branch contains independent mathematical tests for the Parashari mapping and Ascendant geometry, but those tests do not change the installed core package. The D9 mapping concern described in earlier versions of this document is withdrawn; high-latitude Ascendant branch behavior remains a review item pending a full convention and independent-reference review.
 
 The attempted isolated branch creation in the core repository was denied by GitHub permissions (HTTP 403). No write was made to that repository.
