@@ -18,7 +18,7 @@ The branch contains a growing set of structural, provenance and reference-eviden
 | Planetary longitude | JPL Horizons reference validator and multi-epoch fixture specification | No captured reference fixture set; REVIEW |
 | Sidereal time | USNO/SOFA-style reference validator and fixture matrix | No captured reference fixture set; REVIEW |
 | Ayanamsa | Source audit identifies linear approximation in core | OPEN; exact Lahiri definition/model must be agreed and compared |
-| Ascendant | Independent plane-intersection check and branch-correction proposal | Ordinary-latitude mathematical check; high-latitude core correction and independent reference comparison OPEN |
+| Ascendant | Independent plane-intersection and branch-correction tests; source audit finds GAST paired with fixed 23.4393° obliquity | Algebraic geometry checks pass; coherent sidereal-time/obliquity frame choice, high-latitude core review and independent reference comparison OPEN |
 | D1/D9 consistency | Cross-chart internal consistency validator | Internal consistency only; not an independent accuracy certificate |
 | D3/D7/D9/D10/D12 | Rule-level helpers and tests | Synthetic rule tests passed; independent chart fixtures pending |
 | Other vargas | No verified full implementation/fixture set for all divisions | NOT VALIDATED; do not infer support |
@@ -35,11 +35,12 @@ The branch contains a growing set of structural, provenance and reference-eviden
 
 1. **No independent reference dataset:** no real, authenticated, convention-matched fixture pack has been captured for planetary positions, sidereal time, D9, Dasha, nodes or stations.
 2. **Ayanamsa definition:** the core's current linear approximation must be compared to a pinned, explicitly named Lahiri/Chitra Paksha model before any claim of precision.
-3. **Ascendant:** the high-latitude branch candidate needs core maintainer review and independent reference comparisons.
-4. **Retrograde velocity:** core adapter currently exposes positions, not longitudinal speed. The station validator cannot be fully connected until the core has a reviewed velocity source.
-5. **Rule profile:** yoga, dosha, strength and divisional chart conventions need a versioned source/edition and astrologer approval.
-6. **Human review:** a qualified astrologer must inspect the actual report, including every page, before release.
-7. **Owner release approval:** a separate explicit owner decision is required after all preceding gates pass.
+3. **Ascendant reference frame:** the inspected core calls Astronomy Engine's GAST while the Ascendant formula uses a fixed 23.4393° obliquity. The mean/apparent equinox and date-dependent obliquity convention must be made coherent and checked against independent multi-epoch fixtures.
+4. **Ascendant branch:** the high-latitude branch candidate needs core maintainer review and independent reference comparisons.
+5. **Retrograde velocity:** core adapter currently exposes positions, not longitudinal speed. The station validator cannot be fully connected until the core has a reviewed velocity source.
+6. **Rule profile:** yoga, dosha, strength and divisional chart conventions need a versioned source/edition and astrologer approval.
+7. **Human review:** a qualified astrologer must inspect the actual report, including every page, before release.
+8. **Owner release approval:** a separate explicit owner decision is required after all preceding gates pass.
 
 ## Safe next-stage sequence
 
