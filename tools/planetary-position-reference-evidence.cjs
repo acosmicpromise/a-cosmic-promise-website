@@ -21,7 +21,7 @@ function validatePlanetaryPositionEvidence({fixtures,metadata,maximumLongitudeDi
   if(!f.sourceUrl||!f.retrievedAt||!f.rawResponseSha256){row.status='REVIEW';row.issue='Source URL, retrieval time and raw-response SHA-256 are required.';issues.push('Fixture '+id+' lacks independently traceable source provenance.');rows.push(row);continue;}
   const lon=longitudeDifference(f.referenceLongitudeDeg,f.engineLongitudeDeg)*3600;
   const lat=isSun?null:Math.abs(f.referenceLatitudeDeg-f.engineLatitudeDeg)*3600;
-  row.longitudeDifferenceArcsec=Number(lon.toFixed(4));row.latitudeDifferenceArcsec=lat===null?null:Number(lat.toFixed(4));
+  row.longitudeDifferenceArcsec=Number(lon.toFixed(4));row.latitudeDifferenceArcsec=lat===null?null:Number(lat.toFixed(4));row.latitudeComparison=isSun?'NOT_AVAILABLE_FROM_CORE':'COMPARED';
   row.status=lon<=maximumLongitudeDifferenceArcsec&&(lat===null||lat<=maximumLatitudeDifferenceArcsec)?'PASS':'MISMATCH';
   if(row.status==='MISMATCH')issues.push('Fixture '+id+' exceeds angular tolerance.');
   rows.push(row);
