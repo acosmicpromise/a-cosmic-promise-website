@@ -28,6 +28,8 @@ jobs:
         run: node --test tools/public-reference-comparison-bridge.test.cjs
       - name: Run ephemeris convention contract tests
         run: node --test tools/ephemeris-convention-contract.test.cjs
+      - name: Run planetary-position reference validator tests
+        run: node --test tools/planetary-position-reference-evidence.test.cjs
       - name: Run public engine sample generator tests
         run: node --test tools/public-engine-sample-generator.test.cjs
       - name: Run public reference comparison pipeline tests
