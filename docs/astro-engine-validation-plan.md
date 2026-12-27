@@ -108,3 +108,8 @@ Before a core change is accepted, the core maintainers must review the intended 
 ## Extended regression coverage — 27 December 2026
 
 A dedicated full-regression workflow now runs every `tools/*.test.cjs` suite on the isolated validation branch. This includes Ascendant geometry, D1/D9, planetary conditions, Dasha hierarchy, interpretive rules, report planning, release gates, HTML/South Indian chart rendering, customer report assembly and PDF preflight/render harness tests. The independent core package build/typecheck and reference certification remain separate gates; passing repository tests alone does not certify astronomical accuracy or a private birth chart.
+
+
+## Regression corrections under verification — 27 December 2026
+
+The expanded all-tests run exposed edge cases that the targeted 25-test smoke suite did not cover. The validation branch now includes corrections for floating-point Nakshatra/Pada and Navamsa segment boundaries, Parashari fixed/dual sign Navamsa starts, explicit Sun latitude unavailability (rather than treating it as zero), and a retrograde-station test fixture whose reference and engine speeds must agree before station classification. The full workflow also now includes a YAML syntax check, the public Tattva Astro Core typecheck/build/reference/certification/standard/baseline suites, and a branded PDF rendering artifact. These gates are pending CI execution; no production merge or deployment has been made.
