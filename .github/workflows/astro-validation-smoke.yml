@@ -1,0 +1,24 @@
+name: Astro Validation Smoke Test
+on:
+  push:
+    branches:
+      - astro-engine-validation-fix
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  targeted-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run planetary position validator tests
+        run: node --test tools/planetary-position-reference-evidence.test.cjs
+      - name: Run public reference comparison bridge tests
+        run: node --test tools/public-reference-comparison-bridge.test.cjs
+      - name: Run ephemeris convention contract tests
+        run: node --test tools/ephemeris-convention-contract.test.cjs
