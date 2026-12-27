@@ -1,0 +1,22 @@
+name: Astro Full Regression Suite
+on:
+  push:
+    branches:
+      - astro-engine-validation-fix
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  all-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run every repository Node.js regression test
+        run: node --test tools/*.test.cjs
+      - name: Parse preserved full workflow YAML
+        run: ruby -e "require 'yaml'; YAML.load_file('docs/astro-engine-validation-full-workflow.yml'); puts 'Archived workflow YAML parses successfully'"
