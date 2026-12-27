@@ -59,3 +59,9 @@ test('private Kundli runner rejects nonexistent and ambiguous local wall-clock t
  assert.match(source,/wallTimeResolution\.status === 'VALID'/);
  assert.match(source,/wallTimeResolution,/);
 });
+
+test('private Kundli runner independently validates D9 signs for every graha and Lagna',()=>{
+ assert.match(source,/independentlyExpectedD9 = expectedFromLongitude\(longitude\)\.navamsaSign/);
+ assert.match(source,/actualD9 = isLagna \? chart\.navamsaLagna\?\.sign : actual\.navamsaSign/);
+ assert.match(source,/D9 Navamsa sign does not agree with independent Parashari longitude mapping/);
+});
