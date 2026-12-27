@@ -103,3 +103,8 @@ For the convention used by the independent geometric helper:
 A branch-corrected analytic validation function has been added to the website validation harness. It is compared against the independent 3D plane-intersection helper across a broad latitude/LST grid, including high latitudes. This is a candidate core correction, not a change to the protected Tattva Astro Core repository. The geometric cross-check and corrected formula share the same idealized spherical geometry and fixed obliquity; their agreement is a mathematical consistency result, not an independent astronomical certification.
 
 Before a core change is accepted, the core maintainers must review the intended Ascendant convention, confirm that the selected intersection matches their definition of the eastern horizon, and add reference fixtures against a pinned independent implementation. The connected GitHub integration previously denied branch creation in the core repository, so no core source has been modified.
+
+
+## Extended regression coverage — 27 December 2026
+
+A dedicated full-regression workflow now runs every `tools/*.test.cjs` suite on the isolated validation branch. This includes Ascendant geometry, D1/D9, planetary conditions, Dasha hierarchy, interpretive rules, report planning, release gates, HTML/South Indian chart rendering, customer report assembly and PDF preflight/render harness tests. The independent core package build/typecheck and reference certification remain separate gates; passing repository tests alone does not certify astronomical accuracy or a private birth chart.
