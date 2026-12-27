@@ -16,7 +16,7 @@ function localWallTimeCandidates({date,time,timezone}){
  let formatter;
  try{formatter=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});formatter.format(new Date(0));}
  catch{return {status:'INVALID',candidates:[],reason:'The supplied IANA timezone is invalid.'};}
- const target=[year,month,day,hour,minute,second].map((v,i)=>String(v).padStart(i===0?4:2,'0')).join('|');
+ const target=[year,month,day,hour,minute,second];
  const offsets=new Set();
  for(let delta=-36;delta<=36;delta+=3){
   const sample=wall.getTime()+delta*3600000,p=partsAt(formatter,sample);
@@ -26,8 +26,8 @@ function localWallTimeCandidates({date,time,timezone}){
  const candidates=[];
  for(const offset of offsets){
   const instant=wall.getTime()-offset,p=partsAt(formatter,instant);
-  const actual=[p.year,p.month,p.day,p.hour,p.minute,p.second].join('|');
-  if(actual===target&&!candidates.includes(instant)) candidates.push(instant);
+  const actual=[p.year,p.month,p.day,p.hour,p.minute,p.second].map(Number);
+  if(actual.every((value,index)=>value===target[index])&&!candidates.includes(instant)) candidates.push(instant);
  }
  candidates.sort((a,b)=>a-b);
  return {status:candidates.length===1?'VALID':candidates.length===0?'NONEXISTENT':'AMBIGUOUS',candidates:candidates.map(ms=>new Date(ms).toISOString()),reason:candidates.length===1?'Local wall time resolves to exactly one UTC instant.':candidates.length===0?'Local wall time does not exist in this timezone because of a clock transition.':'Local wall time maps to multiple UTC instants because of a clock transition.'};
