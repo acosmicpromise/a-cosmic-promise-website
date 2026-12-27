@@ -12,6 +12,7 @@ import dashaHierarchy from './dasha-hierarchy-integrity.cjs';
 import birthDataMethod from './birth-data-method-evidence.cjs';
 import timeValidation from './private-kundli-time-validation.cjs';
 import wallTimeValidation from './local-wall-time-validation.cjs';
+import navamsaValidation from './parashari-navamsa-validation.cjs';
 const { validateDashaHierarchy } = dashaHierarchy;
 
 const privateDir = path.join(homedir(), '.acosmic-promise');
@@ -80,7 +81,7 @@ function expectedFromLongitude(lon) {
   const signIndex = Math.floor(normalized / 30);
   const nakshatraIndex = Math.floor(normalized / (360 / 27));
   const pada = Math.floor((normalized - nakshatraIndex * (360 / 27)) / (360 / 108)) + 1;
-  const navamsaIndex = Math.floor(normalized / (30 / 9)) % 12;
+  const navamsaIndex = navamsaValidation.navamsaIndex(normalized);
   return { sign: RASHIS[signIndex], nakshatra: NAKSHATRAS[nakshatraIndex], pada, navamsaSign: RASHIS[navamsaIndex] };
 }
 
