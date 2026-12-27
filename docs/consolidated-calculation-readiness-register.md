@@ -8,14 +8,14 @@ Branch: `astro-engine-validation-fix`
 
 **Overall: VALIDATION ONLY — NOT CUSTOMER RELEASE READY.**
 
-The branch contains a growing set of structural, provenance and reference-evidence validators. A successful synthetic test means a validator behaves as coded; it does not prove the underlying astronomy or astrology calculation is correct. Independent, convention-matched reference fixtures and qualified human review are still missing.
+The branch contains structural and provenance validators plus a byte-level SHA-256 verifier for retained raw reference responses. The verifier and its regression tests are in the full repository test suite. A successful synthetic test means a validator behaves as coded; it does not prove the underlying astronomy or astrology calculation is correct. Independent, convention-matched reference fixtures and qualified human review are still missing.
 
 ## Workstream register
 
 | Workstream | Current evidence | Disposition |
 |---|---|---|
 | Birth civil date/time and IANA zone | Private runner rejects invalid, nonexistent and ambiguous local wall times | Structural gate present; independent source verification pending |
-| Planetary longitude | JPL Horizons reference validator and multi-epoch fixture specification | No captured reference fixture set; REVIEW |
+| Planetary longitude | JPL Horizons reference validator, strict fixture schema, raw-response SHA-256 verifier and multi-epoch fixture specification | No captured reference fixture set; REVIEW. Byte-level verification is available once exact lawful source bytes are supplied. |
 | Sidereal time | USNO/SOFA-style reference validator and fixture matrix | No captured reference fixture set; REVIEW |
 | Ayanamsa | Source audit identifies linear approximation in core | OPEN; exact Lahiri definition/model must be agreed and compared |
 | Ascendant | Independent plane-intersection and branch-correction tests; source audit finds GAST paired with fixed 23.4393° obliquity | Algebraic geometry checks pass; coherent sidereal-time/obliquity frame choice, high-latitude core review and independent reference comparison OPEN |
@@ -45,8 +45,8 @@ The branch contains a growing set of structural, provenance and reference-eviden
 ## Safe next-stage sequence
 
 1. Finish and verify all current CI runs; repair failures without broadening scope.
-2. Produce a single private reference-fixture schema and import workflow that keeps birth details out of Git, CI logs and public artifacts.
-3. Capture independent records with source URL, software release, flags, frame, time scale, ayanamsa, node convention, timestamp and raw-response hash.
+2. Use the strict public fixture schema and byte-level digest verifier to validate each retained source response; keep private birth details out of Git, CI logs and public artifacts.
+3. Capture independent records with source URL, software release, flags, frame, time scale, ayanamsa, node convention, timestamp and raw-response hash, then verify the exact retained bytes locally.
 4. Run private comparison and export a redacted evidence summary; never commit raw personal data.
 5. Obtain astrologer review of source-specific rules and complete PDF page-by-page review.
 6. Only then request owner authorization for any production integration.
