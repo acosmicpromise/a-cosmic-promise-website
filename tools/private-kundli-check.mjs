@@ -125,6 +125,15 @@ function comparePoint(name, actual, expected, isLagna = false) {
       if (!same) addIssue('FAIL', name + ' ' + field + ' differs from reference.');
     }
   }
+  if (Number.isFinite(longitude)) {
+    const independentlyExpectedD9 = expectedFromLongitude(longitude).navamsaSign;
+    const actualD9 = isLagna ? chart.navamsaLagna?.sign : actual.navamsaSign;
+    row.independentNavamsaSign = independentlyExpectedD9;
+    row.navamsaInvariantStatus = actualD9 === independentlyExpectedD9 ? 'PASS' : 'MISMATCH';
+    if (actualD9 !== independentlyExpectedD9) {
+      addIssue('FAIL', name + ' D9 Navamsa sign does not agree with independent Parashari longitude mapping.');
+    }
+  }
   rows.push(row);
 }
 
