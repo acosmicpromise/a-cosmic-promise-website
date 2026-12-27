@@ -18,7 +18,7 @@ test('holds even approved claims without a passing contradiction review',()=>{
 });
 test('includes approved claims only after contradiction review passes',()=>{
  const claim={id:'claim-z',chapterId:'birth-chart',status:'APPROVED',reviewStatus:'APPROVED',evidenceRefs:[{id:'e1',module:'d1'}],text:'Cleared sample claim.'};
- const x=assembleCustomerReport({reportPlan:plan,chapters:[],claims:[claim],contradictionReview});
+ const x=assembleCustomerReport({reportPlan:plan,chapters:[{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:verified-fixture'],paragraphs:['Chart evidence supports the approved sample claim.']}],claims:[claim],contradictionReview});
  assert.equal(x.reportStatus,'READY_FOR_DRAFT'); assert.match(x.html,/Cleared sample claim/);
 });
 test('requires report plan and chapter content',()=>{
