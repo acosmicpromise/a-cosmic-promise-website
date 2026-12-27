@@ -765,7 +765,7 @@ if(bookingForm)bookingForm.addEventListener('submit',e=>{
 const libraryTabs=[...document.querySelectorAll('.library-tab')];
 const rashisPanel=document.getElementById('rashis-panel');
 const nakshatrasPanel=document.getElementById('nakshatras-panel');
-libraryTabs.forEach(tab=>tab.addEventListener('click',()=>{
+const activateLibraryTab=tab=>{
  libraryTabs.forEach(t=>{
   const active=t===tab;
   t.classList.toggle('active',active);
@@ -774,7 +774,18 @@ libraryTabs.forEach(tab=>tab.addEventListener('click',()=>{
  });
  if(rashisPanel)rashisPanel.hidden=tab.dataset.target!=='rashis-panel';
  if(nakshatrasPanel)nakshatrasPanel.hidden=tab.dataset.target!=='nakshatras-panel';
-}));
+};
+libraryTabs.forEach((tab,index)=>{
+ tab.tabIndex=tab.classList.contains('active')?0:-1;
+ tab.addEventListener('click',()=>activateLibraryTab(tab));
+ tab.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const next=event.key==='Home'?0:event.key==='End'?libraryTabs.length-1:(index+(event.key==='ArrowRight'?1:libraryTabs.length-1))%libraryTabs.length;
+  libraryTabs[next].focus();
+  activateLibraryTab(libraryTabs[next]);
+ });
+});
 
 const kd=document.getElementById('kDate');
 if(kd)kd.max=localDate();
