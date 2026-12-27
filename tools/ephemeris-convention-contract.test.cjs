@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {validateCoreComparisonConvention}=require('./ephemeris-convention-contract.cjs');
-const common={referenceFrame:'ECT_TRUE_ECLIPTIC_OF_DATE',origin:'EARTH_GEOCENTER',timeArgument:'UTC_INSTANT_TO_ASTRONOMY_ENGINE_UT_TT_MODEL'};
+const common={referenceFrame:'ECT_TRUE_ECLIPTIC_OF_DATE',origin:'EARTH_GEOCENTER',timeArgument:'UTC_INSTANT_TO_ASTRONOMY_ENGINE_UT_TT_MODEL',timeScaleMapping:'UTC_TO_ENGINE_UT_TT_MODEL_DOCUMENTED'};
 test('planet contract requires light time and forbids aberration',()=>{
  const reference={...common,quantity:'GEOCENTRIC_PLANET_POSITION',lightTimeCorrection:'APPLIED',aberrationCorrection:'NOT_APPLIED'};
  assert.equal(validateCoreComparisonConvention({body:'Mars',reference}).status,'PASS');

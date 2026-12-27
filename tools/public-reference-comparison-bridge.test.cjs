@@ -14,3 +14,13 @@ test('unexpected engine sample fields are rejected',()=>assert.equal(comparePubl
 test('invalid public pack fails before comparison',()=>assert.equal(comparePublicReferencePack({pack:{...pack,customerName:'Example'},engineSamples:[engine]}).comparisonPerformed,false));
 test('numerical mismatch fails through planetary evidence validator',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[{...engine,engineLongitudeDeg:121}]}).status,'FAIL'));
 test('extra engine samples withhold comparison',()=>assert.equal(comparePublicReferencePack({pack,engineSamples:[engine,{...engine,id:'extra'}]}).status,'REVIEW'));
+
+test('Sun comparison accepts null latitude from both reference and engine sample',()=>{
+ const sunFixture={...fixture,id:'sun-epoch-2026',body:'Sun',referenceLongitudeDeg:280.1,referenceLatitudeDeg:null};
+ const sunPack={...pack,fixtures:[sunFixture]};
+ const sunEngine={id:sunFixture.id,body:'Sun',utc:sunFixture.utc,engineLongitudeDeg:280.1001,engineLatitudeDeg:null};
+ const r=comparePublicReferencePack({pack:sunPack,engineSamples:[sunEngine]});
+ assert.equal(r.status,'PASS');
+ assert.equal(r.comparisonPerformed,true);
+ assert.equal(r.rows[0].latitudeDifferenceArcsec,0);
+});
