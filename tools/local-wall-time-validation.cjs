@@ -8,7 +8,10 @@ function localWallTimeCandidates({date,time,timezone}){
  const tm=/^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(time);
  if(!dm||!tm) return {status:'INVALID',candidates:[],reason:'Expected YYYY-MM-DD and HH:MM or HH:MM:SS.'};
  const [year,month,day]=dm.slice(1).map(Number),hour=Number(tm[1]),minute=Number(tm[2]),second=tm[3]===undefined?0:Number(tm[3]);
- const wall=new Date(Date.UTC(year,month-1,day,hour,minute,second));
+ if(year<1) return {status:'INVALID',candidates:[],reason:'The supplied civil year must be at least 0001.'};
+ const wall=new Date(0);
+ wall.setUTCHours(hour,minute,second,0);
+ wall.setUTCFullYear(year,month-1,day);
  if(wall.getUTCFullYear()!==year||wall.getUTCMonth()+1!==month||wall.getUTCDate()!==day||hour>23||minute>59||second>59) return {status:'INVALID',candidates:[],reason:'The supplied civil date or clock time is invalid.'};
  let formatter;
  try{formatter=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});formatter.format(new Date(0));}
