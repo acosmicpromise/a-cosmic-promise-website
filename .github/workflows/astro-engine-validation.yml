@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - astro-engine-validation
+      - astro-engine-validation-fix
 permissions:
   contents: read
 jobs:
