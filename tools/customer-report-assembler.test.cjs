@@ -44,3 +44,15 @@ test('duplicate chapter ids are reported and hold report readiness',()=>{
  assert.equal(x.reportStatus,'REVIEW');
  assert.ok(x.inputIssues.length>0);
 });
+
+test('a caller-supplied PASS cannot expose founder signature when report chapters are incomplete',()=>{
+ const x=assembleCustomerReport({reportPlan:{status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart',status:'READY_FOR_DRAFT'},{id:'dasha',title:'Dasha',status:'READY_FOR_DRAFT'}]},chapters:[{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:verified'],paragraphs:['Chart facts.']}],releaseGateStatus:'PASS',founderSignature:'T R BALAJI',contradictionReview});
+ assert.equal(x.reportStatus,'REVIEW');
+ assert.match(x.html,/Founder signature withheld/);
+ assert.doesNotMatch(x.html,/<strong>T R BALAJI<\/strong>/);
+});
+test('chapter with no assessment is rendered as not assessed, not silently upgraded',()=>{
+ const x=assembleCustomerReport({reportPlan:plan,chapters:[{id:'birth-chart',paragraphs:['Unverified text.']}],releaseGateStatus:'PASS',founderSignature:'T R BALAJI',contradictionReview});
+ assert.match(x.html,/Assessment status: NOT_ASSESSED/);
+ assert.match(x.html,/Founder signature withheld/);
+});
