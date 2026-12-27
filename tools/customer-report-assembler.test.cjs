@@ -28,3 +28,19 @@ test('does not include founder signature unless release gate passes',()=>{
  const x=assembleCustomerReport({reportPlan:plan,chapters:[],releaseGateStatus:'REVIEW',founderSignature:'Signed',contradictionReview});
  assert.match(x.html,/signature withheld/);
 });
+
+test('missing planned chapters keep the report in REVIEW even when all supplied claims are approved',()=>{
+ const x=assembleCustomerReport({reportPlan:{status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart',status:'READY_FOR_DRAFT'},{id:'dasha',title:'Dasha',status:'READY_FOR_DRAFT'}]},chapters:[{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:verified-fixture'],paragraphs:['Chart facts.']}],contradictionReview});
+ assert.equal(x.reportStatus,'REVIEW');
+ assert.ok(x.chapterReadiness.some(c=>c.chapterId==='dasha'&&c.status==='REVIEW'));
+});
+test('a chapter without explicit assessment and traceable evidence cannot make a report draft-ready',()=>{
+ const x=assembleCustomerReport({reportPlan:plan,chapters:[{id:'birth-chart',paragraphs:['Unverified text.']}],contradictionReview});
+ assert.equal(x.reportStatus,'REVIEW');
+ assert.ok(x.chapterReadiness[0].reason.includes('explicitly assessed'));
+});
+test('duplicate chapter ids are reported and hold report readiness',()=>{
+ const x=assembleCustomerReport({reportPlan:plan,chapters:[{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:verified']},{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:other']}],contradictionReview});
+ assert.equal(x.reportStatus,'REVIEW');
+ assert.ok(x.inputIssues.length>0);
+});
