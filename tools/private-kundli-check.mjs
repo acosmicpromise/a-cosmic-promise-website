@@ -45,6 +45,7 @@ requireValue(/^\d{2}:\d{2}(:\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeO
 const timeParts = birthInput.timeOfBirth.split(':').map(Number);
 requireValue(timeParts[0] <= 23 && timeParts[1] <= 59 && (timeParts[2] ?? 0) <= 59, 'timeOfBirth contains an invalid clock time.');
 const secondsTruncated = (timeParts[2] ?? 0) !== 0;
+requireValue(!secondsTruncated, 'Birth-time seconds are not supported by the current astrology engine; supply HH:MM or HH:MM:00 rather than silently truncating non-zero seconds.');
 requireValue(Number.isFinite(birthInput.latitude) && birthInput.latitude >= -90 && birthInput.latitude <= 90, 'latitude must be between -90 and 90.');
 requireValue(Number.isFinite(birthInput.longitude) && birthInput.longitude >= -180 && birthInput.longitude <= 180, 'longitude must be between -180 and 180.');
 requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.length > 0, 'timezone must be an IANA timezone such as Asia/Kolkata.');
@@ -82,7 +83,7 @@ function expectedFromLongitude(lon) {
   const navamsaIndex = Math.floor(normalized / (30 / 9)) % 12;
   return { sign: RASHIS[signIndex], nakshatra: NAKSHATRAS[nakshatraIndex], pada, navamsaSign: RASHIS[navamsaIndex] };
 }
-if (secondsTruncated) issues.push({ level: 'REVIEW', message: 'Engine input contract accepts HH:MM only; non-zero birth seconds would be truncated. Do not release until this is resolved.' });
+
 const requiredBodies = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
 const seen = new Set();
 const addIssue = (level, message) => issues.push({ level, message });
