@@ -20,7 +20,10 @@ function localWallTimeCandidates({date,time,timezone}){
  const offsets=new Set();
  for(let delta=-36;delta<=36;delta+=3){
   const sample=wall.getTime()+delta*3600000,p=partsAt(formatter,sample);
-  const asUtc=Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second));
+  const asUtcDate=new Date(0);
+  asUtcDate.setUTCHours(Number(p.hour),Number(p.minute),Number(p.second),0);
+  asUtcDate.setUTCFullYear(Number(p.year),Number(p.month)-1,Number(p.day));
+  const asUtc=asUtcDate.getTime();
   offsets.add(asUtc-Math.floor(sample/1000)*1000);
  }
  const candidates=[];
