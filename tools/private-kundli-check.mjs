@@ -32,7 +32,15 @@ const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
 function requireValue(ok, message) { if (!ok) throw new Error(message); }
 requireValue(birthInput && reference, 'Input must contain birthInput and reference objects.');
 const date = birthInput.dateOfBirth;
-requireValue(/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') && !Number.isNaN(Date.parse(date + 'T00:00:00Z')) && new Date(date + 'T00:00:00Z').toISOString().slice(0,10) === date, 'dateOfBirth must be a real calendar date in YYYY-MM-DD format.');
+const civilDate = typeof date === 'string' ? /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(date) : null;
+requireValue(!!civilDate, 'dateOfBirth must use YYYY-MM-DD format.');
+if (civilDate) {
+  const [year, month, day] = civilDate.slice(1).map(Number);
+  const check = new Date(0);
+  check.setUTCHours(0, 0, 0, 0);
+  check.setUTCFullYear(year, month - 1, day);
+  requireValue(year >= 1 && check.getUTCFullYear() === year && check.getUTCMonth() + 1 === month && check.getUTCDate() === day, 'dateOfBirth must be a real calendar date in YYYY-MM-DD format.');
+}
 requireValue(/^\d{2}:\d{2}(:\d{2})?$/.test(birthInput.timeOfBirth ?? ''), 'timeOfBirth must be local wall-clock HH:MM or HH:MM:SS.');
 const timeParts = birthInput.timeOfBirth.split(':').map(Number);
 requireValue(timeParts[0] <= 23 && timeParts[1] <= 59 && (timeParts[2] ?? 0) <= 59, 'timeOfBirth contains an invalid clock time.');
