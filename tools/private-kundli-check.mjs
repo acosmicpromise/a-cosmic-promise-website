@@ -51,6 +51,19 @@ requireValue(typeof birthInput.timezone === 'string' && birthInput.timezone.leng
 try { new Intl.DateTimeFormat('en-US', { timeZone: birthInput.timezone }).format(new Date(0)); } catch { throw new Error('timezone must be a valid IANA timezone.'); }
 const wallTimeResolution = wallTimeValidation.localWallTimeCandidates({date,time:birthInput.timeOfBirth,timezone:birthInput.timezone});
 requireValue(wallTimeResolution.status === 'VALID', 'Birth local time must resolve to exactly one UTC instant; got ' + wallTimeResolution.status + '. ' + wallTimeResolution.reason);
+const resolvedBirthUtc = wallTimeResolution.candidates[0];
+const dateAtUtcMidnight = new Date(date + 'T00:00:00.000Z');
+const [birthHour, birthMinute] = birthInput.timeOfBirth.split(':').map(Number);
+const engineWallMs = dateAtUtcMidnight.getTime() + birthHour * 3600000 + birthMinute * 60000;
+const engineLocalParts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+  timeZone: birthInput.timezone, year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+}).formatToParts(new Date(engineWallMs)).filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+const engineOffsetMs = Date.UTC(engineLocalParts.year, engineLocalParts.month - 1, engineLocalParts.day,
+  engineLocalParts.hour, engineLocalParts.minute, engineLocalParts.second) - engineWallMs;
+const engineResolvedBirthUtc = new Date(engineWallMs - engineOffsetMs).toISOString();
+requireValue(engineResolvedBirthUtc === resolvedBirthUtc,
+  'Engine timezone conversion does not agree with unique wall-time resolution; refusing an unverified chart instant.');
 requireValue(Number.isFinite(toleranceArcMinutes) && toleranceArcMinutes > 0 && toleranceArcMinutes <= 60, 'toleranceArcMinutes must be >0 and <=60.');
 requireValue(timeValidation.isTimezoneAwareIsoTimestamp(options.asOf), 'options.asOf must be an explicit ISO timestamp with timezone for reproducible Dasha evaluation.');
 
@@ -155,7 +168,7 @@ const report = {
   status,
   generatedAt,
   birthDataAndMethod,
-  wallTimeResolution,
+  wallTimeResolution,\n  resolvedBirthUtc,
   engine: chart.engine,
   configuration: { ayanamsa: options.ayanamsa ?? 'lahiri', asOf: options.asOf, houseSystem: chart.engine.houseSystem, toleranceArcMinutes, referenceSource: reference.source ?? 'Not specified', nodeConvention: 'Engine mean-node output; Rahu and Ketu both flagged retrograde' },
   checks: { requiredBodies, foundBodies: [...seen], nodeSeparationDegrees: rahu && ketu ? angularDifference(rahu.siderealLon, ketu.siderealLon) : null, dashaEntries: entries.length, dashaHierarchy: dashaHierarchyResult },
