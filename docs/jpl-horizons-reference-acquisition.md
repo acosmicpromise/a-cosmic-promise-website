@@ -16,7 +16,7 @@ Sources:
 - https://www.npmjs.com/package/astronomy-engine
 - https://github.com/cosinekitty/astronomy/blob/master/source/js/astronomy.d.ts
 
-JPL Horizons exposes different vector corrections: `VEC_CORR=NONE` (geometric), `LT` (astrometric light-time corrected), and `LT+S` (adds stellar aberration). It also exposes `REF_PLANE`, `REF_SYSTEM`, and `TIME_TYPE` controls. Observer-table ecliptic-of-date quantities include light-time, gravitational deflection and stellar aberration. Those observer values must not be compared as though they were identical to the core's no-stellar-aberration GeoVector path.
+JPL Horizons exposes different vector corrections: `VEC_CORR=NONE` (geometric), `LT` (astrometric light-time corrected), and `LT+S` (adds stellar aberration). It also exposes `REF_PLANE`, `REF_SYSTEM`, and `TIME_TYPE` controls. A JPL vector request with `REF_PLANE=ECLIPTIC` must not automatically be labelled true ecliptic-of-date: the returned plane/equinox must be recorded and a reviewed transformation applied to match Astronomy Engine's true ecliptic-of-date output. Observer-table ecliptic-of-date quantities include light-time, gravitational deflection and stellar aberration. Those observer values must not be compared as though they were identical to the core's no-stellar-aberration GeoVector path.
 
 Source:
 - https://ssd-api.jpl.nasa.gov/doc/horizons.html
