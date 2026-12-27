@@ -8,6 +8,7 @@ function validateCoreComparisonConvention({body,reference}={}){
  if(reference.referenceFrame!=='ECT_TRUE_ECLIPTIC_OF_DATE')issues.push('Reference frame must be explicitly converted to Astronomy Engine ECT true ecliptic of date.');
  if(reference.origin!=='EARTH_GEOCENTER')issues.push('Reference origin must be Earth geocenter.');
  if(reference.timeArgument!=='UTC_INSTANT_TO_ASTRONOMY_ENGINE_UT_TT_MODEL')issues.push('Time argument mapping to Astronomy Engine UT/TT model is not established.');
+ if(reference.timeScaleMapping!=='UTC_TO_ENGINE_UT_TT_MODEL_DOCUMENTED')issues.push('UTC to Astronomy Engine UT/TT time-scale mapping must be explicitly documented.');
  if(body==='Sun'){
   if(reference.quantity!=='APPARENT_GEOCENTRIC_SUN_LONGITUDE')issues.push('Sun comparison must identify the apparent geocentric Sun longitude quantity.');
   if(reference.lightTimeCorrection!=='SUN_POSITION_MODEL')issues.push('Sun must document a compatible light-time treatment; do not use a generic geometric vector.');

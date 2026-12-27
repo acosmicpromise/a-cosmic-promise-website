@@ -22,3 +22,10 @@ test('missing conventions and unsupported bodies fail closed to REVIEW',()=>{
  assert.equal(validateCoreComparisonConvention({body:'Mars'}).status,'REVIEW');
  assert.equal(validateCoreComparisonConvention({body:'Earth',reference:common}).status,'REVIEW');
 });
+
+test('time-scale mapping is required and must use the documented mapping',()=>{
+ const reference={...common,quantity:'GEOCENTRIC_PLANET_POSITION',lightTimeCorrection:'APPLIED',aberrationCorrection:'NOT_APPLIED'};
+ assert.equal(validateCoreComparisonConvention({body:'Mars',reference}).status,'PASS');
+ assert.equal(validateCoreComparisonConvention({body:'Mars',reference:{...reference,timeScaleMapping:''}}).status,'REVIEW');
+ assert.equal(validateCoreComparisonConvention({body:'Mars',reference:{...reference,timeScaleMapping:'UTC_EQUALS_TDB'}}).status,'REVIEW');
+});
