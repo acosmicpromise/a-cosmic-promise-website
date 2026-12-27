@@ -7,23 +7,33 @@ function sha256(bytes){
 
 function verifyPublicReferenceFixtureHashes(pack,rawResponses){
  const issues=[];
- if(!pack||!Array.isArray(pack.fixtures))return {status:'FAIL',verifiedCount:0,issues:['Pack fixtures must be an array.']};
+ if(!pack||!Array.isArray(pack.fixtures)||pack.fixtures.length===0)return {status:'FAIL',verifiedCount:0,issues:['Pack fixtures must be a non-empty array.']};
  if(!rawResponses||typeof rawResponses!=='object'||Array.isArray(rawResponses))return {status:'FAIL',verifiedCount:0,issues:['Raw responses must be supplied as an object keyed by fixture id.']};
  let verifiedCount=0;
+ const seen=new Set();
  for(const fixture of pack.fixtures){
   const id=fixture?.id;
-  const bytes=rawResponses[id];
-  if(!id||!Object.prototype.hasOwnProperty.call(rawResponses,id)){
-   issues.push(String(id??'<missing id>')+': raw response bytes were not supplied.');
+  if(typeof id!=='string'||!id.trim()){
+   issues.push('<missing id>: fixture id must be a non-empty string.');
    continue;
   }
+  if(seen.has(id)){
+   issues.push(id+': duplicate fixture id.');
+   continue;
+  }
+  seen.add(id);
+  if(!Object.prototype.hasOwnProperty.call(rawResponses,id)){
+   issues.push(id+': raw response bytes were not supplied.');
+   continue;
+  }
+  const bytes=rawResponses[id];
   if(!Buffer.isBuffer(bytes)&&!(bytes instanceof Uint8Array)){
-   issues.push(String(id)+': raw response must be Buffer or Uint8Array bytes.');
+   issues.push(id+': raw response must be Buffer or Uint8Array bytes.');
    continue;
   }
   const actual=sha256(bytes);
-  if(typeof fixture.rawResponseSha256!=='string'||actual!==fixture.rawResponseSha256.toLowerCase()){
-   issues.push(String(id)+': SHA-256 does not match the exact retained raw response bytes.');
+  if(typeof fixture.rawResponseSha256!=='string'||!/^[a-f0-9]{64}$/i.test(fixture.rawResponseSha256)||actual!==fixture.rawResponseSha256.toLowerCase()){
+   issues.push(id+': SHA-256 does not match the exact retained raw response bytes.');
    continue;
   }
   verifiedCount++;
