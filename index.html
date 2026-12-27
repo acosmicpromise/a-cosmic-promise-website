@@ -727,35 +727,67 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <footer><div class="container"><div class="footer-grid"><div><a class="brand" href="#home"><span class="brand-mark footer-mark" aria-hidden="true">☼</span><span class="brand-wordmark footer-wordmark"><strong>A COSMIC PROMISE</strong><small>WHERE THE STARS MEET YOUR DESTINY</small></span></a><p style="max-width:270px;margin-top:18px">Personalised astrology consultations inspired by traditional wisdom and a thoughtful approach to life's questions.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#services">Our consultations</a><a href="#rashi-nakshatra">Rashis &amp; Nakshatras</a><a href="#daily-panchang">Daily Panchang</a><a href="#knowledge-centre">Knowledge Centre</a><a href="#know-kundli">Know Your Kundli</a><a href="#approach">Our approach</a><a href="#booking">Request a session</a></div></div><div><h4>Consultations</h4><div class="footer-links"><a href="#services">Vedic astrology</a><a href="#services">KP astrology</a><a href="#services">Numerology</a><a href="#services">Muhurta</a></div></div><div><h4>Get in touch</h4><div class="footer-links"><a href="https://www.instagram.com/acosmicpromise?bqrl=MWZ3Nnd1dmkzOTlpdg%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram · @acosmicpromise ↗</a><a href="#booking">Booking enquiries</a><a href="#booking">About T R BALAJI</a></div></div></div><div class="copyright"><span>© 2026 A Cosmic Promise. All rights reserved.</span><span>Astrology is offered for personal reflection and guidance, not as a substitute for professional advice.</span></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const menuBtn=document.getElementById('menuBtn'), panel=document.getElementById('mobilePanel');
-if(menuBtn && panel){menuBtn.setAttribute('aria-expanded','false');menuBtn.addEventListener('click',()=>menuBtn.setAttribute('aria-expanded',panel.classList.contains('open')?'true':'false'));}
-menuBtn.addEventListener('click',()=>{panel.classList.toggle('open');menuBtn.textContent=panel.classList.contains('open')?'×':'☰'});
-panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('open');menuBtn.textContent='☰'}));
-const dateInput=document.getElementById('date');const today=new Date();dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const name=f.get('name');const toast=document.getElementById('toast');toast.textContent=`Thank you, ${name}. This is a design preview only: your enquiry has not been sent or saved. Online booking will be enabled after secure booking and email services are connected.`;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),6500);e.currentTarget.reset();});
+const menuBtn=document.getElementById('menuBtn');
+const panel=document.getElementById('mobilePanel');
+if(menuBtn&&panel){
+ menuBtn.setAttribute('aria-expanded','false');
+ menuBtn.setAttribute('aria-controls','mobilePanel');
+ menuBtn.addEventListener('click',()=>{
+  const isOpen=panel.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded',String(isOpen));
+  menuBtn.textContent=isOpen?'×':'☰';
+ });
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  panel.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+  menuBtn.textContent='☰';
+ }));
+}
+const localDate=()=>{const now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+const dateInput=document.getElementById('date');
+if(dateInput)dateInput.min=localDate();
+const bookingForm=document.getElementById('bookingForm');
+if(bookingForm)bookingForm.addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=new FormData(e.currentTarget);
+ const name=String(f.get('name')||'there');
+ const toast=document.getElementById('toast');
+ if(toast){
+  toast.textContent=`Thank you, ${name}. This is a design preview only: your enquiry has not been sent or saved. Online booking will be enabled after secure booking and email services are connected.`;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),6500);
+ }
+ e.currentTarget.reset();
+});
 
-document.querySelectorAll('.library-tab').forEach(tab=>tab.addEventListener('click',()=>{
- document.querySelectorAll('.library-tab').forEach(t=>t.classList.toggle('active',t===tab));
- document.getElementById('rashis-panel').hidden=tab.dataset.target!=='rashis-panel';
- document.getElementById('nakshatras-panel').hidden=tab.dataset.target!=='nakshatras-panel';
+const libraryTabs=[...document.querySelectorAll('.library-tab')];
+const rashisPanel=document.getElementById('rashis-panel');
+const nakshatrasPanel=document.getElementById('nakshatras-panel');
+libraryTabs.forEach(tab=>tab.addEventListener('click',()=>{
+ libraryTabs.forEach(t=>{
+  const active=t===tab;
+  t.classList.toggle('active',active);
+  t.setAttribute('aria-selected',String(active));
+ });
+ if(rashisPanel)rashisPanel.hidden=tab.dataset.target!=='rashis-panel';
+ if(nakshatrasPanel)nakshatrasPanel.hidden=tab.dataset.target!=='nakshatras-panel';
 }));
 
-
 const kd=document.getElementById('kDate');
-if(kd){const n=new Date();kd.max=new Date(n.getTime()-n.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-document.getElementById('kundliForm').addEventListener('submit',e=>{
+if(kd)kd.max=localDate();
+const kundliForm=document.getElementById('kundliForm');
+if(kundliForm)kundliForm.addEventListener('submit',e=>{
  e.preventDefault();
  const f=new FormData(e.currentTarget);
  const safe=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const r=document.getElementById('kundliResult');
- r.innerHTML='<strong>Birth details captured in this local demo.</strong><br>'+safe(f.get('birthdate'))+' at '+safe(f.get('birthtime'))+' · '+safe(f.get('birthplace'))+'<br>Ayanamsha: '+safe(f.get('ayanamsha'))+' · Language: '+safe(f.get('language'))+'.<br><br><strong>Important:</strong> The production chart engine is not connected, so no Lagna, Rashi, Nakshatra or planetary positions have been calculated. Your details have not been sent or saved.';
- r.classList.add('show');
+ const result=document.getElementById('kundliResult');
+ if(!result)return;
+ result.innerHTML='<strong>Birth details captured in this local demo.</strong><br>'+safe(f.get('birthdate'))+' at '+safe(f.get('birthtime'))+' · '+safe(f.get('birthplace'))+'<br>Ayanamsha: '+safe(f.get('ayanamsha'))+' · Language: '+safe(f.get('language'))+'.<br><br><strong>Important:</strong> The production chart engine is not connected, so no Lagna, Rashi, Nakshatra or planetary positions have been calculated. Your details have not been sent or saved.';
+ result.classList.add('show');
 });
 
-
 const pDate=document.getElementById('pDate');
-if(pDate){const now=new Date();pDate.value=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);}
-
+if(pDate)pDate.value=localDate();
 </script>
 </body>
 </html>
