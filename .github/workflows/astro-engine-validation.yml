@@ -16,6 +16,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Parse preserved full workflow YAML
+        run: ruby -e "require 'yaml'; YAML.load_file('docs/astro-engine-validation-full-workflow.yml'); puts 'Archived workflow YAML parses successfully'"
       - name: Run planetary position validator tests
         run: node --test tools/planetary-position-reference-evidence.test.cjs
       - name: Run public reference comparison bridge tests
