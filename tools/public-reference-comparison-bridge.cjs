@@ -11,7 +11,7 @@ function comparePublicReferencePack({pack,engineSamples,maximumLongitudeDifferen
   const s=engineSamples[i];
   if(!s||typeof s!=='object'||Array.isArray(s)||Object.keys(s).some(k=>!ENGINE_KEYS.has(k))){issues.push('Engine sample '+i+' has an invalid shape or unexpected field.');continue;}
   if(typeof s.id!=='string'||byId.has(s.id)){issues.push('Engine sample '+i+' has a missing or duplicate ID.');continue;}
-  if(typeof s.body!=='string'||typeof s.utc!=='string'||!Number.isFinite(s.engineLongitudeDeg)||!Number.isFinite(s.engineLatitudeDeg)){issues.push('Engine sample '+s.id+' is incomplete.');continue;}
+  if(typeof s.body!=='string'||typeof s.utc!=='string'||!Number.isFinite(s.engineLongitudeDeg)||(s.body==='Sun'?s.engineLatitudeDeg!==null:!Number.isFinite(s.engineLatitudeDeg))){issues.push('Engine sample '+s.id+' is incomplete.');continue;}
   byId.set(s.id,s);
  }
  const matched=[];
