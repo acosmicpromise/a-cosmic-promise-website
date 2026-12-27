@@ -4,7 +4,7 @@ const FIXTURE_KEYS=new Set(['id','utc','body','targetId','targetCenter','referen
 const BODIES=new Set(['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto']);
 const ID=/^[a-z0-9][a-z0-9._-]{2,79}$/;
 const SHA=/^[a-f0-9]{64}$/i;
-const ISO_UTC=/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z$/;
+const ISO_UTC=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/;
 function hasOnlyKeys(value,allowed){return value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).every(k=>allowed.has(k));}
 function validIso(value){return typeof value==='string'&&ISO_UTC.test(value)&&Number.isFinite(Date.parse(value));}
 function validUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname.length>0;}catch{return false;}}
