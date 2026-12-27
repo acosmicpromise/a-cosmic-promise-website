@@ -113,3 +113,10 @@ A dedicated full-regression workflow now runs every `tools/*.test.cjs` suite on 
 ## Regression corrections under verification — 27 December 2026
 
 The expanded all-tests run exposed edge cases that the targeted 25-test smoke suite did not cover. The validation branch now includes corrections for floating-point Nakshatra/Pada and Navamsa segment boundaries, Parashari fixed/dual sign Navamsa starts, explicit Sun latitude unavailability (rather than treating it as zero), and a retrograde-station test fixture whose reference and engine speeds must agree before station classification. The full workflow also now includes a YAML syntax check, the public Tattva Astro Core typecheck/build/reference/certification/standard/baseline suites, and a branded PDF rendering artifact. These gates are pending CI execution; no production merge or deployment has been made.
+
+
+## CI validation milestone — 27 December 2026
+
+The expanded GitHub Actions run completed successfully on the isolated validation branch. Results: all 284 repository Node.js regression tests passed; the archived full workflow YAML parsed; the public Tattva Astro Core package installed, type-checked, built, exposed the expected public ephemeris APIs, and passed its reference, certification, standard and golden-baseline test commands. The report renderer also produced a branded, explicitly non-customer sample PDF and first-page preview, and uploaded them as the `a-cosmic-promise-rendering-fixture` workflow artifact.
+
+This closes the current repository/engine build and rendering CI milestone only. It does **not** establish independent astronomical agreement for every planet, Ascendant, ayanamsa, D1/D9 or Dasha, and it does not validate any private birth chart. Those reference-data and human-review gates remain open. No production branch merge or production deployment was performed.
