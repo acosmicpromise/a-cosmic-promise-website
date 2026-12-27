@@ -6,7 +6,8 @@ function navamsaIndex(siderealLon){
  const lon=((siderealLon%360)+360)%360;
  const signIndex=Math.floor(lon/RASHI_SPAN);
  const withinSign=lon-signIndex*RASHI_SPAN;
- // Compensate only for floating-point representation noise at mathematically exact boundaries.\n const segment=Math.min(8,Math.floor((withinSign+1e-12)/NAVAMSA_SPAN));
+ // Compensate only for floating-point representation noise at mathematically exact boundaries.
+ const segment=Math.min(8,Math.floor((withinSign+1e-12)/NAVAMSA_SPAN));
  const startOffset=[0,8,4][signIndex%3];
  return (signIndex+startOffset+segment)%12;
 }
