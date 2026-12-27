@@ -8,7 +8,8 @@ function classifySiderealLongitude(longitude){
  const signIndex=Math.floor(lon/30);
  const withinSign=lon-signIndex*30;
  const navamsaSegment=Math.min(8,Math.floor(withinSign*9/30+1e-12));
- return {signIndex,nakshatraIndex,pada,navamsaSignIndex:(signIndex+navamsaSegment)%12};
+ const navamsaStartOffset=[0,8,4][signIndex%3];
+ return {signIndex,nakshatraIndex,pada,navamsaSignIndex:(signIndex+navamsaStartOffset+navamsaSegment)%12};
 }
 function validateLunarClassificationEvidence({fixtures,metadata}={}){
  const issues=[];
