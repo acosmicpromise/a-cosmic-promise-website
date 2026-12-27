@@ -6,7 +6,11 @@ This procedure describes how to acquire public, non-identifying ephemeris refere
 
 Primary source: [JPL Horizons API documentation](https://ssd-api.jpl.nasa.gov/doc/horizons.html). The API documentation identifies version 1.3 (2025 June) and documents the GET endpoint, vector ephemeris parameters, reference plane, time type, centre and vector correction modes.
 
-## Fixed request conventions for a first planetary comparison
+## Provisional request template — not yet approved for numerical comparison
+
+**Do not use this request as a certified comparison recipe yet.** The separate `jpl-public-reference-acquisition-contract.md` records unresolved frame/time compatibility questions. In particular, the core's non-Moon planetary path uses light-time correction without stellar aberration, but its final ECT coordinates and time handling must be matched exactly. A Horizons request that returns a plausible-looking ecliptic longitude is not sufficient evidence.
+
+The settings below are candidate capture parameters only. They support preserving reproducible raw source material; they do not authorize a numerical PASS or FAIL until the convention gate is closed.
 
 For each target and epoch, explicitly set every relevant parameter rather than relying on server defaults:
 
@@ -18,11 +22,11 @@ For each target and epoch, explicitly set every relevant parameter rather than r
 - `CENTER=500@399` (geocentric Earth centre)
 - `START_TIME` and `STOP_TIME`: identical requested epoch where supported, or a narrow interval containing the epoch
 - `STEP_SIZE`: explicit and recorded
-- `TIME_TYPE=TDB`
+- `TIME_TYPE=TDB` (candidate only; the exact mapping to the pinned engine's UTC/UT/TT model must be independently documented before comparison)
 - `REF_SYSTEM=ICRF`
 - `REF_PLANE=ECLIPTIC`
 - `VEC_TABLE=2` (position and velocity)
-- `VEC_CORR=LT` (light-time corrected, without the additional stellar-aberration correction)
+- `VEC_CORR=LT` (candidate light-time-only mode; confirm exact Horizons semantics and compatibility with the pinned engine before comparison)
 - `OUT_UNITS=AU-D`
 - `CSV_FORMAT=YES` only if the selected API version and response parser are tested for it; otherwise retain the native JSON/text response.
 
@@ -50,9 +54,11 @@ https://ssd.jpl.nasa.gov/api/horizons.api?format=json
 &OUT_UNITS='AU-D'
 ```
 
-The exact request URL, exact raw response bytes, retrieval timestamp, HTTP/API version and any response error fields must be retained. Hash the raw bytes before parsing or formatting them.
+The exact request URL, exact raw response bytes, retrieval timestamp, HTTP/API version and any response error fields must be retained. Hash the raw bytes before parsing or formatting them. **Capturing bytes does not make the resulting fixture comparison-ready.**
 
 ## Target and model handling
+
+The current core audit explicitly leaves the Horizons-to-Astronomy-Engine frame/time transformation unresolved. Keep captured data in a quarantine/review state; do not populate a fixture pack with transformed longitude/latitude or claim convention equivalence until the independent transformation is implemented and reviewed.
 
 - Verify target identity for every body. A planet centre and its system barycentre are not interchangeable.
 - Sun and Moon require separately reviewed adapters; do not assume the same target mapping or vector semantics as the planets.
@@ -91,7 +97,7 @@ node --test tools/verify-public-reference-fixture-hashes.test.cjs
 
 7. Keep private birth inputs and derived chart reports outside Git, CI logs and public artifacts.
 
-A matching digest establishes byte-for-byte agreement with the supplied raw response. It does not authenticate the source provider, prove that the target/epoch was requested correctly, validate the parser or coordinate transformation, or establish astronomical accuracy. Every fixture remains REVIEW until those questions have been independently resolved.
+A matching digest establishes byte-for-byte agreement with the supplied raw response. It does not authenticate the source provider, prove that the target/epoch was requested correctly, validate the parser or coordinate transformation, or establish astronomical accuracy. Every fixture remains REVIEW until those questions have been independently resolved. This includes fixtures whose structural schema and raw-byte digest both pass.
 
 ## Release gate
 
