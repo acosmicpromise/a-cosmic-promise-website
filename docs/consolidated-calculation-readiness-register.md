@@ -1,8 +1,8 @@
 # Consolidated calculation-readiness register
 
-Updated: 26 December 2026
+Updated: 27 December 2026
 Repository: `acosmicpromise/a-cosmic-promise-website`
-Branch: `astro-engine-validation`
+Branch: `astro-engine-validation-fix`
 
 ## Executive disposition
 
@@ -24,7 +24,7 @@ The branch contains a growing set of structural, provenance and reference-eviden
 | Other vargas | No verified full implementation/fixture set for all divisions | NOT VALIDATED; do not infer support |
 | Vimshottari Dasha | Hierarchy and independent timeline evidence validators | Structural tests passed; external reference comparison pending |
 | Lunar nodes | Explicit mean-vs-osculating model validator | Synthetic tests passed; model-matched external records pending |
-| Retrograde stations | Three-sample station evidence validator | Synthetic tests pending final CI at last check; core has no speed output interface |
+| Retrograde stations | Three-sample station evidence validator | Structural tests present; independent station fixtures and core speed output interface still missing |
 | Yogas | Five narrow sign/house pattern checks | Rule-profile review required; not comprehensive classical adjudication |
 | Shadbala | Simplified proxies identified in source | Must not be presented as full classical Shadbala |
 | Doshas | Sade Sati sign-window and Manglik house rules | Selected conventions only; exception/mitigation profiles incomplete |
