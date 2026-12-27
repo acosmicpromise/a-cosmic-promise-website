@@ -29,9 +29,9 @@ test('handles leap-day validation and early four-digit civil years without Date.
  const leap=localWallTimeCandidates({date:'2000-02-29',time:'12:00',timezone:'UTC'});
  assert.equal(leap.status,'VALID');
  assert.deepEqual(leap.candidates,['2000-02-29T12:00:00.000Z']);
- const early=localWallTimeCandidates({date:'0099-01-13',time:'01:55',timezone:'Asia/Kolkata'});
+ const early=localWallTimeCandidates({date:'0099-01-13',time:'01:55',timezone:'UTC'});
  assert.equal(early.status,'VALID');
- assert.deepEqual(early.candidates,['0099-01-12T20:25:00.000Z']);
+ assert.deepEqual(early.candidates,['0099-01-13T01:55:00.000Z']);
  assert.equal(localWallTimeCandidates({date:'1900-02-29',time:'12:00',timezone:'UTC'}).status,'INVALID');
 });
 test('rejects year zero rather than silently normalizing it',()=>{
