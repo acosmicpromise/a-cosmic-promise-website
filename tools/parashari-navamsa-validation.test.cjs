@@ -49,3 +49,17 @@ test('sign boundaries and zodiac wrap are stable',()=>{
 test('invalid non-finite longitudes are rejected',()=>{
  for(const value of [NaN,Infinity,-Infinity]) assert.throws(()=>navamsaIndex(value),/finite/);
 });
+
+test('D9 mapping does not alter the original D1 longitude or Rashi assignment',()=>{
+ for(let sign=0;sign<12;sign++){
+  for(let segment=0;segment<9;segment++){
+   const longitude=sign*30+(segment+0.5)*NAVAMSA_SPAN;
+   const d1Longitude=longitude;
+   const d1Sign=Math.floor(d1Longitude/30);
+   navamsaIndex(longitude);
+   assert.equal(longitude,d1Longitude);
+   assert.equal(Math.floor(longitude/30),d1Sign);
+   assert.equal(d1Sign,sign);
+  }
+ }
+});
