@@ -14,3 +14,39 @@ test('independent reference mismatch fails',()=>{const f=fixture('ref-bad',123.4
 test('missing reference provenance is invalid',()=>{const f=fixture('missing',10);delete f.sourceRecord;assert.equal(validateNavamsaEvidence({fixtures:[f],metadata}).status,'FAIL');});
 test('missing fixtures remain REVIEW',()=>assert.equal(validateNavamsaEvidence({fixtures:[],metadata}).status,'REVIEW'));
 test('wrong scheme remains REVIEW',()=>assert.equal(validateNavamsaEvidence({fixtures:[fixture('wrong',9)],metadata:{...metadata,scheme:'unknown'}}).status,'REVIEW'));
+
+test('all 108 Parashari Navamsa segments map to the complete D9 sign sequence',()=>{
+ for(let sign=0;sign<12;sign++){
+  const offset=[0,8,4][sign%3];
+  for(let segment=0;segment<9;segment++){
+   const midpoint=sign*30+(segment+0.5)*(30/9);
+   assert.equal(parashariNavamsaSignIndex(midpoint),(sign+offset+segment)%12,'sign '+sign+', segment '+segment);
+  }
+ }
+});
+test('Navamsa exact boundaries advance to the next segment',()=>{
+ for(let sign=0;sign<12;sign++){
+  const offset=[0,8,4][sign%3];
+  for(let boundary=0;boundary<9;boundary++){
+   const lon=sign*30+boundary*(30/9);
+   assert.equal(parashariNavamsaSignIndex(lon),(sign+offset+boundary)%12,'sign '+sign+', boundary '+boundary);
+  }
+ }
+});
+test('Navamsa segment boundaries remain stable at small floating-point offsets',()=>{
+ const epsilon=1e-8;
+ for(let sign=0;sign<12;sign++){
+  const offset=[0,8,4][sign%3];
+  for(let boundary=1;boundary<9;boundary++){
+   const lon=sign*30+boundary*(30/9);
+   assert.equal(parashariNavamsaSignIndex(lon-epsilon),(sign+offset+boundary-1)%12,'below boundary, sign '+sign+', boundary '+boundary);
+   assert.equal(parashariNavamsaSignIndex(lon+epsilon),(sign+offset+boundary)%12,'above boundary, sign '+sign+', boundary '+boundary);
+  }
+ }
+});
+test('D9 mapping is invariant under full-zodiac rotations',()=>{
+ for(let lon=0;lon<360;lon+=0.137){
+  assert.equal(parashariNavamsaSignIndex(lon),parashariNavamsaSignIndex(lon+360));
+  assert.equal(parashariNavamsaSignIndex(lon),parashariNavamsaSignIndex(lon-720));
+ }
+});
