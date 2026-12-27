@@ -32,7 +32,7 @@ const { birthInput, options = {}, reference, toleranceArcMinutes = 1 } = input;
 function requireValue(ok, message) { if (!ok) throw new Error(message); }
 requireValue(birthInput && reference, 'Input must contain birthInput and reference objects.');
 const date = birthInput.dateOfBirth;
-const civilDate = typeof date === 'string' ? /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(date) : null;
+const civilDate = typeof date === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(date) : null;
 requireValue(!!civilDate, 'dateOfBirth must use YYYY-MM-DD format.');
 if (civilDate) {
   const [year, month, day] = civilDate.slice(1).map(Number);
