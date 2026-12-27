@@ -1,7 +1,7 @@
 // Vercel serverless endpoint for A Cosmic Promise consultation enquiries.
 // Required Vercel environment variables:
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (server-side only).
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
