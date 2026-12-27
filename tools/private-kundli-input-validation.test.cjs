@@ -42,6 +42,11 @@ test('private validation report includes a separate birth-data and method proven
   assert.match(source,/birthDataAndMethod/);
 });
 
+test('private Kundli runner refuses non-zero birth seconds unsupported by engine',()=>{
+ assert.match(source,/requireValue\(!secondsTruncated/);
+ assert.match(source,/Birth-time seconds are not supported by the current astrology engine/);
+});
+
 test('private Kundli runner cross-checks and records both birth UTC resolutions',()=>{
  assert.match(source,/engineResolvedBirthUtc === resolvedBirthUtc/);
  assert.match(source,/resolvedBirthUtc,/);
