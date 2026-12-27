@@ -25,3 +25,15 @@ test('rejects malformed date, clock time and timezone',()=>{
   {date:'1991-01-13',time:'01:55',timezone:'Mars/Olympus'}
  ]) assert.equal(localWallTimeCandidates(input).status,'INVALID');
 });
+test('handles leap-day validation and early four-digit civil years without Date.UTC year remapping',()=>{
+ const leap=localWallTimeCandidates({date:'2000-02-29',time:'12:00',timezone:'UTC'});
+ assert.equal(leap.status,'VALID');
+ assert.deepEqual(leap.candidates,['2000-02-29T12:00:00.000Z']);
+ const early=localWallTimeCandidates({date:'0099-01-13',time:'01:55',timezone:'Asia/Kolkata'});
+ assert.equal(early.status,'VALID');
+ assert.deepEqual(early.candidates,['0099-01-12T20:25:00.000Z']);
+ assert.equal(localWallTimeCandidates({date:'1900-02-29',time:'12:00',timezone:'UTC'}).status,'INVALID');
+});
+test('rejects year zero rather than silently normalizing it',()=>{
+ assert.equal(localWallTimeCandidates({date:'0000-01-01',time:'00:00',timezone:'UTC'}).status,'INVALID');
+});
