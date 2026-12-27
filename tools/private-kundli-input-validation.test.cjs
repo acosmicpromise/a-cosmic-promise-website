@@ -6,7 +6,8 @@ const source = readFileSync(new URL('./private-kundli-check.mjs', 'file://' + __
 test('private Kundli runner validates ISO dates and local clock times', () => {
   assert.match(source, /\/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\//);
   assert.match(source, /\/\^\\d\{2\}:\\d\{2\}\(:\\d\{2\}\)\?\$\//);
-  assert.match(source, /check\.setUTCFullYear\(year, month - 1, day\)/);\n  assert.match(source, /dateOfBirth must be a real calendar date/);
+  assert.match(source, /check\.setUTCFullYear\(year, month - 1, day\)/);
+  assert.match(source, /dateOfBirth must be a real calendar date/);
   assert.match(source, /new Intl\.DateTimeFormat\('en-US', \{ timeZone: birthInput\.timezone \}\)/);
 });
 
