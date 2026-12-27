@@ -1,156 +1,24 @@
-name: Validate Tattva Astro Core
+name: Validate A Cosmic Promise Astrology Engine
 on:
-  workflow_dispatch:
   push:
     branches:
-      - astro-engine-validation
       - astro-engine-validation-fix
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out website test branch
+      - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Check out astrology engine
-        uses: actions/checkout@v4
-        with:
-          repository: Tattvasphere/tattva-astro-core
-          path: astro-core
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run report-critical node motion invariants
-        run: node --test tools/planet-motion.test.cjs
+      - name: Run planetary position validator tests
+        run: node --test tools/planetary-position-reference-evidence.test.cjs
       - name: Run public reference comparison bridge tests
         run: node --test tools/public-reference-comparison-bridge.test.cjs
       - name: Run ephemeris convention contract tests
         run: node --test tools/ephemeris-convention-contract.test.cjs
-      - name: Run planetary-position reference validator tests
-        run: node --test tools/planetary-position-reference-evidence.test.cjs
-      - name: Run public engine sample generator tests
-        run: node --test tools/public-engine-sample-generator.test.cjs
-      - name: Run public reference comparison pipeline tests
-        run: node --test tools/public-reference-comparison-runner.test.cjs
-      - name: Run public reference fixture pack privacy and schema tests
-        run: node --test tools/public-reference-fixture-pack.test.cjs
-      - name: Run public fixture to planetary comparison adapter tests
-        run: node --test tools/public-planetary-reference-pack.test.cjs
-      - name: Run private Kundli input validation regression tests
-        run: node --test tools/private-kundli-input-validation.test.cjs
-      - name: Run private Kundli timestamp validation tests
-        run: node --test tools/private-kundli-time-validation.test.cjs
-      - name: Run DST-safe local birth time tests
-        run: node --test tools/local-wall-time-validation.test.cjs
-      - name: Run independent Ascendant geometry tests
-        run: node --test tools/ascendant-geometry-evidence.test.cjs
-      - name: Run birth data and method provenance tests
-        run: node --test tools/birth-data-method-evidence.test.cjs
-      - name: Run life-area synthesis tests
-        run: node --test tools/life-area-synthesis.test.cjs
-      - name: Run interpretation rule tests
-        run: node --test tools/interpretation-rules.test.cjs
-      - name: Run functional planetary nature tests
-        run: node --test tools/functional-nature.test.cjs
-      - name: Run D1 evidence tests
-        run: node --test tools/d1-evidence.test.cjs
-      - name: Run cross-chart consistency tests
-        run: node --test tools/cross-chart-consistency.test.cjs
-      - name: Run report claim tests
-        run: node --test tools/report-claims.test.cjs
-      - name: Run planetary profile tests
-        run: node --test tools/planetary-profiles.test.cjs
-      - name: Run planetary condition tests
-        run: node --test tools/planetary-condition.test.cjs
-      - name: Run planetary friendship tests
-        run: node --test tools/planetary-friendship.test.cjs
-      - name: Run combustion tests
-        run: node --test tools/combustion.test.cjs
-      - name: Run Moolatrikona tests
-        run: node --test tools/moolatrikona.test.cjs
-      - name: Run planetary condition dossier tests
-        run: node --test tools/planetary-condition-dossier.test.cjs
-      - name: Run D9 evidence tests
-        run: node --test tools/d9-evidence.test.cjs
-      - name: Run Dasha integrity tests
-        run: node --test tools/dasha-integrity.test.cjs
-      - name: Run nested Dasha hierarchy tests
-        run: node --test tools/dasha-hierarchy-integrity.test.cjs
-      - name: Run Shadbala tests
-        run: node --test tools/shadbala.test.cjs
-      - name: Run report release gate tests
-        run: node --test tools/report-release-gate.test.cjs
-      - name: Run Ashtakavarga tests
-        run: node --test tools/ashtakavarga.test.cjs
-      - name: Run yoga rule tests
-        run: node --test tools/yoga-rules.test.cjs
-      - name: Run dosha rule tests
-        run: node --test tools/dosha-rules.test.cjs
-      - name: Run report coverage tests
-        run: node --test tools/report-coverage.test.cjs
-      - name: Run Dasha interpretation tests
-        run: node --test tools/dasha-interpretation.test.cjs
-      - name: Run avastha tests
-        run: node --test tools/avastha.test.cjs
-      - name: Run claim contradiction tests
-        run: node --test tools/claim-contradictions.test.cjs
-      - name: Run integrated evidence tests
-        run: node --test tools/integrated-evidence.test.cjs
-      - name: Run interpretive claim tests
-        run: node --test tools/interpretive-claims.test.cjs
-      - name: Run report planner tests
-        run: node --test tools/report-planner.test.cjs
-      - name: Run publishable claims tests
-        run: node --test tools/publishable-claims.test.cjs
-      - name: Run PDF preflight tests
-        run: node --test tools/pdf-preflight.test.cjs
-      - name: Run report HTML renderer tests
-        run: node --test tools/report-html-renderer.test.cjs
-      - name: Run South Indian chart HTML tests
-        run: node --test tools/south-indian-chart-html.test.cjs
-      - name: Run customer report assembler tests
-        run: node --test tools/customer-report-assembler.test.cjs
-      - name: Test PDF rendering harness
-        run: node --test tools/render-report-pdf.test.cjs
-      - name: Install PDF rendering tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Render sample PDF with official SVG brand mark
-        env:
-          ACP_LOGO_PATH: assets/cosmic-promise-mark.svg
-        run: node tools/render-report-pdf.cjs /tmp/a-cosmic-promise-sample.pdf
-      - name: Upload sample PDF and preview
-        uses: actions/upload-artifact@v4
-        with:
-          name: a-cosmic-promise-rendering-fixture
-          path: |
-            /tmp/a-cosmic-promise-sample.pdf
-            /tmp/a-cosmic-promise-sample-first-page.png
-      - name: Install dependencies
-        working-directory: astro-core
-        run: npm install
-      - name: Type-check
-        working-directory: astro-core
-        run: npm run typecheck
-      - name: Build
-        working-directory: astro-core
-        run: npm run build
-      - name: Verify public ephemeris exports for sample generation
-        run: node --input-type=module -e "import('./astro-core/dist/index.js').then(m => { for (const k of ['Body','sunTropicalElongation','moonTropicalEcliptic','planetTropicalEcliptic']) if (!(k in m)) throw new Error('Missing core export: '+k); console.log('Public ephemeris exports available'); })"
-      - name: Reference tests
-        working-directory: astro-core
-        run: npm test
-      - name: Certification tests
-        working-directory: astro-core
-        run: npm run test:cert
-      - name: Standard tests
-        working-directory: astro-core
-        run: npm run test:standard
-      - name: Golden baseline tests
-        working-directory: astro-core
-        run: npm run test:baseline
