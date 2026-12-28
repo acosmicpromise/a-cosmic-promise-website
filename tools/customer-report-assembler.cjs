@@ -30,11 +30,11 @@ function assembleCustomerReport({reportPlan,chapters,claims=[],charts=[],metadat
   const paragraphs=[...(supplied&&Array.isArray(supplied.paragraphs)?supplied.paragraphs:[]),...approved.eligible.map(c=>c.text)];
   return {title:plan.title,assessmentStatus:status,paragraphs,bullets:supplied?.bullets||[],tableRows:supplied?.tableRows||[]};
  });
- const html=renderReportHtml({title:'Personal Horoscope Report',subtitle:'Where the Stars Meet Your Destiny.',metadata,chapters:planned,brand,releaseGateStatus:reportReady&&releaseGateStatus==='PASS'?'PASS':'REVIEW',signatureText:founderSignature});
  const chartHtml=charts.map(chart=>renderSouthIndianChart(chart)).join('');
  const withCharts=chartHtml?html.replace('<section class="closing">',chartHtml+'<section class="closing">'):html;
  const heldClaims=claims.filter(c=>c.status!=='APPROVED'||c.reviewStatus!=='APPROVED'||!Array.isArray(c.evidenceRefs)||!c.evidenceRefs.length||!contradictionReview||contradictionReview.status!=='PASS'||typeof contradictionReview.evidenceRef!=='string'||!contradictionReview.evidenceRef.trim()).map(c=>c.id||'unidentified');
  const reportReady=reportPlan.status==='READY_FOR_DRAFT'&&chapterReadiness.every(x=>x.status==='PASS')&&heldClaims.length===0&&contradictionReview?.status==='PASS'&&typeof contradictionReview.evidenceRef==='string'&&contradictionReview.evidenceRef.trim().length>0&&inputIssues.length===0;
+ const html=renderReportHtml({title:'Personal Horoscope Report',subtitle:'Where the Stars Meet Your Destiny.',metadata,chapters:planned,brand,releaseGateStatus:reportReady&&releaseGateStatus==='PASS'?'PASS':'REVIEW',signatureText:founderSignature});
  return {html:withCharts,chapterCount:planned.length,chartCount:charts.length,heldClaimIds:heldClaims,chapterReadiness,inputIssues,reportStatus:reportReady?'READY_FOR_DRAFT':'REVIEW',pdfGenerated:false,releaseGateStatus,limitations:['This is an HTML assembly step only','Claims are withheld unless a passing evidence-backed contradiction review covers the supplied claim set','Report text must be supplied and reviewed; no horoscope narrative is generated','PDF generation and page-by-page visual inspection remain separate release steps']};
 }
 module.exports={assembleCustomerReport};
