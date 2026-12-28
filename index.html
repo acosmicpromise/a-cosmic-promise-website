@@ -511,6 +511,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .copyright{display:grid}
 }
 
+
+/* Interactive celestial chart and report preview */
+.acp-preview{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,rgba(173,134,255,.16),transparent 55%),linear-gradient(145deg,#111431,#0a172b 72%);border-top:1px solid rgba(245,211,111,.2);border-bottom:1px solid rgba(245,211,111,.2)}
+.acp-preview .section-head{margin-bottom:30px}
+.preview-shell{max-width:1040px;margin:auto;padding:20px;border:1px solid rgba(245,211,111,.28);border-radius:24px;background:linear-gradient(145deg,rgba(34,27,65,.88),rgba(10,24,43,.94));box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.preview-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+.preview-tab{border:1px solid rgba(245,211,111,.28);background:rgba(9,16,38,.7);color:#ffe7b0;padding:10px 17px;border-radius:30px;font-size:11px;cursor:pointer}
+.preview-tab[aria-selected=true]{background:linear-gradient(100deg,#f5d36f,#ff9855);color:#25172b;border-color:#f5d36f;font-weight:700}
+.preview-panel[hidden]{display:none}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.preview-wheel-wrap{display:grid;place-items:center;min-height:360px;position:relative}
+.preview-wheel{width:min(330px,78vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#20183e 0 28%,#111831 29% 48%,transparent 49%),conic-gradient(from -15deg,#f5d36f 0 30deg,#ad86ff 30deg 60deg,#f5d36f 60deg 90deg,#43c99a 90deg 120deg,#f5d36f 120deg 150deg,#ff9855 150deg 180deg,#f5d36f 180deg 210deg,#ad86ff 210deg 240deg,#f5d36f 240deg 270deg,#43c99a 270deg 300deg,#f5d36f 300deg 330deg,#ff9855 330deg);padding:7px;box-shadow:0 0 55px rgba(173,134,255,.16)}
+.preview-wheel:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,231,176,.72);border-radius:50%;box-shadow:inset 0 0 0 24px rgba(10,16,37,.86),inset 0 0 0 26px rgba(245,211,111,.35)}
+.preview-wheel:after{content:"";position:absolute;inset:52px;border:1px dashed rgba(255,231,176,.4);border-radius:50%}
+.wheel-core{z-index:1;width:105px;height:105px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,rgba(245,211,111,.22),#11152e 70%);border:1px solid #f5d36f;color:#ffe7b0;font:30px var(--serif);box-shadow:0 0 35px rgba(245,211,111,.2)}
+.wheel-sign{position:absolute;z-index:2;color:#21172c;background:#ffe7b0;border-radius:30px;padding:5px 8px;font-size:10px;font-weight:700;box-shadow:0 2px 12px #0007}
+.ws1{top:7%;left:45%}.ws2{top:23%;right:8%}.ws3{right:4%;top:47%}.ws4{right:17%;bottom:13%}.ws5{bottom:5%;left:44%}.ws6{left:13%;bottom:15%}.ws7{left:4%;top:47%}.ws8{left:13%;top:18%}
+.planet-chip{position:absolute;z-index:3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,#ffe7b0,#bd8740);color:#25172b;border:2px solid #fff0c9;font-size:10px;font-weight:800;box-shadow:0 4px 14px #0008;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.planet-chip:hover,.planet-chip:focus-visible{transform:scale(1.16);box-shadow:0 0 0 5px rgba(245,211,111,.18),0 0 25px rgba(245,211,111,.5)}
+.pc1{top:27%;left:31%}.pc2{top:39%;left:21%}.pc3{top:51%;left:29%}.pc4{top:63%;left:40%}.pc5{top:37%;right:21%}.pc6{top:51%;right:27%}.pc7{bottom:19%;right:39%}
+.preview-copy .eyebrow{font-size:9px}.preview-copy h3{font:600 clamp(25px,3vw,36px)/1.2 var(--serif);color:#ffe7b0;margin:10px 0}.preview-copy p{font-size:13px;line-height:1.85;color:#c9c8d9}.planet-readout{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid rgba(245,211,111,.25);background:rgba(245,211,111,.07);color:#d8d3e2;font-size:12px;min-height:82px}.planet-readout strong{display:block;color:#ffe7b0;font:500 18px var(--serif);margin-bottom:4px}
+.yoga-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.yoga-mini{padding:18px 12px;text-align:center;border:1px solid rgba(245,211,111,.25);border-radius:15px;background:linear-gradient(145deg,rgba(54,37,76,.75),rgba(15,34,53,.9))}
+.yoga-mini .mini-icon{font-size:22px;color:#f5d36f}.yoga-mini b{display:block;font:500 17px var(--serif);color:#ffe7b0;margin:5px 0}.yoga-mini span{font-size:10px;color:#c8c4d7}
+.yoga-list{display:grid;gap:10px}.yoga-row{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid rgba(173,134,255,.24);border-radius:14px;background:linear-gradient(110deg,rgba(53,37,77,.72),rgba(13,32,49,.88));cursor:pointer;text-align:left;color:inherit;width:100%}
+.yoga-emblem{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border:1px solid rgba(245,211,111,.65);border-radius:50%;color:#ffe7b0;font-size:22px;background:rgba(245,211,111,.08)}
+.yoga-row strong{display:block;font:500 17px var(--serif);color:#ffe7b0}.yoga-row small{display:block;color:#c8c4d7;font-size:10px;margin-top:3px}.yoga-row .chev{margin-left:auto;color:#f5d36f}
+.yoga-detail{display:none;padding:14px 17px;margin:-4px 0 5px 60px;border-left:2px solid #f5d36f;color:#c8c4d7;font-size:11px;line-height:1.7}.yoga-detail.open{display:block}
+.report-preview{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart-preview{border:1px solid rgba(245,211,111,.6);padding:8px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,68px);gap:2px;background:rgba(245,211,111,.12);max-width:390px;width:100%;margin:auto}
+.chart-cell{display:grid;place-items:center;text-align:center;border:1px solid rgba(245,211,111,.55);background:#111831;color:#ffe7b0;font-size:10px;padding:5px}.chart-cell.center{grid-column:2/4;grid-row:2/4;background:radial-gradient(circle,rgba(173,134,255,.25),#111831);font:28px var(--serif)}
+.report-points{display:grid;gap:10px}.report-point{padding:13px;border:1px solid rgba(245,211,111,.2);border-radius:12px;background:rgba(255,255,255,.035)}.report-point b{display:block;color:#ffe7b0;font:500 16px var(--serif)}.report-point span{font-size:10px;color:#c8c4d7}
+.preview-footnote{font-size:10px;color:#9fa7bc;text-align:center;margin:20px 0 0;line-height:1.7}
+@media(max-width:700px){.preview-shell{padding:14px;border-radius:18px}.preview-grid,.report-preview{grid-template-columns:1fr}.preview-wheel-wrap{min-height:300px}.preview-wheel{width:min(285px,76vw)}.preview-copy{text-align:center}.yoga-summary{gap:7px}.yoga-mini{padding:13px 6px}.yoga-mini b{font-size:14px}.yoga-row{padding:13px}.chart-preview{grid-template-rows:repeat(4,57px)}}
+
 </style>
 </head>
 <body>
@@ -518,16 +552,54 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <header>
  <div class="container nav">
   <a class="brand" href="#home" aria-label="A Cosmic Promise home"><span class="brand-mark" aria-hidden="true">☼</span><span class="brand-wordmark"><strong>A COSMIC PROMISE</strong><small>WHERE THE STARS MEET YOUR DESTINY</small></span></a>
-  <nav class="navlinks"><a href="#home">Home</a><a href="#services">Consultations</a><a href="#experience">The Experience</a><a href="#astrologers">Your Astrologer</a><a href="#consultation-options">Session Formats</a><a href="#rashi-nakshatra">Rashis &amp; Nakshatras</a><a href="#daily-panchang">Daily Panchang</a><a href="#knowledge-centre">Knowledge Centre</a><a href="#know-kundli">Know Your Kundli</a><a href="#approach">Our Approach</a><a href="#booking">Request a Session</a><a href="#about">About</a></nav>
+  <nav class="navlinks"><a href="#home">Home</a><a href="#services">Consultations</a><a href="#cosmic-dashboard">Your Cosmic Chart</a><a href="#experience">The Experience</a><a href="#astrologers">Your Astrologer</a><a href="#consultation-options">Session Formats</a><a href="#rashi-nakshatra">Rashis &amp; Nakshatras</a><a href="#daily-panchang">Daily Panchang</a><a href="#knowledge-centre">Knowledge Centre</a><a href="#know-kundli">Know Your Kundli</a><a href="#approach">Our Approach</a><a href="#booking">Request a Session</a><a href="#about">About</a></nav>
   <div class="nav-actions"><select class="lang" aria-label="Language preview (translations not yet enabled)" title="Language options are planned; translations are not connected yet"><option>English · current</option><option disabled>हिन्दी · coming soon</option><option disabled>ಕನ್ನಡ · coming soon</option><option disabled>தமிழ் · coming soon</option><option disabled>తెలుగు · coming soon</option><option disabled>മലയാളം · coming soon</option><option disabled>मराठी · coming soon</option><option disabled>বাংলা · coming soon</option></select><a class="btn" href="#booking">Request consultation</a><button class="menu" id="menuBtn" aria-label="Open navigation">☰</button></div>
  </div>
- <nav class="mobile-panel" id="mobilePanel"><a href="#services">Consultations</a><a href="#experience">The Experience</a><a href="#rashi-nakshatra">Rashis &amp; Nakshatras</a><a href="#daily-panchang">Daily Panchang</a><a href="#knowledge-centre">Knowledge Centre</a><a href="#know-kundli">Know Your Kundli</a><a href="#approach">Our Approach</a><a href="#booking">Request a Session</a><a href="#about">About</a></nav>
+ <nav class="mobile-panel" id="mobilePanel"><a href="#services">Consultations</a><a href="#cosmic-dashboard">Your Cosmic Chart</a><a href="#experience">The Experience</a><a href="#rashi-nakshatra">Rashis &amp; Nakshatras</a><a href="#daily-panchang">Daily Panchang</a><a href="#knowledge-centre">Knowledge Centre</a><a href="#know-kundli">Know Your Kundli</a><a href="#approach">Our Approach</a><a href="#booking">Request a Session</a><a href="#about">About</a></nav>
 </header>
 <main>
 <section class="hero" id="home"><div class="container hero-grid">
  <div><div class="eyebrow">A more meaningful way to seek clarity</div><h1>Where the stars<br>meet <em>your destiny.</em></h1><p>Explore the wisdom of astrology through thoughtful, personalised consultations. Discover perspective on life's questions with guidance rooted in time-honoured traditions.</p><div class="hero-ctas"><a class="btn" href="#booking">Request your consultation <span>↗</span></a><a class="btn outline" href="#services">Explore our services</a></div><div class="trustline"><span>Personalised guidance</span><span>Multiple astrology traditions</span><span>Online worldwide</span></div></div>
  <div class="cosmic-art"><div class="orbit"><span class="orbit-label o1">THE CELESTIAL PATH</span><span class="orbit-label o2">✧ A COSMIC PROMISE ✧</span><span class="orbit-label o3">☾</span><span class="orbit-label o4">✦</span><div class="sun">☼</div></div><div class="floating float1">✧ Ancient wisdom · Modern access</div><div class="floating float2">Your journey, thoughtfully interpreted</div></div>
 </div></section>
+
+
+<section class="section acp-preview" id="cosmic-dashboard">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">Your personal cosmic space</div><h2>Explore your chart. Discover your story.</h2><p>A glimpse of the interactive A Cosmic Promise experience—where your chart, yoga analysis and detailed horoscope come together.</p></div>
+  <div class="preview-shell">
+   <div class="preview-tabs" role="tablist" aria-label="Cosmic dashboard preview">
+    <button class="preview-tab" type="button" role="tab" aria-selected="true" aria-controls="preview-chart" id="preview-tab-chart" data-preview="preview-chart">Cosmic Chart</button>
+    <button class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="preview-yogas" id="preview-tab-yogas" data-preview="preview-yogas" tabindex="-1">Yoga Insights</button>
+    <button class="preview-tab" type="button" role="tab" aria-selected="false" aria-controls="preview-report" id="preview-tab-report" data-preview="preview-report" tabindex="-1">Horoscope Report</button>
+   </div>
+   <div class="preview-panel" id="preview-chart" role="tabpanel" aria-labelledby="preview-tab-chart">
+    <div class="preview-grid">
+     <div class="preview-wheel-wrap"><div class="preview-wheel" aria-label="Illustrative zodiac wheel">
+      <span class="wheel-sign ws1">ARI</span><span class="wheel-sign ws2">TAU</span><span class="wheel-sign ws3">GEM</span><span class="wheel-sign ws4">CAN</span><span class="wheel-sign ws5">LEO</span><span class="wheel-sign ws6">VIR</span><span class="wheel-sign ws7">LIB</span><span class="wheel-sign ws8">SCO</span>
+      <div class="wheel-core">☾<small style="display:block;font:9px var(--sans);letter-spacing:1px">YOUR SKY</small></div>
+      <button class="planet-chip pc1" type="button" data-planet="Sun" aria-label="Explore Sun">Su</button><button class="planet-chip pc2" type="button" data-planet="Moon" aria-label="Explore Moon">Mo</button><button class="planet-chip pc3" type="button" data-planet="Mercury" aria-label="Explore Mercury">Me</button><button class="planet-chip pc4" type="button" data-planet="Venus" aria-label="Explore Venus">Ve</button><button class="planet-chip pc5" type="button" data-planet="Jupiter" aria-label="Explore Jupiter">Ju</button><button class="planet-chip pc6" type="button" data-planet="Saturn" aria-label="Explore Saturn">Sa</button><button class="planet-chip pc7" type="button" data-planet="Mars" aria-label="Explore Mars">Ma</button>
+     </div></div>
+     <div class="preview-copy"><div class="eyebrow">Interactive birth chart preview</div><h3>Your chart, in a whole new light.</h3><p>Select a planet on the zodiac wheel to explore what its placement represents in traditional Vedic astrology. In the finished experience, the wheel will use your verified birth-chart calculations.</p><div class="planet-readout" id="planetReadout" aria-live="polite"><strong>Choose a planet</strong>Tap any gold planet marker to see its traditional significance.</div></div>
+    </div>
+   </div>
+   <div class="preview-panel" id="preview-yogas" role="tabpanel" aria-labelledby="preview-tab-yogas" hidden>
+    <div class="preview-copy" style="text-align:center;margin-bottom:20px"><div class="eyebrow">Combinations in your horoscope</div><h3>Yoga insights, clearly explained.</h3><p style="max-width:650px;margin:auto">Explore classical combinations, the conditions behind them and the factors that can strengthen or modify their interpretation.</p></div>
+    <div class="yoga-summary"><div class="yoga-mini"><div class="mini-icon">✧</div><b>Hamsa Yoga</b><span>Jupiter · Pancha Mahapurusha</span></div><div class="yoga-mini"><div class="mini-icon">❋</div><b>Amala Yoga</b><span>10th house · benefic influence</span></div><div class="yoga-mini"><div class="mini-icon">♢</div><b>Dhana Yoga</b><span>Wealth combinations</span></div></div>
+    <div class="yoga-list">
+     <button class="yoga-row" type="button" aria-expanded="false" aria-controls="yoga-detail-hamsa"><span class="yoga-emblem">✧</span><span><strong>Hamsa Yoga</strong><small>Classical planetary dignity and house conditions</small></span><span class="chev">＋</span></button><div class="yoga-detail" id="yoga-detail-hamsa">Traditionally associated with Jupiter in a kendra in its own or exaltation sign. The final assessment must check the exact ascendant, sign, house, dignity and relevant cancellation or modification factors.</div>
+     <button class="yoga-row" type="button" aria-expanded="false" aria-controls="yoga-detail-amala"><span class="yoga-emblem">❋</span><span><strong>Amala Yoga</strong><small>Benefic influence connected with the 10th from Lagna or Moon</small></span><span class="chev">＋</span></button><div class="yoga-detail" id="yoga-detail-amala">A traditional combination assessed through benefic influence on the tenth house from the ascendant or Moon, according to the selected classical rule profile.</div>
+     <button class="yoga-row" type="button" aria-expanded="false" aria-controls="yoga-detail-dhana"><span class="yoga-emblem">♢</span><span><strong>Dhana Yoga</strong><small>Connections among wealth-related houses and lords</small></span><span class="chev">＋</span></button><div class="yoga-detail" id="yoga-detail-dhana">Dhana combinations require explicit assessment of relevant house lords, their relationships, dignity, placement and the tradition-specific rules selected for the report.</div>
+    </div>
+   </div>
+   <div class="preview-panel" id="preview-report" role="tabpanel" aria-labelledby="preview-tab-report" hidden>
+    <div class="preview-copy" style="text-align:center;margin-bottom:22px"><div class="eyebrow">A report made to be explored</div><h3>Your horoscope, beyond the basics.</h3><p style="max-width:650px;margin:auto">A structured report experience with chart views, planetary detail, timing systems and interpretive chapters.</p></div>
+    <div class="report-preview"><div class="chart-preview" aria-label="Illustrative South Indian chart"><div class="chart-cell">Su · Me</div><div class="chart-cell">Mo</div><div class="chart-cell"></div><div class="chart-cell">Ju</div><div class="chart-cell">Ve · Sa</div><div class="chart-cell center">✧</div><div class="chart-cell">Ra</div><div class="chart-cell">Ke</div><div class="chart-cell"></div><div class="chart-cell"></div><div class="chart-cell">Ma</div><div class="chart-cell"></div></div><div class="report-points"><div class="report-point"><b>Birth chart · D1</b><span>Ascendant, houses, planetary placements and aspects.</span></div><div class="report-point"><b>Navamsa · D9</b><span>Divisional chart with traceable calculation methodology.</span></div><div class="report-point"><b>Vimshottari Dasha</b><span>Mahadasha, Antardasha and relevant timing context.</span></div><div class="report-point"><b>Yogas &amp; life themes</b><span>Rule-based combinations with detailed interpretation.</span></div></div></div>
+   </div>
+   <p class="preview-footnote">Design preview only. The wheel markers and chart placements are illustrative, not a calculated horoscope. Live planetary positions, yoga assessments and report scores will appear only after validated chart calculations and astrologer review.</p>
+  </div>
+ </div>
+</section>
 
 <section class="section cosmic-experience" id="experience">
  <div class="container">
@@ -799,6 +871,42 @@ if(kundliForm)kundliForm.addEventListener('submit',e=>{
  result.innerHTML='<strong>Birth details captured in this local demo.</strong><br>'+safe(f.get('birthdate'))+' at '+safe(f.get('birthtime'))+' · '+safe(f.get('birthplace'))+'<br>Ayanamsha: '+safe(f.get('ayanamsha'))+' · Language: '+safe(f.get('language'))+'.<br><br><strong>Important:</strong> The production chart engine is not connected, so no Lagna, Rashi, Nakshatra or planetary positions have been calculated. Your details have not been sent or saved.';
  result.classList.add('show');
 });
+
+
+const previewTabs=[...document.querySelectorAll('.preview-tab')];
+previewTabs.forEach((tab,index)=>{
+ tab.tabIndex=tab.getAttribute('aria-selected')==='true'?0:-1;
+ tab.addEventListener('click',()=>{
+  previewTabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+  document.querySelectorAll('.preview-panel').forEach(p=>p.hidden=p.id!==tab.dataset.preview);
+ });
+ tab.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const next=event.key==='Home'?0:event.key==='End'?previewTabs.length-1:(index+(event.key==='ArrowRight'?1:previewTabs.length-1))%previewTabs.length;
+  previewTabs[next].focus();previewTabs[next].click();
+ });
+});
+const planetNotes={
+ Sun:['Sun · Surya','Traditionally represents vitality, authority, confidence, purpose and the relationship with leadership. Its chart interpretation depends on sign, house, dignity, aspects and dasha.'],
+ Moon:['Moon · Chandra','Traditionally represents the mind, emotional responses, habits, nourishment and perception. Its sign, Nakshatra, phase and house all contribute to interpretation.'],
+ Mercury:['Mercury · Budha','Traditionally relates to communication, learning, analysis, trade and adaptable thinking. Its associations are read with sign, house, conjunctions and aspects.'],
+ Venus:['Venus · Shukra','Traditionally relates to relationships, aesthetics, comforts, arts, attraction and values. Its condition and house context shape the reading.'],
+ Mars:['Mars · Mangala','Traditionally represents initiative, courage, energy, competition and the capacity to act. Its placement and aspects add important context.'],
+ Jupiter:['Jupiter · Guru','Traditionally represents wisdom, learning, counsel, expansion, ethics and guidance. Dignity and house placement matter in a full reading.'],
+ Saturn:['Saturn · Shani','Traditionally relates to discipline, responsibility, endurance, limits and gradual results. Its interpretation must consider dignity, house, aspects and timing.']
+};
+document.querySelectorAll('.planet-chip').forEach(button=>button.addEventListener('click',()=>{
+ const note=planetNotes[button.dataset.planet],box=document.getElementById('planetReadout');
+ if(box&&note)box.innerHTML='<strong>'+note[0]+'</strong>'+note[1];
+}));
+document.querySelectorAll('.yoga-row').forEach(button=>button.addEventListener('click',()=>{
+ const detail=document.getElementById(button.getAttribute('aria-controls'));
+ const open=button.getAttribute('aria-expanded')!=='true';
+ button.setAttribute('aria-expanded',String(open));
+ if(detail)detail.classList.toggle('open',open);
+ const chev=button.querySelector('.chev');if(chev)chev.textContent=open?'−':'＋';
+}));
 
 const pDate=document.getElementById('pDate');
 if(pDate)pDate.value=localDate();
