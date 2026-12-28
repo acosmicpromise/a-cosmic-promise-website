@@ -1,0 +1,15 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {sha256,verifyPublicReferenceFixtureHashes}=require('./verify-public-reference-fixture-hashes.cjs');
+const bytes=Buffer.from('public reference response bytes\\n','utf8');
+const pack={fixtures:[{id:'mars-epoch-2026',rawResponseSha256:sha256(bytes)}]};
+test('exact retained response bytes verify against fixture digest',()=>assert.equal(verifyPublicReferenceFixtureHashes(pack,{'mars-epoch-2026':bytes}).status,'PASS'));
+test('changed response bytes fail closed',()=>assert.equal(verifyPublicReferenceFixtureHashes(pack,{'mars-epoch-2026':Buffer.from('changed')}).status,'FAIL'));
+test('missing response bytes fail closed',()=>assert.equal(verifyPublicReferenceFixtureHashes(pack,{}).status,'FAIL'));
+test('non-byte response fails closed',()=>assert.equal(verifyPublicReferenceFixtureHashes(pack,{'mars-epoch-2026':'not bytes'}).status,'FAIL'));
+test('unmatched raw response identifier is rejected',()=>assert.equal(verifyPublicReferenceFixtureHashes(pack,{'mars-epoch-2026':bytes,extra:bytes}).status,'FAIL'));
+test('multiple fixture responses are independently checked',()=>{const other=Buffer.from('another response');const multi={fixtures:[...pack.fixtures,{id:'venus-epoch-2026',rawResponseSha256:sha256(other)}]};assert.equal(verifyPublicReferenceFixtureHashes(multi,{'mars-epoch-2026':bytes,'venus-epoch-2026':other}).verifiedCount,2);});
+test('empty fixture packs fail closed',()=>assert.equal(verifyPublicReferenceFixtureHashes({fixtures:[]},{}).status,'FAIL'));
+test('duplicate fixture identifiers fail closed',()=>{const duplicate={fixtures:[...pack.fixtures,...pack.fixtures]};assert.equal(verifyPublicReferenceFixtureHashes(duplicate,{'mars-epoch-2026':bytes}).status,'FAIL');});
+test('Uint8Array raw response bytes are supported',()=>{const raw=new Uint8Array(bytes);assert.equal(verifyPublicReferenceFixtureHashes(pack,{'mars-epoch-2026':raw}).status,'PASS');});
+test('malformed digest fails closed',()=>{const invalid={fixtures:[{id:'mars-epoch-2026',rawResponseSha256:'not-a-digest'}]};assert.equal(verifyPublicReferenceFixtureHashes(invalid,{'mars-epoch-2026':bytes}).status,'FAIL');});

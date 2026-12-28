@@ -1,0 +1,16 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validatePublicPlanetaryReferencePack}=require('./public-planetary-reference-pack.cjs');
+const metadata={provider:'JPL Horizons',model:'synthetic adapter test only',version:'DE441',apiVersion:'1.3',targetId:'499',targetCenter:'Mars centre',referenceFrame:'true-ecliptic-of-date',referencePlane:'ECLIPTIC transformed from J2000',equinox:'date',timeScale:'UTC instant mapped to TDB',center:'500@399',correctionMode:'LT-no-stellar-aberration',frameTransformation:'reviewed transform fixture label',timeConversion:'UTC-to-TDB conversion fixture label',retrievedAt:'2026-12-26T00:00:00Z',sourceUrl:'https://ssd.jpl.nasa.gov/api/horizons.api',rawResponseSha256:'b'.repeat(64)};
+const fixture={id:'mars-epoch-2026',body:'Mars',utc:'2026-01-01T00:00:00Z',referenceLongitudeDeg:120.1,referenceLatitudeDeg:1.2,targetId:metadata.targetId,targetCenter:metadata.targetCenter,referenceFrame:metadata.referenceFrame,referencePlane:metadata.referencePlane,equinox:metadata.equinox,timeScale:metadata.timeScale,center:metadata.center,correctionMode:metadata.correctionMode,frameTransformation:metadata.frameTransformation,timeConversion:metadata.timeConversion,sourceUrl:metadata.sourceUrl,retrievedAt:metadata.retrievedAt,rawResponseSha256:'a'.repeat(64)};
+const pack={schemaVersion:1,datasetId:'public-epoch-2026',metadata,fixtures:[fixture]};
+const observation={id:fixture.id,body:fixture.body,utc:fixture.utc,longitudeDeg:120.1001,latitudeDeg:1.2001};
+test('joins exact fixture IDs and returns planetary comparison PASS',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation]}).status,'PASS'));
+test('structural failure blocks numerical comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack:{...pack,birthDate:'private'},engineObservations:[observation]}).status,'REVIEW'));
+test('missing engine observation remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[]}).status,'REVIEW'));
+test('unexpected engine observation remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation,{...observation,id:'extra'}]}).status,'REVIEW'));
+test('duplicate engine observation ID remains REVIEW',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[observation,observation]}).status,'REVIEW'));
+test('body mismatch blocks comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,body:'Venus'}]}).status,'REVIEW'));
+test('UTC mismatch blocks comparison',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,utc:'2026-01-02T00:00:00Z'}]}).status,'REVIEW'));
+test('angular mismatch fails',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,longitudeDeg:121}]}).status,'FAIL'));
+test('invalid numeric engine output fails closed',()=>assert.equal(validatePublicPlanetaryReferencePack({pack,engineObservations:[{...observation,latitudeDeg:NaN}]}).status,'FAIL'));

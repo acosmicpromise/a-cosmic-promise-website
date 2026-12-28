@@ -1,0 +1,72 @@
+name: Astro Full Regression Suite
+on:
+  push:
+    branches:
+      - astro-engine-validation-fix
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  all-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run every repository Node.js regression test
+        run: node --test tools/*.test.cjs
+      - name: Parse preserved full workflow YAML
+        run: ruby -e "require 'yaml'; YAML.load_file('docs/astro-engine-validation-full-workflow.yml'); puts 'Archived workflow YAML parses successfully'"
+      - name: Check out Tattva Astro Core
+        uses: actions/checkout@v4
+        with:
+          repository: Tattvasphere/tattva-astro-core
+          path: astro-core
+      - name: Install astrology engine dependencies
+        working-directory: astro-core
+        run: npm install
+      - name: Type-check astrology engine
+        working-directory: astro-core
+        run: npm run typecheck
+      - name: Build astrology engine
+        working-directory: astro-core
+        run: npm run build
+      - name: Verify public ephemeris exports
+        run: >-
+          node --input-type=module -e 'import("./astro-core/dist/index.js").then(m => {
+          for (const k of ["Body","sunTropicalElongation","moonTropicalEcliptic","planetTropicalEcliptic"])
+          if (!(k in m)) throw new Error("Missing core export: " + k);
+          console.log("Public ephemeris exports available");
+          })'
+      - name: Run core reference tests
+        working-directory: astro-core
+        run: npm test
+      - name: Run core certification tests
+        working-directory: astro-core
+        run: npm run test:cert
+      - name: Run core standard tests
+        working-directory: astro-core
+        run: npm run test:standard
+      - name: Run core golden baseline tests
+        working-directory: astro-core
+        run: npm run test:baseline
+      - name: Install PDF rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Render branded sample PDF
+        env:
+          ACP_LOGO_PATH: assets/cosmic-promise-mark.svg
+        run: node tools/render-report-pdf.cjs /tmp/a-cosmic-promise-sample.pdf
+      - name: Upload sample PDF and preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: a-cosmic-promise-rendering-fixture
+          path: |
+            /tmp/a-cosmic-promise-sample.pdf
+            /tmp/a-cosmic-promise-sample-first-page.png

@@ -1,0 +1,14 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {classifySiderealLongitude,validateLunarClassificationEvidence}=require('./lunar-classification-evidence.cjs');
+const metadata={ayanamsa:'Lahiri',ayanamsaModel:'explicit model/version required',referenceSource:'independent ephemeris',referenceFrame:'ecliptic of date',epoch:'J2000'};
+const make=(id,lon)=>({id,referenceSiderealMoonLongitude:lon,engineSiderealMoonLongitude:lon,referenceSourceRecord:'ref:'+id,engineCalculationId:'calc:'+id,engineClassification:classifySiderealLongitude(lon)});
+test('longitude wraps and sign classification is stable',()=>{assert.deepEqual(classifySiderealLongitude(360),classifySiderealLongitude(0));assert.equal(classifySiderealLongitude(-0.001).signIndex,11);});
+test('27 nakshatras and four padas partition the zodiac',()=>{for(let n=0;n<27;n++){const start=n*360/27;assert.equal(classifySiderealLongitude(start).nakshatraIndex,n);for(let p=0;p<4;p++)assert.equal(classifySiderealLongitude(start+p*(360/27/4)).pada,p+1);}});
+test('Navamsa follows the nine-segment Parashari start sequence in every sign',()=>{for(let sign=0;sign<12;sign++)for(let segment=0;segment<9;segment++){const lon=sign*30+(segment+0.5)*(30/9),offset=[0,8,4][sign%3];assert.equal(classifySiderealLongitude(lon).navamsaSignIndex,(sign+offset+segment)%12);}});
+test('matching independently sourced classifications pass',()=>assert.equal(validateLunarClassificationEvidence({fixtures:[make('moon-1',123.456)],metadata}).status,'PASS'));
+test('classification mismatch at nakshatra boundary fails',()=>{const f=make('edge',360/27-1e-8);f.engineSiderealMoonLongitude=360/27+1e-8;f.engineClassification=classifySiderealLongitude(f.engineSiderealMoonLongitude);assert.equal(validateLunarClassificationEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('engine self-inconsistent classification fails',()=>{const f=make('bad',100);f.engineClassification={...f.engineClassification,pada:4};assert.equal(validateLunarClassificationEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('missing engine classification remains REVIEW',()=>{const f=make('missing',20);delete f.engineClassification;assert.equal(validateLunarClassificationEvidence({fixtures:[f],metadata}).status,'REVIEW');});
+test('missing reference provenance is invalid',()=>{const f=make('untraced',20);delete f.referenceSourceRecord;assert.equal(validateLunarClassificationEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('empty fixtures remain REVIEW',()=>assert.equal(validateLunarClassificationEvidence({fixtures:[],metadata}).status,'REVIEW'));

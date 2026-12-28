@@ -1,0 +1,112 @@
+name: Validate A Cosmic Promise Astrology Engine
+on:
+  push:
+    branches:
+      - astro-engine-validation-fix
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse preserved full workflow YAML
+        run: ruby -e "require 'yaml'; YAML.load_file('docs/astro-engine-validation-full-workflow.yml'); puts 'Archived workflow YAML parses successfully'"
+      - name: Run planetary position validator tests
+        run: node --test tools/planetary-position-reference-evidence.test.cjs
+      - name: Run public reference comparison bridge tests
+        run: node --test tools/public-reference-comparison-bridge.test.cjs
+      - name: Run ephemeris convention contract tests
+        run: node --test tools/ephemeris-convention-contract.test.cjs
+      - name: Run extended regression 01 — planet-motion
+        run: node --test tools/planet-motion.test.cjs
+      - name: Run extended regression 02 — public-engine-sample-generator
+        run: node --test tools/public-engine-sample-generator.test.cjs
+      - name: Run extended regression 03 — public-reference-comparison-runner
+        run: node --test tools/public-reference-comparison-runner.test.cjs
+      - name: Run extended regression 04 — public-reference-fixture-pack
+        run: node --test tools/public-reference-fixture-pack.test.cjs
+      - name: Run extended regression 05 — public-planetary-reference-pack
+        run: node --test tools/public-planetary-reference-pack.test.cjs
+      - name: Run extended regression 06 — private-kundli-input-validation
+        run: node --test tools/private-kundli-input-validation.test.cjs
+      - name: Run extended regression 07 — private-kundli-time-validation
+        run: node --test tools/private-kundli-time-validation.test.cjs
+      - name: Run extended regression 08 — local-wall-time-validation
+        run: node --test tools/local-wall-time-validation.test.cjs
+      - name: Run extended regression 09 — ascendant-geometry-evidence
+        run: node --test tools/ascendant-geometry-evidence.test.cjs
+      - name: Run extended regression 10 — birth-data-method-evidence
+        run: node --test tools/birth-data-method-evidence.test.cjs
+      - name: Run extended regression 11 — life-area-synthesis
+        run: node --test tools/life-area-synthesis.test.cjs
+      - name: Run extended regression 12 — interpretation-rules
+        run: node --test tools/interpretation-rules.test.cjs
+      - name: Run extended regression 13 — functional-nature
+        run: node --test tools/functional-nature.test.cjs
+      - name: Run extended regression 14 — d1-evidence
+        run: node --test tools/d1-evidence.test.cjs
+      - name: Run extended regression 15 — cross-chart-consistency
+        run: node --test tools/cross-chart-consistency.test.cjs
+      - name: Run extended regression 16 — report-claims
+        run: node --test tools/report-claims.test.cjs
+      - name: Run extended regression 17 — planetary-profiles
+        run: node --test tools/planetary-profiles.test.cjs
+      - name: Run extended regression 18 — planetary-condition
+        run: node --test tools/planetary-condition.test.cjs
+      - name: Run extended regression 19 — planetary-friendship
+        run: node --test tools/planetary-friendship.test.cjs
+      - name: Run extended regression 20 — combustion
+        run: node --test tools/combustion.test.cjs
+      - name: Run extended regression 21 — moolatrikona
+        run: node --test tools/moolatrikona.test.cjs
+      - name: Run extended regression 22 — planetary-condition-dossier
+        run: node --test tools/planetary-condition-dossier.test.cjs
+      - name: Run extended regression 23 — d9-evidence
+        run: node --test tools/d9-evidence.test.cjs
+      - name: Run extended regression 24 — dasha-integrity
+        run: node --test tools/dasha-integrity.test.cjs
+      - name: Run extended regression 25 — dasha-hierarchy-integrity
+        run: node --test tools/dasha-hierarchy-integrity.test.cjs
+      - name: Run extended regression 26 — shadbala
+        run: node --test tools/shadbala.test.cjs
+      - name: Run extended regression 27 — report-release-gate
+        run: node --test tools/report-release-gate.test.cjs
+      - name: Run extended regression 28 — ashtakavarga
+        run: node --test tools/ashtakavarga.test.cjs
+      - name: Run extended regression 29 — yoga-rules
+        run: node --test tools/yoga-rules.test.cjs
+      - name: Run extended regression 30 — dosha-rules
+        run: node --test tools/dosha-rules.test.cjs
+      - name: Run extended regression 31 — report-coverage
+        run: node --test tools/report-coverage.test.cjs
+      - name: Run extended regression 32 — dasha-interpretation
+        run: node --test tools/dasha-interpretation.test.cjs
+      - name: Run extended regression 33 — avastha
+        run: node --test tools/avastha.test.cjs
+      - name: Run extended regression 34 — claim-contradictions
+        run: node --test tools/claim-contradictions.test.cjs
+      - name: Run extended regression 35 — integrated-evidence
+        run: node --test tools/integrated-evidence.test.cjs
+      - name: Run extended regression 36 — interpretive-claims
+        run: node --test tools/interpretive-claims.test.cjs
+      - name: Run extended regression 37 — report-planner
+        run: node --test tools/report-planner.test.cjs
+      - name: Run extended regression 38 — publishable-claims
+        run: node --test tools/publishable-claims.test.cjs
+      - name: Run extended regression 39 — pdf-preflight
+        run: node --test tools/pdf-preflight.test.cjs
+      - name: Run extended regression 40 — report-html-renderer
+        run: node --test tools/report-html-renderer.test.cjs
+      - name: Run extended regression 41 — south-indian-chart-html
+        run: node --test tools/south-indian-chart-html.test.cjs
+      - name: Run extended regression 42 — customer-report-assembler
+        run: node --test tools/customer-report-assembler.test.cjs
+      - name: Run extended regression 43 — render-report-pdf
+        run: node --test tools/render-report-pdf.test.cjs

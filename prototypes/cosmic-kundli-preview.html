@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d20">
+<title>A Cosmic Promise — Cosmic Kundli Prototype</title>
+<style>
+:root{color-scheme:dark;--bg:#080d20;--panel:#101a34;--gold:#d9b978;--muted:#aab5ce;--line:#78623e;--text:#f4f0e7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#202b55 0%,#0a1025 42%,#050916 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:980px;margin:auto;padding:24px 14px 50px}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:10px;text-align:center}.brand{text-align:center;font-family:Georgia,serif;font-size:clamp(26px,6vw,42px);font-weight:500;margin:8px 0 4px}.tag{text-align:center;color:var(--muted);font-size:12px;margin-bottom:22px}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}.toolbar button,.action{background:#131f3c;color:var(--text);border:1px solid #665638;border-radius:999px;padding:10px 15px;font-size:12px}.toolbar button.active,.action.active{background:#4b3d27;border-color:var(--gold);color:#ffe6ae}
+.chart-wrap{position:relative;max-width:660px;margin:0 auto;padding:12px;border:1px solid #806b45;border-radius:18px;background:linear-gradient(145deg,rgba(28,39,72,.95),rgba(7,13,30,.96));box-shadow:0 20px 70px #0009,inset 0 0 45px #c49a3510}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(100px,1fr));aspect-ratio:1.18;gap:0;position:relative}
+.cell{border:1px solid #8e7449;position:relative;padding:7px 5px;min-width:0;background:linear-gradient(145deg,#182343aa,#0b142aaa)}
+.cell .sign{font-size:10px;letter-spacing:.08em;color:#d9c18e;text-transform:uppercase}.cell .house{font-size:9px;color:#9ba9c5;position:absolute;right:6px;top:6px}.cell .asc{font-size:9px;color:#ffd98c;margin-top:3px}
+.center{grid-column:2/4;grid-row:2/4;border:1px solid #8e7449;background:radial-gradient(circle,#1c2a50,#0b1329 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.center strong{display:block;font:22px Georgia,serif;color:#f2d79d}.center span{display:block;font-size:10px;color:#aebbd4;margin-top:5px;line-height:1.5}
+.pile{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;align-content:flex-start}
+.planet{border:1px solid #ffffff30;background:#101a31;border-radius:9px;padding:5px 6px;display:flex;align-items:center;gap:5px;font-size:10px;color:#fff;cursor:pointer;min-height:28px}.planet{font-weight:650;border-color:color-mix(in srgb,var(--planet-color) 60%,transparent);background:color-mix(in srgb,var(--planet-color) 13%,#101a31);color:var(--planet-color)}.planet .dot{background:var(--planet-color)!important;box-shadow:0 0 8px color-mix(in srgb,var(--planet-color) 70%,transparent)}.planet.selected{outline:2px solid var(--planet-color);background:color-mix(in srgb,var(--planet-color) 25%,#101a31);color:#fff}.planet.sun{--planet-color:#f0783f}.planet.moon{--planet-color:#e9e9f5}.planet.mars{--planet-color:#e0443e}.planet.mercury{--planet-color:#49ad70}.planet.jupiter{--planet-color:#e5bd50}.planet.venus{--planet-color:#e6c8df}.planet.saturn{--planet-color:#8396ca}.planet.rahu{--planet-color:#9a82b8}.planet.ketu{--planet-color:#bd875c}
+.planet:focus-visible,button:focus-visible{outline:2px solid #ffe0a1;outline-offset:2px}
+.orb{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor;flex:none}.saturn .orb{position:relative}.saturn .orb:after{content:"";position:absolute;width:19px;height:7px;border:2px solid #8193c7;border-radius:50%;left:-5px;top:2px;transform:rotate(-25deg)}
+.sun{color:#f0783f}.moon{color:#e9e9f5}.mars{color:#d64a43}.mercury{color:#49ad70}.jupiter{color:#e5bd50}.venus{color:#e6c8df}.saturn{color:#8396ca}.rahu{color:#8c71a8}.ketu{color:#bd875c}
+.note{max-width:660px;margin:12px auto 0;color:#aab5ce;font-size:11px;line-height:1.5;text-align:center}
+.details{max-width:660px;margin:16px auto 0;border:1px solid #344263;border-radius:16px;padding:16px;background:#0e1830;display:none}.details.show{display:block}.details h2{font:21px Georgia,serif;color:#f1d59b;margin:0 0 8px}.details p{font-size:12px;color:#c4cee0;line-height:1.6;margin:5px 0}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.detail-grid div{background:#172342;border-radius:9px;padding:9px}.detail-grid small{display:block;color:#9eacc8;font-size:9px}.detail-grid b{font-size:12px}
+.footer{text-align:center;color:#7483a4;font-size:10px;margin-top:25px}
+@media(max-width:520px){main{padding:18px 9px 36px}.chart-wrap{padding:6px;border-radius:12px}.chart{grid-template-rows:repeat(4,minmax(78px,1fr));aspect-ratio:1.05}.cell{padding:5px 3px}.cell .sign{font-size:8px;letter-spacing:0}.cell .house{font-size:8px;right:3px;top:3px}.planet{font-size:9px;padding:4px 5px;gap:4px;min-height:25px}.orb{width:9px;height:9px}.saturn .orb:after{width:15px;height:5px;left:-4px}.center strong{font-size:17px}.center span{font-size:9px}.detail-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Where the Stars Meet Your Destiny</div>
+<h1 class="brand">A Cosmic Promise</h1>
+<div class="tag">South Indian · Cosmic Kundli · Interactive concept</div>
+<div class="toolbar" aria-label="Chart controls">
+<button class="active" id="d1">D1 · Rashi</button><button id="d9">D9 · Navamsa</button>
+<button class="active" id="pro">Professional</button><button id="beginner">Beginner</button>
+<button id="aspects">Show aspects</button>
+</div>
+<section class="chart-wrap" aria-label="Traditional South Indian fixed-sign chart">
+<div class="chart" id="chart">
+<div class="cell" data-sign="Pisces"><span class="sign">Pisces · Meena</span><span class="house">H6</span><div class="pile"></div></div>
+<div class="cell" data-sign="Aries"><span class="sign">Aries · Mesha</span><span class="house">H7</span><div class="pile"></div></div>
+<div class="cell" data-sign="Taurus"><span class="sign">Taurus · Vrishabha</span><span class="house">H8</span><div class="pile"></div></div>
+<div class="cell" data-sign="Gemini"><span class="sign">Gemini · Mithuna</span><span class="house">H9</span><div class="pile"></div></div>
+<div class="cell" data-sign="Aquarius"><span class="sign">Aquarius · Kumbha</span><span class="house">H5</span><div class="pile"></div></div>
+<div class="center"><div><strong id="centerTitle">D1 · Rashi Chakra</strong><span id="centerSub">LIBRA ASCENDANT<br>Chitra Paksha · Lahiri<br>Reference chart preview</span></div></div>
+<div class="cell" data-sign="Cancer"><span class="sign">Cancer · Karka</span><span class="house">H10</span><div class="pile"></div></div>
+<div class="cell" data-sign="Capricorn"><span class="sign">Capricorn · Makara</span><span class="house">H4</span><div class="pile"></div></div>
+<div class="cell" data-sign="Leo"><span class="sign">Leo · Simha</span><span class="house">H11</span><div class="pile"></div></div>
+<div class="cell" data-sign="Sagittarius"><span class="sign">Sagittarius · Dhanu</span><span class="house">H3</span><div class="pile"></div></div>
+<div class="cell" data-sign="Scorpio"><span class="sign">Scorpio · Vrischika</span><span class="house">H2</span><div class="pile"></div></div>
+<div class="cell" data-sign="Libra"><span class="sign">Libra · Tula</span><span class="house">H1</span><div class="asc">ASC · 20°34′09″</div><div class="pile"></div></div>
+</div>
+</section>
+<p class="note" id="note">Planets are positioned from the supplied reference longitude report. Tap a planet for its recorded details. Decorative depth is simulated; this prototype is not a true 3D rendering.</p>
+<section class="details" id="details" aria-live="polite"><h2 id="detailTitle">Planet details</h2><p id="detailIntro"></p><div class="detail-grid" id="detailGrid"></div></section>
+<div class="footer">Concept prototype · Reference data only · Not a live calculation</div>
+</main>
+<script>
+const data=[
+{name:'Sun',sign:'Sagittarius',deg:'28°23′44″',nak:'Uttarashada',pada:'1',house:'3',color:'sun',retro:false},
+{name:'Moon',sign:'Scorpio',deg:'24°08′23″',nak:'Jyeshtha',pada:'3',house:'2',color:'moon',retro:false},
+{name:'Mars',sign:'Taurus',deg:'04°48′14″',nak:'Krittika',pada:'3',house:'8',color:'mars',retro:false},
+{name:'Mercury',sign:'Sagittarius',deg:'04°49′43″',nak:'Mula',pada:'2',house:'3',color:'mercury',retro:false},
+{name:'Jupiter',sign:'Cancer',deg:'16°56′36″',nak:'Ashlesha',pada:'1',house:'10',color:'jupiter',retro:true},
+{name:'Venus',sign:'Capricorn',deg:'15°50′05″',nak:'Shravana',pada:'2',house:'4',color:'venus',retro:false},
+{name:'Saturn',sign:'Capricorn',deg:'03°19′13″',nak:'Uttarashada',pada:'2',house:'4',color:'saturn',retro:false},
+{name:'Rahu',sign:'Capricorn',deg:'04°46′14″',nak:'Uttarashada',pada:'3',house:'4',color:'rahu',retro:true},
+{name:'Ketu',sign:'Cancer',deg:'04°46′14″',nak:'Pushya',pada:'1',house:'10',color:'ketu',retro:true}
+];
+const chart=document.getElementById('chart');
+function render(){document.querySelectorAll('.cell').forEach(cell=>{const pile=cell.querySelector('.pile');pile.innerHTML='';data.filter(p=>p.sign===cell.dataset.sign).forEach(p=>{const b=document.createElement('button');b.className='planet '+p.color+(p.name==='Saturn'?' saturn':'');b.innerHTML='<span class="orb"></span><span>'+p.name+(p.retro?' ℞':'')+'</span>';b.addEventListener('click',()=>show(p));pile.appendChild(b)})})}
+function show(p){document.getElementById('details').classList.add('show');document.getElementById('detailTitle').textContent=p.name+(p.retro?' ℞':'');document.getElementById('detailIntro').textContent=p.name+' is placed in '+p.sign+' in house '+p.house+'. This is reference-report data, not a newly calculated result.';const fields=[['Sign degree',p.deg],['Nakshatra',p.nak],['Pada',p.pada],['House',p.house],['Retrograde',p.retro?'Yes':'No'],['Source','Original reference report']];document.getElementById('detailGrid').innerHTML=fields.map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join('')}
+render();
+document.getElementById('d9').addEventListener('click',()=>{document.getElementById('centerTitle').textContent='D9 · Navamsa';document.getElementById('centerSub').innerHTML='NAVAMSA VIEW<br>Awaiting validated engine output<br>No placements invented';document.getElementById('note').textContent='D9 positions are intentionally not populated until the calculation engine has been run and validated.';document.getElementById('d9').classList.add('active');document.getElementById('d1').classList.remove('active');document.querySelectorAll('.pile').forEach(p=>p.innerHTML='')});
+document.getElementById('d1').addEventListener('click',()=>{document.getElementById('centerTitle').textContent='D1 · Rashi Chakra';document.getElementById('centerSub').innerHTML='LIBRA ASCENDANT<br>Chitra Paksha · Lahiri<br>Reference chart preview';document.getElementById('note').textContent='Planets are positioned from the supplied reference longitude report. Tap a planet for its recorded details. Decorative depth is simulated; this prototype is not a true 3D rendering.';document.getElementById('d1').classList.add('active');document.getElementById('d9').classList.remove('active');render()});
+document.getElementById('beginner').addEventListener('click',()=>{document.getElementById('beginner').classList.add('active');document.getElementById('pro').classList.remove('active');document.getElementById('note').textContent='Beginner view: tap any planet to see its sign, house and a simple explanation. Planetary positions are from the reference report.'});
+document.getElementById('pro').addEventListener('click',()=>{document.getElementById('pro').classList.add('active');document.getElementById('beginner').classList.remove('active');document.getElementById('note').textContent='Professional view: tap any planet for degree, Nakshatra, Pada, house and retrograde status from the reference report.'});
+document.getElementById('aspects').addEventListener('click',()=>{document.getElementById('aspects').classList.toggle('active');document.getElementById('note').textContent=document.getElementById('aspects').classList.contains('active')?'Aspect overlay is a planned interaction; exact lines will be drawn only after aspect conventions are implemented and validated.':'Aspect overlay hidden.'});
+</script>
+</body></html>

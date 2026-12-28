@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d20"><title>A Cosmic Promise — Graha Drishti</title>
+<style>
+:root{color-scheme:dark;--gold:#d8bb7c;--muted:#aeb9d0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#202b55,#080d20 60%,#050916);color:#f5f0e6;font-family:Inter,system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 14px 48px}.eyebrow{text-align:center;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:9px}.brand{text-align:center;font:34px Georgia,serif;margin:7px}.sub{text-align:center;color:var(--muted);font-size:11px;margin-bottom:20px}.card{background:#101a32d9;border:1px solid #796744;border-radius:16px;padding:15px;margin:12px 0}.card h2{font:20px Georgia,serif;color:#f0d59d;margin:0 0 10px}.controls{display:flex;gap:7px;flex-wrap:wrap}.controls button{border:1px solid #76613f;border-radius:30px;background:#172340;color:#f4e8cc;padding:9px 12px;font-size:11px}.controls button.active{background:#51432c;border-color:#dfc18a}.rule{color:#bac5da;font-size:11px;line-height:1.6}.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.target{border:1px solid #4a5876;border-radius:12px;padding:12px;background:linear-gradient(145deg,#1b2948,#10182e)}.target b{display:block;color:#f1d49a;font-size:13px}.target small{color:#aab7d0;font-size:10px}.target p{font-size:11px;line-height:1.5;color:#d2d9e7;margin:8px 0 0}.table{width:100%;border-collapse:collapse;font-size:11px}.table th,.table td{padding:10px 7px;border-bottom:1px solid #34415f;text-align:left}.table th{color:#d9c18e;font-weight:600}.table td{color:#d1d9e8}.table tr{cursor:pointer}.table tr.selected{background:#39402f}.foot{font-size:10px;color:#9eabc4;line-height:1.6}.pill{display:inline-block;border:1px solid #806c49;border-radius:30px;padding:4px 8px;color:#e7d3a8;font-size:9px;margin:3px 3px 3px 0}
+@media(max-width:560px){main{padding:19px 10px 36px}.targets{grid-template-columns:repeat(2,minmax(0,1fr))}.table{font-size:10px}.table th,.table td{padding:8px 4px}}
+</style></head><body><main>
+<div class="eyebrow">Where the Stars Meet Your Destiny</div><h1 class="brand">A Cosmic Promise</h1><div class="sub">Graha Drishti · Parashari aspect explorer</div>
+<section class="card"><h2>Choose an aspecting planet</h2><div class="controls" id="planets"></div><p class="rule" id="rule"></p></section>
+<section class="card"><h2>Aspects cast</h2><div class="targets" id="targets"></div></section>
+<section class="card"><h2>Complete aspect register</h2><table class="table"><thead><tr><th>Planet</th><th>Aspect</th><th>Target</th><th>House</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="card"><h2>Convention and limitations</h2><p class="foot">This explorer uses Parashari graha drishti with whole-sign houses. Sun, Moon, Mercury and Venus cast the 7th aspect; Mars casts 4th, 7th and 8th; Jupiter casts 5th, 7th and 9th; Saturn casts 3rd, 7th and 10th. Rahu and Ketu aspects are excluded by default because traditions differ. This is a reference-chart illustration, not a live calculation or a substitute for a reviewed tradition profile.</p><span class="pill">Whole-sign houses</span><span class="pill">Parashari convention</span><span class="pill">Reference chart only</span></section>
+</main><script>
+const signs=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const houses={1:'Libra',2:'Scorpio',3:'Sagittarius',4:'Capricorn',5:'Aquarius',6:'Pisces',7:'Aries',8:'Taurus',9:'Gemini',10:'Cancer',11:'Leo',12:'Virgo'};
+const source=[
+{name:'Sun',house:3,aspects:[7],rule:'Sun casts its 7th aspect from Sagittarius (house 3) to Gemini (house 9).'},
+{name:'Moon',house:2,aspects:[7],rule:'Moon casts its 7th aspect from Scorpio (house 2) to Taurus (house 8).'},
+{name:'Mars',house:8,aspects:[4,7,8],rule:'Mars casts special 4th, 7th and 8th aspects, in addition to the standard 7th aspect.'},
+{name:'Mercury',house:3,aspects:[7],rule:'Mercury casts its 7th aspect from Sagittarius (house 3) to Gemini (house 9).'},
+{name:'Jupiter',house:10,aspects:[5,7,9],rule:'Jupiter casts special 5th and 9th aspects, in addition to the standard 7th aspect.'},
+{name:'Venus',house:4,aspects:[7],rule:'Venus casts its 7th aspect from Capricorn (house 4) to Cancer (house 10).'},
+{name:'Saturn',house:4,aspects:[3,7,10],rule:'Saturn casts special 3rd and 10th aspects, in addition to the standard 7th aspect.'}
+];
+const houseFor=(start,n)=>((start+n-2)%12)+1;
+const data=source.map(p=>({...p,targets:p.aspects.map(n=>({aspect:n,house:houseFor(p.house,n),sign:houses[houseFor(p.house,n)]}))}));
+let selected='Saturn';
+const btns=document.getElementById('planets'),targetBox=document.getElementById('targets'),rule=document.getElementById('rule'),rows=document.getElementById('rows');
+function render(){btns.innerHTML='';data.forEach(p=>{const b=document.createElement('button');b.textContent=p.name;b.className=p.name===selected?'active':'';b.onclick=()=>{selected=p.name;render()};btns.appendChild(b)});
+const p=data.find(x=>x.name===selected);rule.textContent=p.rule;targetBox.innerHTML=p.targets.map(t=>'<div class="target"><b>'+t.aspect+'th aspect</b><small>Target: House '+t.house+'</small><p>'+t.sign+'</p></div>').join('');
+rows.innerHTML=data.flatMap(p=>p.targets.map(t=>({planet:p.name,...t}))).map(x=>'<tr class="'+(x.planet===selected?'selected':'')+'" data-planet="'+x.planet+'"><td>'+x.planet+'</td><td>'+x.aspect+'th</td><td>'+x.sign+'</td><td>'+x.house+'</td></tr>').join('');
+rows.querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{selected=tr.dataset.planet;render()})}
+render();
+</script></body></html>

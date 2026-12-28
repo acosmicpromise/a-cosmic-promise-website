@@ -1,0 +1,14 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {classifyParashariVarga,validateVargaEvidence}=require('./varga-reference-evidence.cjs');
+const metadata={scheme:'Parashari',source:'independent documented source',version:'BPHS chapter 6'};
+const fixture=(id,division,longitude)=>({id,division,longitude,referenceSignIndex:classifyParashariVarga(longitude,division).signIndex,engineSignIndex:classifyParashariVarga(longitude,division).signIndex,sourceRecord:'ref:'+id,calculationId:'calc:'+id});
+test('D3 counts from sign, fifth and ninth',()=>{assert.equal(classifyParashariVarga(0,'D3').signIndex,0);assert.equal(classifyParashariVarga(10,'D3').signIndex,4);assert.equal(classifyParashariVarga(20,'D3').signIndex,8);});
+test('D7 starts from sign in odd signs and seventh in even signs',()=>{assert.equal(classifyParashariVarga(0,'D7').signIndex,0);assert.equal(classifyParashariVarga(30,'D7').signIndex,7);});
+test('D10 starts from sign in odd signs and ninth in even signs',()=>{assert.equal(classifyParashariVarga(0,'D10').signIndex,0);assert.equal(classifyParashariVarga(30,'D10').signIndex,9);});
+test('D12 counts from natal sign',()=>{assert.equal(classifyParashariVarga(0,'D12').signIndex,0);assert.equal(classifyParashariVarga(30,'D12').signIndex,1);});
+test('matching source-backed fixtures pass',()=>assert.equal(validateVargaEvidence({fixtures:[fixture('d3','D3',11),fixture('d7','D7',43),fixture('d10','D10',67),fixture('d12','D12',91)],metadata}).status,'PASS'));
+test('reference mismatch fails',()=>{const f=fixture('bad','D10',44);f.referenceSignIndex=(f.referenceSignIndex+1)%12;assert.equal(validateVargaEvidence({fixtures:[f],metadata}).status,'FAIL');});
+test('unsupported D30 is rejected rather than approximated',()=>assert.throws(()=>classifyParashariVarga(100,'D30')));
+test('missing reference data remains REVIEW',()=>assert.equal(validateVargaEvidence({fixtures:[],metadata}).status,'REVIEW'));
+test('missing provenance remains REVIEW',()=>assert.equal(validateVargaEvidence({fixtures:[fixture('missing','D3',2)],metadata:{scheme:'Parashari'}}).status,'REVIEW'));
