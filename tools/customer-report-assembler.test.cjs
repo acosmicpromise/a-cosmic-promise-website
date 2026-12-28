@@ -56,3 +56,10 @@ test('chapter with no assessment is rendered as not assessed, not silently upgra
  assert.match(x.html,/Assessment status: NOT_ASSESSED/);
  assert.match(x.html,/Founder signature withheld/);
 });
+
+test('effective release status stays REVIEW when an incomplete report is supplied PASS',()=>{
+ const x=assembleCustomerReport({reportPlan:{status:'READY_FOR_DRAFT',chapters:[{id:'birth-chart',title:'Birth Chart',status:'READY_FOR_DRAFT'},{id:'dasha',title:'Dasha',status:'READY_FOR_DRAFT'}]},chapters:[{id:'birth-chart',assessmentStatus:'ASSESSED',evidenceRefs:['d1:verified'],paragraphs:['Chart facts.']}],releaseGateStatus:'PASS',founderSignature:'T R BALAJI',contradictionReview});
+ assert.equal(x.reportStatus,'REVIEW');
+ assert.equal(x.releaseGateStatus,'REVIEW');
+ assert.match(x.html,/Founder signature withheld/);
+});
