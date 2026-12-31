@@ -12,7 +12,7 @@ function splitCsvLine(line){
  fields.push(field.trim());
  return fields;
 }
-function parseHorizonsVectorCsv({ephemerisText,headerText,expectedTargetId,expectedCenter,expectedJulianDate}={}){
+function isStrictNumber(value){return typeof value==='string'&&/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(value);}\nfunction parseHorizonsVectorCsv({ephemerisText,headerText,expectedTargetId,expectedCenter,expectedJulianDate}={}){
  const issues=[];
  if(typeof ephemerisText!=='string'||!ephemerisText.trim())return {status:'FAIL',rows:[],issues:['A non-empty ephemeris text block is required.']};
  if(typeof headerText!=='string'||!headerText.trim())return {status:'REVIEW',rows:[],issues:['The report header is required to validate target and centre.']};

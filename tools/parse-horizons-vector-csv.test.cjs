@@ -20,3 +20,7 @@ test('rejects requested epoch mismatch',()=>assert.equal(parseHorizonsVectorCsv(
 test('rejects multiple epoch rows for single-epoch capture',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row+'\n'+row}).status,'REVIEW'));
 test('allows a row without optional trailing comma',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/,$/,'')}).status,'PASS'));
 test('requires target and centre IDs in report header',()=>assert.equal(parseHorizonsVectorCsv({...args,headerText:'Target body name: Mars'}).status,'REVIEW'));
+
+test('rejects blank numeric columns instead of coercing them to zero',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(', 2.0,', ', ,')}).status,'FAIL'));
+test('rejects a blank Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '')}).status,'FAIL'));
+test('rejects a non-positive Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '0')}).status,'FAIL'));
