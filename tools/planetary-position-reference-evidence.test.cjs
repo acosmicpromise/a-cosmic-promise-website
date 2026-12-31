@@ -32,3 +32,13 @@ test('malformed fixture digest remains REVIEW',()=>{
 test('malformed metadata digest remains REVIEW',()=>{
  assert.equal(validatePlanetaryPositionEvidence({fixtures:[good],metadata:{...metadata,rawResponseSha256:'abc'}}).status,'REVIEW');
 });
+
+test('metadata retrieval timestamp must be valid UTC',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[good],metadata:{...metadata,retrievedAt:'2026-02-30T00:00:00Z'}}).status,'REVIEW');
+});
+test('valid fractional-second UTC timestamps remain accepted',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,utc:'2026-01-01T00:00:00.123456Z'}],metadata}).status,'PASS');
+});
+test('valid leap-day UTC timestamps remain accepted',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,utc:'2024-02-29T00:00:00Z'}],metadata}).status,'PASS');
+});
