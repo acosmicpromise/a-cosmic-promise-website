@@ -16,3 +16,19 @@ test('invalid metadata provider remains REVIEW',()=>assert.equal(validatePlaneta
 test('geometric correction cannot be accepted as a match to the engine',()=>assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,correctionMode:'NONE'}],metadata:{...metadata,correctionMode:'NONE'}}).status,'REVIEW'));
 test('missing frame transformation remains REVIEW',()=>{const {frameTransformation,...m}=metadata;const {frameTransformation:ignored,...f}=good;assert.equal(validatePlanetaryPositionEvidence({fixtures:[f],metadata:m}).status,'REVIEW');});
 test('Sun longitude comparison never invents a latitude value',()=>{const sun={...good,body:'Sun',referenceLatitudeDeg:null,engineLatitudeDeg:null,targetId:'10',targetCenter:'Sun centre'};const m={...metadata,targetId:'10',targetCenter:'Sun centre'};const r=validatePlanetaryPositionEvidence({fixtures:[sun],metadata:m});assert.equal(r.status,'PASS');assert.equal(r.rows[0].latitudeDifferenceArcsec,null);assert.equal(r.rows[0].latitudeComparison,'NOT_AVAILABLE_FROM_CORE');});
+
+test('fixture UTC timestamp must use the same strict Z form as the sample generator',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,utc:'2026-01-01T05:30:00+05:30'}],metadata}).status,'FAIL');
+});
+test('invalid calendar date is rejected even when timestamp shape looks valid',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,utc:'2026-02-30T00:00:00Z'}],metadata}).status,'FAIL');
+});
+test('fixture retrieval timestamp must be valid UTC',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,retrievedAt:'2026-12-26T05:30:00+05:30'}],metadata}).status,'REVIEW');
+});
+test('malformed fixture digest remains REVIEW',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[{...good,rawResponseSha256:'not-a-sha256'}],metadata}).status,'REVIEW');
+});
+test('malformed metadata digest remains REVIEW',()=>{
+ assert.equal(validatePlanetaryPositionEvidence({fixtures:[good],metadata:{...metadata,rawResponseSha256:'abc'}}).status,'REVIEW');
+});
