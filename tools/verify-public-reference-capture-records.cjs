@@ -22,6 +22,8 @@ function verifyPublicReferenceCaptureRecords({pack,captureRecords,rawResponses}=
   if(url.protocol!=='https:'||url.hostname!=='ssd-api.jpl.nasa.gov'||url.pathname!=='/api/horizons.api')issues.push(r.fixtureId+': requestUrl must target the official JPL Horizons API endpoint.');
   const param=(name)=>(url.searchParams.get(name)||'').replace(/^['"]|['"]$/g,'');
   if(param('COMMAND')!==r.targetId||r.targetId!==f.targetId)issues.push(r.fixtureId+': request target does not match fixture targetId.');
+  if(param('FORMAT')!=='json'||param('EPHEM_TYPE')!=='VECTORS'||param('VEC_TABLE')!=='2'||param('VEC_CORR')!=='LT'||param('REF_SYSTEM')!=='ICRF'||param('REF_PLANE')!=='ECLIPTIC'||param('OUT_UNITS')!=='AU-D')issues.push(r.fixtureId+': request is missing required explicit vector settings or has incompatible candidate settings.');
+  if(param('TIME_TYPE')!==r.requestedEpochTimeScale)issues.push(r.fixtureId+': request time type does not match capture record.');
   if(param('CENTER')!==r.center||r.center!==f.center)issues.push(r.fixtureId+': request centre does not match fixture centre.');
   if(param('TLIST')!==r.requestedEpoch)issues.push(r.fixtureId+': requestedEpoch does not match the exact TLIST parameter.');
   if(!['TDB','UT'].includes(r.requestedEpochTimeScale))issues.push(r.fixtureId+': requestedEpochTimeScale must be TDB or UT.');
