@@ -6,7 +6,7 @@ const ID=/^[a-z0-9][a-z0-9._-]{2,79}$/;
 const SHA=/^[a-f0-9]{64}$/i;
 const ISO_UTC=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z$/;
 function hasOnlyKeys(value,allowed){return value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).every(k=>allowed.has(k));}
-function validIso(value){if(typeof value!=='string'||!ISO_UTC.test(value))return false;const m=/^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,9}))?Z$/.exec(value);if(!m)return false;const d=new Date(value);return Number.isFinite(d.getTime())&&d.getUTCFullYear()===Number(m[1])&&d.getUTCMonth()+1===Number(m[2])&&d.getUTCDate()===Number(m[3])&&d.getUTCHours()===Number(m[4])&&d.getUTCMinutes()===Number(m[5])&&d.getUTCSeconds()===Number(m[6]);}
+function validIso(value){if(typeof value!=='string')return false;const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?Z$/.exec(value);if(!m)return false;const d=new Date(value);return Number.isFinite(d.getTime())&&d.getUTCFullYear()===Number(m[1])&&d.getUTCMonth()+1===Number(m[2])&&d.getUTCDate()===Number(m[3])&&d.getUTCHours()===Number(m[4])&&d.getUTCMinutes()===Number(m[5])&&d.getUTCSeconds()===Number(m[6]);}
 function validUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&u.hostname.length>0;}catch{return false;}}
 function validatePublicReferenceFixturePack(pack){
  const issues=[],add=(where,message)=>issues.push(where+': '+message);
