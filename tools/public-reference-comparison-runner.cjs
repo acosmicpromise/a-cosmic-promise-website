@@ -10,7 +10,7 @@ function runPublicReferenceComparison({pack,core,rawResponses,maximumLongitudeDi
  if(packCheck.status!=='PASS')return {status:'FAIL',comparisonPerformed:false,issues:packCheck.issues};
  const hashes=verifyPublicReferenceFixtureHashes(pack,rawResponses);
  if(hashes.status!=='PASS'){
-  const onlyMissing=hashes.issues.length>0&&hashes.issues.every(issue=>issue.endsWith('raw response bytes were not supplied.'));
+  const onlyMissing=rawResponses==null||(hashes.issues.length>0&&hashes.issues.every(issue=>issue.endsWith('raw response bytes were not supplied.')));
   return {status:onlyMissing?'REVIEW':'FAIL',comparisonPerformed:false,hashVerificationStatus:'FAIL',verifiedRawResponseCount:hashes.verifiedCount,issues:hashes.issues,limitations:hashes.limitations};
  }
  const engineSamples=generatePublicEngineSamples({fixtures:pack.fixtures,core});
