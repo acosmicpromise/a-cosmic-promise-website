@@ -36,6 +36,18 @@ The sample generator emits `null` for Sun latitude because the core wrapper expo
 
 `tools/private-kundli-check.mjs` imports the package and compares an engine chart with caller-supplied reference values. It enforces a private path outside the Git repository, validates local wall time, and checks D9 arithmetic. It does not acquire independent reference data and cannot certify a chart when reference fields are absent.
 
+### 5. Validator contract has a timestamp strictness gap
+
+The sample generator accepts only UTC timestamps ending in `Z` and checks the full timestamp shape. The evidence validator currently checks `Date.parse(f.utc)` instead. That accepts some timestamp forms with explicit offsets, so the evidence validator's accepted time representation is broader than the generator's. Before fixtures are admitted to a certified comparison set, both sides should use one explicit timestamp contract and normalize to the same UTC instant.
+
+### 6. A source digest is recorded, not authenticated
+
+The evidence validator checks that a raw-response SHA-256 field is present. It does not retrieve the source response, recompute the digest, or authenticate that the supplied digest belongs to the claimed response. The digest is useful provenance metadata, but presence alone is not source verification.
+
+### 7. PASS is conditional on supplied inputs
+
+The validator can return PASS for a complete, convention-labelled fixture set and matching engine values. Its own limitations correctly state that it does not retrieve or authenticate JPL responses and does not validate ayanamsha, Ascendant, divisional charts, houses, nakshatra boundaries or interpretation. Synthetic test fixtures therefore demonstrate validator behaviour only; they do not establish astronomical accuracy.
+
 ## Recommended upstream changes — not applied
 
 1. In the Tattva Astro Core repository, expose a typed calculation profile and provenance object that identifies package version, time model, frame, correction convention, ayanamsha model and node convention.
@@ -49,6 +61,8 @@ The sample generator emits `null` for Sun latitude because the core wrapper expo
 
 - Add tests that reject attempts to label tropical sample values as sidereal without an explicit transform/profile.
 - Require a documented tolerance profile rather than treating the validator's 60-arcsecond defaults as release policy.
+- Align timestamp validation across the sample generator and evidence validator.
+- Distinguish digest presence from independently verified source-response integrity.
 - Keep Sun latitude explicitly unavailable.
 - Ensure missing external fixtures remain REVIEW.
 - Keep the public website preview separate from the calculation package until upstream changes and independent reference comparisons are complete.
