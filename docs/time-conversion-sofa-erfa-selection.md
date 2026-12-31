@@ -90,3 +90,65 @@ No caller should provide a free-text `timeConversionMethod` and have that string
 - Numerical planetary comparison: remains REVIEW.
 
 No real JPL observations or astronomy accuracy certification are claimed.
+
+
+# Time conversion integration boundary for A Cosmic Promise
+
+## Repository architecture finding
+
+The public website repository's README identifies the public experience as a static HTML/CSS/JavaScript site. It also says some workflows validate a separately checked-out Tattva Astro Core engine. The website repository is therefore not the correct place to add a native C astronomy dependency or a browser-side time conversion implementation.
+
+The time-scale conversion belongs in the calculation service / Tattva Astro Core validation boundary, not in `index.html` and not in client-side browser code. The browser must never be responsible for authoritative birth-time conversion or reference-ephemeris provenance.
+
+## Integration boundary
+
+The future service should expose a versioned, deterministic operation with this conceptual contract:
+
+Input:
+- strict UTC ISO timestamp with a literal Z suffix;
+- explicit supported date range;
+- conversion data policy identifier.
+
+Output:
+- original UTC string;
+- two-part TAI, TT and TDB Julian Dates;
+- optional UT1 two-part Julian Date only when a valid IERS DUT1 record is supplied;
+- converter implementation and exact version;
+- leap-second data version and effective range;
+- IERS product identifier/date when used;
+- algorithm identifiers and serialization precision;
+- PASS / REVIEW / FAIL plus machine-readable reason codes.
+
+The API should reject timestamps outside the converter's supported leap-second data range unless a separately reviewed extrapolation policy exists. It must not silently use the operating system clock, browser locale, local timezone, or an unversioned system library.
+
+## Why no dependency was added here
+
+- The public site is a static front end; adding a C/ERFA dependency here would not provide a safe authoritative conversion boundary.
+- The repository README refers to a separately checked-out Tattva Astro Core engine, but that engine's source checkout and build configuration are not present in this repository snapshot.
+- A dependency name alone does not establish that a package is maintained, complete, correctly licensed, or capable of supplying the required leap-second and TT↔TDB routines.
+- No source code has been added that pretends a Delta-T approximation is a full UTC→TDB conversion.
+
+## Required next integration work
+
+1. Inspect the exact Tattva Astro Core repository, pinned commit and build system.
+2. Confirm whether it already has a SOFA/ERFA dependency or an existing time-scale abstraction.
+3. If not, select an exact ERFA release/commit or an official SOFA release after licensing review.
+4. Implement the conversion behind the engine's server-side time abstraction.
+5. Pin and record leap-second data, and define update/review ownership.
+6. Add official test vectors and independent cross-checks.
+7. Bind the resulting two-part TDB JD and provenance into the Horizons capture record.
+8. Only then enable numerical comparison for matching epochs.
+
+## Release boundary
+
+The public site may continue to be developed independently. Do not expose a chart as an independently validated astronomical result until the core's time, frame, correction and calculation validations have passed. Do not deploy a new calculation service or alter production environment variables without explicit owner approval.
+
+## Status
+
+- Static website integration boundary: identified from repository README.
+- Authoritative conversion implementation: not present in this repository.
+- Exact Tattva Astro Core source/build checkout: not available in this repository snapshot.
+- ERFA/SOFA dependency: not added.
+- Runtime converter: not implemented.
+- Time-scale reference tests: not implemented.
+- Safe next step: inspect and change the exact Tattva Astro Core repository, rather than adding a misleading front-end implementation here.
