@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
 const {parseHorizonsVectorResponse}=require('./parse-horizons-vector-response.cjs');
-const report='Target body name: Mars (499)\\nCenter body name: Earth (399)\\nCenter-site name: GEOCENTRIC\\n$$SOE\\n2460000.500000000, 1.0, 2.0, 3.0\\n$$EOE\\n';
+const report='Target body name: Mars (499)\nCenter body name: Earth (399)\nCenter-site name: GEOCENTRIC\n$$SOE\n2460000.500000000, 1.0, 2.0, 3.0\n$$EOE\n';
 const payload=()=>Buffer.from(JSON.stringify({signature:{source:'NASA/JPL Horizons API',version:'1.3'},result:report}));
 test('parses a synthetic JSON wrapper and preserves report text',()=>{
  const raw=payload(),out=parseHorizonsVectorResponse({rawBytes:raw});
@@ -35,7 +35,7 @@ test('does not extract rows without exact SOE and EOE markers',()=>{
  assert.equal(out.ephemerisText,undefined);
 });
 test('rejects reversed SOE and EOE markers',()=>{
- const raw=Buffer.from(JSON.stringify({signature:{source:'NASA/JPL Horizons API',version:'1.3'},result:'$$EOE\\n$$SOE'}));
+ const raw=Buffer.from(JSON.stringify({signature:{source:'NASA/JPL Horizons API',version:'1.3'},result:'$$EOE\n$$SOE'}));
  assert.equal(parseHorizonsVectorResponse({rawBytes:raw}).status,'FAIL');
 });
 test('synthetic fixture is explicitly only a parser test, not real ephemeris evidence',()=>{
