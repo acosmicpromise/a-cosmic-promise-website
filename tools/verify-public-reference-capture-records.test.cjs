@@ -7,7 +7,7 @@ const digest=crypto.createHash('sha256').update(bytes).digest('hex');
 const metadata={apiVersion:'1.3'};
 const fixture={id:'mars-epoch-001',targetId:'499',center:'500@399',utc:'2026-01-01T00:00:00Z',retrievedAt:'2026-12-31T10:00:00Z',rawResponseSha256:digest};
 const pack={metadata,fixtures:[fixture]};
-const record={fixtureId:fixture.id,requestUrl:"https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&CENTER=%27500%40399%27&TLIST=%272460000.5%27",retrievedAt:fixture.retrievedAt,apiVersion:'1.3',targetId:'499',center:'500@399',fixtureUtc:fixture.utc,requestedEpoch:'2460000.5',requestedEpochTimeScale:'TDB',timeConversionMethod:'independently reviewed UTC-to-TDB conversion record',responseSha256:digest};
+const record={fixtureId:fixture.id,requestUrl:"https://ssd-api.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40399%27&VEC_TABLE=%272%27&VEC_CORR=%27LT%27&REF_SYSTEM=%27ICRF%27&REF_PLANE=%27ECLIPTIC%27&OUT_UNITS=%27AU-D%27&TIME_TYPE=%27TDB%27&TLIST=%272460000.5%27",retrievedAt:fixture.retrievedAt,apiVersion:'1.3',targetId:'499',center:'500@399',fixtureUtc:fixture.utc,requestedEpoch:'2460000.5',requestedEpochTimeScale:'TDB',timeConversionMethod:'independently reviewed UTC-to-TDB conversion record',responseSha256:digest};
 const args={pack,captureRecords:[record],rawResponses:{[fixture.id]:bytes}};
 test('accepts request provenance bound to fixture and exact raw bytes',()=>assert.equal(verifyPublicReferenceCaptureRecords(args).status,'PASS'));
 test('rejects request target that differs from fixture',()=>assert.equal(verifyPublicReferenceCaptureRecords({...args,captureRecords:[{...record,targetId:'4'}]}).status,'FAIL'));
