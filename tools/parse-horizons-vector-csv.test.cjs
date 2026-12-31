@@ -24,3 +24,9 @@ test('requires target and centre IDs in report header',()=>assert.equal(parseHor
 test('rejects blank numeric columns instead of coercing them to zero',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(', 2.0,', ', ,')}).status,'FAIL'));
 test('rejects a blank Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '')}).status,'FAIL'));
 test('rejects a non-positive Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '0')}).status,'FAIL'));
+
+test('rejects whitespace-only vector components',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(', 2.0,', ',   ,')}).status,'FAIL'));
+test('rejects non-numeric vector tokens',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(', 2.0,', ', nope,')}).status,'FAIL'));
+test('rejects zero Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '0')}).status,'FAIL'));
+test('rejects negative Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,ephemerisText:row.replace(/^2460000.500000000/, '-1')}).status,'FAIL'));
+test('rejects a non-positive expected Julian date',()=>assert.equal(parseHorizonsVectorCsv({...args,expectedJulianDate:0}).status,'FAIL'));
