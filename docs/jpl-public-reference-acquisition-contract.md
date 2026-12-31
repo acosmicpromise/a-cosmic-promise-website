@@ -117,3 +117,27 @@ A Horizons vector request with `VEC_CORR=NONE` is therefore **not compatible** w
 For the Moon, the source path and model differ and must have a separate reference contract. For the Sun, `SunPosition` is its own apparent/light-time-corrected implementation; do not assume it is interchangeable with the planetary `GeoVector` path.
 
 This is a source-level convention audit only. It does not establish numerical accuracy or supply reference values.
+
+
+## Official Horizons manual cross-check (2026-12-31)
+
+The official JPL Horizons API page identifies API version 1.3 (2025 June). The official Horizons manual currently identifies system version 4.98e (2026-08-25). The manual confirms:
+
+- `VEC_CORR=LT` means an astrometric light-time-corrected state; `LT+S` additionally applies stellar aberration; `NONE` is geometric. Therefore `LT` is the correct *candidate correction mode* for matching the non-Moon Astronomy Engine 2.1.19 `GeoVector(body,date,false)` path, which applies light-time correction and omits aberration.
+- `REF_PLANE=ECLIPTIC` alone does not fully identify whether the ecliptic is fixed at a standard epoch or is of-date. The manual explicitly distinguishes Earth ecliptic of-date from Earth ecliptic at J2000 and explains the difference between inertial and dynamic ecliptic planes.
+- Horizons transforms between ICRF and its ecliptic frames using IAU76/80 fixed J2000 obliquity and a time-varying model for of-date ecliptic.
+- The manual defines astrometric coordinates as light-time corrected without the full apparent-coordinate effects; apparent coordinates also include effects such as stellar aberration and gravitational light deflection.
+- The vector API supports TDB and UT time types. The request must state the exact input epoch scale and retain the returned epoch and header.
+- Major-body trajectories are precomputed and interpolated; the target identity must distinguish a planet centre from a system barycentre.
+
+Sources:
+- JPL Horizons API 1.3: https://ssd-api.jpl.nasa.gov/doc/horizons.html
+- JPL Horizons manual 4.98e: https://ssd.jpl.nasa.gov/horizons/manual.html (Reference Frame, Ecliptic, Geometric Coordinates, Astrometric Coordinates, and Object Selection sections).
+
+### Consequence for the acquisition adapter
+
+For non-Moon planets, keep `VEC_CORR=LT` as the candidate correction. Do not switch back to `NONE`. But do not infer that `REF_PLANE=ECLIPTIC` automatically produces Astronomy Engine ECT. The exact Horizons frame selection and output header must be examined, and any J2000-to-ECT or other required conversion must be explicitly implemented and independently tested.
+
+Use a discrete `TLIST` of exact epochs with an explicitly declared time scale where possible; avoid date-only `START_TIME` / `STOP_TIME` examples for precision fixtures. If TDB is selected, record the TDB Julian date returned by Horizons and the exact UTC instant used to produce the engine sample. Do not label the TDB value as UTC or silently compare unlike time arguments.
+
+This official-manual cross-check narrows the request design but does not close the frame/time conversion gate, does not validate the Moon or Sun path, and does not supply any captured ephemeris values.
