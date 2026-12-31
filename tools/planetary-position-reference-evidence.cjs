@@ -1,7 +1,7 @@
 const ALLOWED_BODIES=new Set(['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto']);
 const norm=x=>((x%360)+360)%360;
 const longitudeDifference=(a,b)=>{const d=Math.abs(norm(a)-norm(b));return Math.min(d,360-d);};
-const isUtcInstant=value=>typeof value==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?Z$/.test(value)&&Number.isFinite(Date.parse(value));
+const isUtcInstant=value=>{if(typeof value!=='string')return false;const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?Z$/.exec(value);if(!m)return false;const d=new Date(value);return Number.isFinite(d.getTime())&&d.getUTCFullYear()===Number(m[1])&&d.getUTCMonth()+1===Number(m[2])&&d.getUTCDate()===Number(m[3])&&d.getUTCHours()===Number(m[4])&&d.getUTCMinutes()===Number(m[5])&&d.getUTCSeconds()===Number(m[6]);};
 const isSha256=value=>typeof value==='string'&&/^[a-f0-9]{64}$/i.test(value);
 function validatePlanetaryPositionEvidence({fixtures,metadata,maximumLongitudeDifferenceArcsec=60,maximumLatitudeDifferenceArcsec=60}={}){
  const issues=[];
