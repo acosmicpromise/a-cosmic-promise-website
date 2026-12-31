@@ -19,3 +19,8 @@ test('Sun fixture rejects invented numeric latitude',()=>{const sun={...fixture,
 test('geometric NONE vector correction cannot be mislabeled as the engine correction',()=>assert.equal(validatePublicReferenceFixturePack({...pack,metadata:{...metadata,correctionMode:'NONE'},fixtures:[{...fixture,correctionMode:'NONE'}]}).status,'FAIL'));
 test('missing frame transformation cannot pass',()=>{const {frameTransformation,...m}=metadata;const {frameTransformation:ignored,...f}=fixture;assert.equal(validatePublicReferenceFixturePack({...pack,metadata:m,fixtures:[f]}).status,'FAIL');});
 test('mismatched target identifier is rejected',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,targetId:'49999'}]}).status,'FAIL'));
+
+test('invalid calendar day is rejected even when ISO shape is valid',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,utc:'2026-02-30T00:00:00Z'}]}).status,'FAIL'));
+test('invalid metadata retrieval calendar day is rejected',()=>assert.equal(validatePublicReferenceFixturePack({...pack,metadata:{...metadata,retrievedAt:'2026-02-30T00:00:00Z'}}).status,'FAIL'));
+test('offset-form timestamps are rejected in fixture',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,utc:'2026-01-01T05:30:00+05:30'}]}).status,'FAIL'));
+test('valid leap-day UTC timestamps remain accepted',()=>assert.equal(validatePublicReferenceFixturePack({...pack,fixtures:[{...fixture,utc:'2024-02-29T00:00:00Z'}]}).status,'PASS'));
